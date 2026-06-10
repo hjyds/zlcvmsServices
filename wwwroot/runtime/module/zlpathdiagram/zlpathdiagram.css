@@ -1,0 +1,22 @@
+﻿.pathdiagram{
+    width:100%;
+    height:100%;
+    position:relative;
+}
+
+.pathdiagram .pathnode {
+    width: 100px;
+    height: 50px;
+    border: 1px solid #000;
+    text-align: center;
+    line-height: 50px;
+    position: absolute;
+    border-radius: 25px;
+    background-color: skyblue;
+    opacity: 0.9;
+}
+
+.pathdiagram svg {
+    z-index: -1;
+    
+}

@@ -1,0 +1,99 @@
+.hrs-mobile-navbar-add-tab-container {
+    padding: 10px 20px;
+}
+
+.hrs-mobile-navbar-tab-content {
+    width: 100%;
+    height: 100%;
+}
+
+div.lay_component-toolbar {
+    z-index: 510;
+}
+
+div.layopers {
+    /*z-index: 511;*/
+}
+
+.lay_layout-fill .lay_editable-component:has(.weui-tab) {
+    /*overflow: inherit;*/
+}
+
+
+body hrs-svg .file-container {
+    width: 100%;
+    border-bottom: 1px solid var(--DisabledLines);
+    padding-bottom: 4px;
+    min-height: 32px;
+}
+
+hrs-svg .file-clear {
+    color: var(--BodyText);
+    background-color: transparent;
+    border-color: transparent;
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    z-index: 8;
+    width: 32px;
+    height: 32px;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+}
+
+    hrs-svg .file-clear:hover {
+        cursor: pointer;
+        color: var(--ContentAccent1);
+        background-color: var(--NavigationHoverBackground);
+    }
+
+hrs-svg .btn-file {
+    color: var(--BodyText);
+    position: absolute;
+    right: 34px;
+    bottom: 0;
+    z-index: 8;
+    width: 32px;
+    height: 32px;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+}
+
+    hrs-svg .btn-file:hover {
+        cursor: pointer;
+        color: var(--ContentAccent1);
+        background-color: var(--NavigationHoverBackground);
+    }
+
+hrs-svg span.file-select {
+    position: absolute;
+    right: 68px;
+    bottom: 0;
+    width: 32px;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 4px;
+}
+
+    hrs-svg span.file-select:hover {
+        cursor: pointer;
+        color: var(--ContentAccent1);
+        background-color: var(--NavigationHoverBackground);
+    }
+
+body hrs-svg .file-container {
+    padding: 0 8px;
+}
+
+.file-container > svg {
+    max-width: 18px;
+    max-height: 18px;
+}

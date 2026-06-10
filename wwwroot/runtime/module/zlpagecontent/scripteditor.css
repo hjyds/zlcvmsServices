@@ -1,0 +1,364 @@
+﻿.script-tools {
+    display: flex;
+    justify-content: space-between;
+    height: 40px;
+    align-items: center;
+    padding-left: 14px;
+    position: relative;
+    border-top: 1px solid var(--DisabledLines);
+    background-color: var(--NavigationSelectedBackground);
+    padding-bottom: 4px;
+}
+
+.monaco-diff-editor .synthetic-focus, .monaco-diff-editor [tabindex="-1"]:focus, .monaco-diff-editor [tabindex="0"]:focus, .monaco-diff-editor button:focus, .monaco-diff-editor input[type=button]:focus, .monaco-diff-editor input[type=checkbox]:focus, .monaco-diff-editor input[type=search]:focus, .monaco-diff-editor input[type=text]:focus, .monaco-diff-editor select:focus, .monaco-diff-editor textarea:focus, .monaco-editor {
+    outline: none;
+}
+
+.title {
+    font-size: 16px;
+    font-weight: 600;
+    width: calc(100% - 170px);
+    display: inline-block;
+}
+
+.code {
+    width: 100%;
+    height: calc(100vh - 75px);
+}
+
+.monaco-editor .margin {
+    background-color: var(--PageBackground);
+}
+
+.monaco-editor .line-numbers {
+    color: var(--ContentAccent2);
+}
+
+    .monaco-editor .line-numbers.active-line-number {
+        color: var(--ContentAccent1);
+    }
+
+span.mtk1 {
+    color: var(--BodyText);
+}
+
+.monaco-editor, .monaco-editor-background {
+    background-color: var(--Background);
+}
+
+    .monaco-editor .minimap-slider:hover .minimap-slider-horizontal {
+        background-color: var(--HoverBackground);
+    }
+
+    .monaco-editor .minimap-slider .minimap-slider-horizontal {
+        background: var(--HoverBackground);
+    }
+
+    .monaco-editor .monaco-hover {
+        background-color: var(--vscode-editorHoverWidget-background);
+        border: 1px solid var(--Lines);
+        color: var(--BodyText);
+    }
+
+.monaco-scrollable-element > .scrollbar > .slider {
+    background: var(--DisabledLines);
+}
+
+.minimap.slider-mouseover canvas {
+    background-color: var(--FooterBackground);
+}
+
+.monaco-editor .sticky-widget {
+    background-color: var(--PageBackground);
+    box-shadow: var(--DisabledLines) 0 4px 2px -2px;
+}
+
+.monaco-editor .minimap-shadow-visible {
+    box-shadow: var(--DisabledLines) -6px 0 6px -6px inset;
+}
+
+.dx-treeview-item .dx-treeview-item-content span.code-nav-item {
+    width: 16px;
+    color: var(--BodyText);
+    margin-right: 4px;
+    position: relative;
+    top: -3px;
+}
+
+span.code-nav-item + span {
+    position: relative;
+    top: -1px;
+}
+
+.dx-treeview-item .dx-treeview-item-content span.code-nav-des {
+    color: var(--SubtleBodyText);
+    font-size: 13px;
+    font-weight: normal;
+}
+
+span.env-obj-des {
+    color: var(--SubtleBodyText);
+    font-size: 13px;
+    font-weight: normal;
+}
+
+.dx-treeview-item .dx-treeview-item-content .code-nav-item ~ span {
+    display: inline;
+}
+
+.dx-treeview-item .dx-treeview-item-content a.code-nav-link > span {
+    width: auto;
+    max-width: 100%;
+}
+
+a.code-nav-link {
+    color: var(--BodyText);
+    vertical-align: super;
+}
+
+.editor-row {
+    display: flex;
+    flex-wrap: wrap;
+    height: calc(100vh - 40px);
+}
+
+.editor-left {
+    flex: 0 0 280px;
+    max-width: 280px;
+    height: 100%;
+    border-right: 1px solid var(--DisabledLines);
+}
+
+.editor-right {
+    flex: 0 1 calc(100% - 280px);
+    max-width: calc(100% - 280px);
+    height: 100%;
+}
+
+.nav-tabs .nav-link.active, .nav-tabs .nav-item.show .nav-link {
+    color: var(--ContentAccent1);
+    background-color: transparent;
+    border-bottom: 2px solid var(--ContentAccent1);
+}
+
+.nav-tabs .nav-link {
+    color: var(--BodyText);
+    border: none;
+    padding: 4px 8px;
+    margin: 2px 4px;
+    border-bottom: 2px solid transparent;
+    display: flex;
+}
+
+.nav-tabs {
+    border: none;
+    height: 32px;
+}
+
+h6 {
+    margin-bottom: 0;
+    font-size: 14px;
+}
+
+.editor-tree-search {
+    position: relative;
+}
+
+span.editor-tree-search-icon {
+    position: absolute;
+    top: 3px;
+    left: 8px;
+}
+
+input.editor-tree-search-input {
+    width: 100%;
+    height: 32px;
+    padding-left: 30px;
+    border: none;
+    color: var(--BodyText);
+    background-color: var( --ContentAccent7);
+    border-bottom: 1px solid var( --DisabledLines);
+}
+
+span.editor-tree-search-icon svg {
+    width: 16px;
+    height: 16px;
+}
+
+.editor-left > div {
+    height: 100%;
+    width: 100%;
+}
+
+div#editorTabContent {
+    height: calc(100% - 32px);
+}
+
+.tab-content > .tab-pane {
+    height: 100%;
+}
+
+.nav-height-item {
+    height: 100%;
+}
+
+div#editorArea {
+    background-color: var(--PageBackground);
+}
+
+div#pageObjTree {
+    width: 100%;
+    height: 100%;
+    overflow: auto;
+}
+
+.ztree * {
+    font-size: 14px;
+    font-family: "Helvetica Neue", "Segoe UI", helvetica, verdana, sans-serif;
+}
+
+span.code-nav-item > .icon {
+    position: relative;
+    top: -3px;
+    width: 16px;
+    height: 16px;
+}
+
+.ztree li span.button.switch {
+    height: 24px;
+    color: var(--BodyText);
+    position: relative;
+    top: 2px;
+    font: 22px / 22px DXIcons;
+}
+
+.ztree li span.button.roots_close:before, .ztree li span.button.root_close:before {
+    content: "\f04e";
+    position: absolute;
+    display: block;
+    width: 22px;
+    top: 50%;
+    margin-top: -12px;
+    left: 50%;
+    margin-left: -11px;
+}
+
+.ztree li span.button.roots_close, .ztree li span.button.root_close {
+    background-image: none;
+}
+
+.ztree li span.button.center_open:before {
+    content: "\f001";
+    position: absolute;
+    display: block;
+    width: 22px;
+    top: 50%;
+    margin-top: -12px;
+    left: 50%;
+    margin-left: -11px;
+}
+
+.ztree li span.button.center_open {
+    background-image: none;
+}
+
+.ztree li span.button {
+    background-image: none;
+}
+
+.ztree li ul.line {
+    background: no-repeat;
+}
+
+.ztree li span.button.center_close {
+    background-image: none;
+}
+
+span.button.bottom_close:before {
+    content: "\f04e";
+    position: absolute;
+    display: block;
+    width: 22px;
+    top: 50%;
+    margin-top: -12px;
+    left: 50%;
+    margin-left: -11px;
+}
+
+.ztree li span.button.center_close:before {
+    content: "\f04e";
+    position: absolute;
+    display: block;
+    width: 22px;
+    top: 50%;
+    margin-top: -12px;
+    left: 50%;
+    margin-left: -11px;
+}
+
+.ztree li span.button.roots_open, .ztree li span.button.root_open {
+    background-image: none;
+}
+
+    .ztree li span.button.roots_open:before, .ztree li span.button.root_open:before {
+        content: "\f001";
+        position: absolute;
+        display: block;
+        width: 22px;
+        top: 50%;
+        margin-top: -12px;
+        left: 50%;
+        margin-left: -11px;
+    }
+
+.ztree li span.button.bottom_close {
+    background-image: none;
+}
+
+.ztree li span.button.bottom_open {
+    background-image: none;
+}
+
+    .ztree li span.button.bottom_open:before {
+        content: "\f001";
+        position: absolute;
+        display: block;
+        width: 22px;
+        top: 50%;
+        margin-top: -12px;
+        left: 50%;
+        margin-left: -11px;
+    }
+
+.ztree li span:hover {
+    color: var(--BodyText);
+}
+
+.ztree li a {
+    color: var(--BodyText);
+    width: 100%;
+    padding: 3px 2px;
+    height: 24px;
+    line-height: 1.5;
+}
+
+.ztree li span.button.switch + a {
+    width: calc(100% - 18px);
+}
+
+.ztree li a:hover {
+    background-color: var(--NavigationHover);
+    text-decoration: none;
+}
+
+.ztree li span {
+    margin-right: 4px;
+}
+
+.dx-treeview-toggle-item-visibility {
+    top: 1px;
+}
+
+.dx-treeview-with-search > .dx-scrollable {
+    height: calc(100% - 38px);
+}

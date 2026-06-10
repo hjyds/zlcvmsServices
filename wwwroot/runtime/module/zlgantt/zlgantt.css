@@ -1,0 +1,179 @@
+zl-gantt {
+    display: block;
+    padding: 4px 8px;
+    height: 100%;
+}
+
+.zl-gantt-container {
+    width: 100%;
+    overflow: auto;
+    height: 100%;
+}
+
+.zl-gantt-content {
+    width: 100%;
+    overflow: auto;
+    height: calc(100% - var(--tableheight, 0px));
+}
+
+.zl-gantt-name-container ~ .zl-gantt-content {
+    height: calc(100% - 44px - var(--tableheight, 0px));
+}
+
+.zl-gantt-name-container {
+    font-weight: bold;
+    font-size: 20px;
+    padding: 0 12px;
+    height: 44px;
+    line-height: 44px;
+    flex: 0 0 260px;
+    max-width: 260px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.zl-gantt-table {
+    position: relative;
+    border-collapse: collapse;
+    width: 100%;
+    table-layout: fixed;
+}
+
+.zl-gantt-table td {
+    border-collapse: collapse;
+    border-spacing: 0;
+    padding: 0;
+    position: relative;
+}
+
+.zl-gantt-table thead th {
+    padding: 0 4px;
+    position: relative;
+}
+
+.zl-gantt-td-border:first-child:before {
+    content: '';
+    position: absolute;
+    width: 100%;
+    height: 100% !important;
+    border-bottom: 1px solid var(--DisabledLines);
+    border-right: 1px solid var(--DisabledLines);
+    border-left: 1px solid var(--DisabledLines);
+}
+
+.zl-gantt-td-border-right:before {}
+
+.zl-gantt-date-range {
+    background-color: var(--SelectionBackground);
+    width: 100%;
+    height: 18px;
+    display: flex;
+    align-items: center;
+}
+
+.zl-gantt-date-range-hover {
+    background-color: var(--NavigationHover);
+    color: var(--TileText);
+}
+
+.zl-gantt-date-range-active {
+    background-color: var(--ContentAccent1);
+    color: var(--TileText);
+}
+
+.zl-gantt-date-range-percent {
+    background-color: var(--ContentAccent3);
+    height: 54%;
+    pointer-events: none;
+}
+
+.zl-gantt-today:after {
+    border-left: 1px solid var(--ContentAccent1);
+    content: '';
+    position: absolute;
+    height: 100%;
+    top: 0;
+    left: -1px;
+    width: 100%;
+}
+
+zl-gantt td zl-input>input,
+zl-gantt td zl-input>div {
+    padding: 4px;
+}
+
+.zl-gantt-td-flex {
+    position: sticky !important;
+    left: 0px;
+    padding: 0 4px;
+    z-index: 6;
+    background-color: var(--PageBackground);
+}
+
+.zl-gantt-additional-td {
+    text-align: center;
+}
+
+.zl-gantt-table thead th:before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    border-bottom: 1px solid var(--DisabledLines);
+    border-right: 1px solid var(--DisabledLines);
+}
+
+tr.zl-gantt-tr-flex:first-child th:before {
+    border-top: 1px solid var(--DisabledLines);
+}
+
+th.zl-gantt-td-flex.zl-gantt-additional-td:before {
+    border-left: 1px solid var(--DisabledLines);
+}
+
+tbody.zl-gantt-table-body tr:last-child td:before {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 100%;
+    height: 1px;
+    border-bottom: 1px solid var(--DisabledLines);
+}
+
+tbody.zl-gantt-table-body tr td:last-child:after {
+    content: '';
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    width: 1px;
+    height: 100%;
+    border-right: 1px solid var(--DisabledLines);
+}
+
+tr.zl-gantt-tr-flex {
+    position: sticky;
+    z-index: 7;
+    background-color: var(--PageBackground);
+}
+
+tr.zl-gantt-tr-flex:first-child {
+    z-index: 8;
+}
+
+.zl-gantt-td-column-resize {
+    height: 100%;
+    width: 4px;
+    background: transparent;
+    position: absolute;
+    top: 0px;
+    right: -2px;
+    cursor: col-resize;
+}
+
+.zl-gantt-td-column-resize:hover {
+    background-color: #bbbbbb;
+}

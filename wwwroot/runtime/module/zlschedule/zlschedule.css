@@ -1,0 +1,98 @@
+zl-schedule {
+    display: block;
+    padding: 4px 8px;
+}
+
+.zl-schedule-table-container {
+    display: flex;
+    align-items: flex-start;
+    color: var(--SubtleBodyText);
+}
+
+.zl-schedule-begin-date-container {
+    width: 100px;
+    text-align: right;
+    padding: 20px 4px 0 0;
+    font-size: 14px;
+}
+
+.zl-schedule-group-name {
+    font-size: 14px;
+    font-weight: bold;
+    color: var(--ContentAccent1);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.zl-schedule-end-date-container {
+    width: 100px;
+    padding: 45px 0 0 4px;
+}
+
+.zl-schedule-table {
+    border-collapse: collapse;
+    width: 100%;
+    margin-top: 20px;
+    table-layout: fixed;
+}
+
+.zl-schedule-table tbody {
+    border: 1px solid var(--BodyText);
+}
+
+.zl-schedule-table td {
+    padding: 1px;
+}
+
+.zl-schedule-tbody-td-plan {
+    width: 100%;
+    background-color: var(--HoverBackground);
+    color: var(--StrongBodyText);
+    cursor: pointer;
+    font-size: 12px;
+}
+
+.zl-schedule-tbody-td-plan:hover {
+    background-color: var(--NavigationHover);
+}
+
+.zl-schedule-tbody-td-plan-active{
+    background-color: var(--ContentAccent1);
+    color: white;
+}
+
+.zl-schedule-tbody-td-title {
+    padding: 2px 4px 0;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    overflow: hidden;
+}
+
+.zl-schedule-tbody-td-time {
+    padding: 0 4px 2px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.zl-schedule-today-mark {
+    width: 1px;
+    height: calc(100% - 60px);
+    background-color: var(--ContentAccent1);
+    position: absolute;
+    bottom: 0px;
+}
+
+.zl-schedule-today-mark-text {
+    position: absolute;
+    top: -20px;
+    left: -20px;
+    white-space: nowrap;
+    background-color: var(--ContentAccent1);
+    color: white;
+    font-size: 12px;
+    padding: 1px 4px;
+    min-width: 40px;
+    text-align: center;
+}

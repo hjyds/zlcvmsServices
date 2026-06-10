@@ -1,0 +1,969 @@
+<!DOCTYPE>
+
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <title>cytoscape-edgehandles.js snapping demo</title>
+
+    <meta name="viewport" content="width=device-width, user-scalable=no, initial-scale=1, maximum-scale=1">
+
+    <script src="cytoscape.min.js"></script>
+    <script src="cytoscape-navigator.js"></script>
+    <script src="cytoscape-context-menus.js"></script>
+    <!-- for testing with local version of cytoscape.js -->
+    <!--<script src="../cytoscape.js/build/cytoscape.js"></script><script src="cytoscape-edgehandles.js"></script>-->
+
+
+
+    <style>
+        body {
+            overflow: hidden;
+        }
+
+        #cy {
+            z-index: 999;
+            width: 100%;
+            height: calc(100% - 40px);
+        }
+
+        h1 {
+            opacity: 0.5;
+            font-size: 1em;
+        }
+
+        #buttons {
+            position: absolute;
+            right: 0;
+            top: 0;
+            z-index: 99999;
+            margin: 1em;
+        }
+
+        .menu {
+            width: 200px;
+            display: none;
+            flex-direction: column;
+            position: absolute;
+            border: 1px solid gray;
+            background-color: #333333;
+            color: white;
+            border-radius: 4px;
+            font-size: 14px;
+            z-index: 999999;
+        }
+
+            .menu > ul {
+                list-style: none;
+                padding: 0;
+                margin: 0;
+            }
+
+                .menu > ul > li {
+                    padding: 10px;
+                    cursor: pointer;
+                }
+
+                    .menu > ul > li:hover {
+                        background-color: #1A6CE7;
+                    }
+
+        .submenu {
+            display: none;
+            position: absolute;
+            left: 100%;
+            top: 0;
+        }
+
+        li:hover .submenu {
+            display: block;
+        }
+
+
+        .cytoscape-navigator {
+            position: fixed;
+            border: 1px solid #000;
+            background: #fff;
+            z-index: 99999;
+            width: 200px;
+            height: 200px;
+            bottom: 0;
+            right: 0;
+            overflow: hidden;
+            opacity: 0.6;
+        }
+
+            .cytoscape-navigator > img {
+                max-width: 100%;
+                max-height: 100%;
+            }
+
+            .cytoscape-navigator > canvas {
+                position: absolute;
+                top: 0;
+                left: 0;
+                z-index: 101;
+            }
+
+        .cytoscape-navigatorView {
+            position: absolute;
+            top: 0;
+            left: 0;
+            cursor: move;
+            background: #B7E1ED;
+            -moz-opacity: 0.50;
+            opacity: 0.50;
+            -ms-filter: "progid:DXImageTransform.Microsoft.Alpha"(Opacity=50);
+            z-index: 102;
+        }
+
+        .cytoscape-navigatorOverlay {
+            position: absolute;
+            top: 0;
+            right: 0;
+            bottom: 0;
+            left: 0;
+            z-index: 103;
+        }
+        /*
+        @font-face {
+            font-family: 'wf';
+            src: url('/lib/cytoscape/fontawesome-webfont.woff2') format('woff2');
+            font-weight: normal;
+            font-style: normal;
+        }
+        */
+
+        .cy-context-menus-cxt-menuitem {
+            display: block;
+            width: 100%;
+            padding: 3px 20px;
+            position: relative;
+            margin: 0;
+            background-color: #f8f8f8;
+            font-weight: normal;
+            font-size: 12px;
+            white-space: nowrap;
+            border: 0;
+            text-align: left;
+            border: 1px dotted gray;
+        }
+
+            .cy-context-menus-cxt-menuitem:enabled {
+                color: #000000;
+            }
+
+        .cy-context-menus-ctx-operation:focus {
+            outline: none;
+        }
+
+        .cy-context-menus-cxt-menuitem:hover {
+            color: #ffffff;
+            text-decoration: none;
+            background-color: #0B9BCD;
+            background-image: none;
+            cursor: pointer;
+        }
+
+        .cy-context-menus-cxt-menuitem[content]:before {
+            content: attr(content);
+        }
+
+        .cy-context-menus-divider {
+            border-bottom: 1px solid #A0A0A0;
+        }
+
+        .cy-context-menus-submenu-indicator {
+            position: absolute;
+            right: 2px;
+            top: 50%;
+            transform: translateY(-50%);
+        }
+    </style>
+
+
+</head>
+
+<body>
+    <h1>cytoscape-edgehandles (snapping disabled)</h1>
+
+
+
+    <div id="buttons">
+        <button id="addmemo" onclick="addNodeAndConnect(1)">addmemo</button>
+        <button id="addnode" onclick="addNodeAndConnect()">addnode</button>
+        bgColor<input type="color" id="bgcolor" onchange="changebgColor()" />
+        fontColor<input type="color" id="fontcolor" onchange="changefColor()" />
+    </div>
+
+    <div id="node-menu" class="menu">
+        <ul>
+            <li onclick="changeNodeBgColor('red')" style="color: red;">红色</li>
+            <li onclick="changeNodeBgColor('blue')" style="color: skyblue;">蓝色</li>
+            <li onclick="changeNodeBgColor('yellowgreen')" style="color: yellowgreen;">绿色</li>
+            <li>
+                多级菜单
+                <ul class="submenu">
+                    <li>子菜单 1-1</li>
+                    <li>子菜单 1-2</li>
+                </ul>
+            </li>
+            <li onclick="removeNodeAndConnect()">删除</li>
+        </ul>
+    </div>
+
+    <div id="context-menu" class="menu">
+        <ul>
+            <li onclick="changeLineStyle('red')" style="color: red;">红色</li>
+            <li onclick="changeLineStyle('blue')" style="color: skyblue;">蓝色</li>
+            <li onclick="changeLineStyle('yellowgreen')" style="color: yellowgreen;">绿色</li>
+            <li onclick="removeEdge()">删除</li>
+        </ul>
+    </div>
+
+    <div id="cy"></div>
+    <div id="nav" class="cytoscape-navigator"></div>
+
+
+
+    <script>
+        const defaultCfg = {
+            lineWidth: 1,
+            highlightLineWidth: 2,
+        }
+
+        function uuid() {
+            return 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, function (c) {
+                var r = Math.random() * 16 | 0,
+                    v = c === 'x' ? r : (r & 0x3 | 0x8);
+                return v.toString(16);
+            });
+        }
+
+        function getRandomInt(min, max) {
+            // 生成随机整数，包含 min 和 max
+            return Math.floor(Math.random() * (max - min + 1)) + min;
+        }
+
+        function changefColor(event) {
+            const selectedNode = cy.$('node:selected'); // 获取选中的节点
+            if (selectedNode.length < 0) return;
+
+            changeNodeStyle(selectedNode.id(), null, fontcolor.value);
+
+        }
+
+
+        function changebgColor(event) {
+            const selectedNode = cy.$('node:selected'); // 获取选中的节点
+            if (selectedNode.length < 0) return;
+
+            changeNodeStyle(selectedNode.id(), bgcolor.value, null);
+        }
+
+        // 动态改变节点的前景色和背景色
+        function changeNodeStyle(nodeId, backgroundColor, foregroundColor) {
+            const node = cy.getElementById(nodeId);
+            if (node.length > 0) {
+                if (backgroundColor) {
+                    node.style({
+                        'background-color': backgroundColor, // 设置背景色
+                    });
+                };
+
+                if (foregroundColor) {
+                    node.style({
+                        'color': foregroundColor // 设置前景色
+                    });
+                }
+                /*
+                  node.style({
+                      'background-color': backgroundColor, // 设置背景色
+                      'color': foregroundColor // 设置前景色
+                  });*/
+            } else {
+                console.log('节点未找到');
+            }
+        }
+
+        function changeNodeBgColor(color) {
+            if (!nodeMenu.target) return;
+
+            nodeMenu.target.style("background-color", color);
+            hideContextMenu(nodeMenu);
+        }
+
+        // 动态改变边的样式
+        function changeLineStyle(color) {
+            if (!edgeMenu.target) return;
+
+            edgeMenu.target.style({
+                "line-color": color,
+                "target-arrow-color": color
+            });
+            hideContextMenu(edgeMenu);
+        }
+
+        function removeNodeAndConnect() {
+            if (!nodeMenu.target) return;
+            nodeMenu.target.remove();
+            hideContextMenu(nodeMenu);
+        }
+
+        function removeEdge() {
+            if (!edgeMenu.target) return;
+            edgeMenu.target.remove();
+            hideContextMenu(edgeMenu);
+        }
+
+        // 添加新节点并与选中的节点创建连线
+        function addNodeAndConnect(type) {
+            // 假设你已经有一个选中的节点
+            //const selectedNode = cy.$('node:selected'); // 获取选中的节点
+            const selectedNode = cy.nodes(':selected'); // 获取选中的节点
+
+            if (selectedNode.length > 0) { // 确保有选中的节点
+                const newNodeId = uuid(); // 新节点的 ID
+                const newNodeLabel = '新节点'; // 新节点的标签
+
+                // 获取选中节点的位置
+                const pos = selectedNode.position();
+
+                let random = getRandomInt(1, 100);
+                let nX = getRandomInt(100, 400);
+                let nY = getRandomInt(0, 250);
+                if (random % 2) {
+                    nY = -nY;
+                }
+
+
+                let newNodePosition = {
+                    x: pos.x + nX, // 初始位置在选中节点右侧
+                    y: pos.y + nY
+                };
+
+                let shapeType = "";
+                if (type == 1) shapeType = "memo";
+
+                // 添加新节点和边
+                cy.add([
+                    { group: 'nodes', data: { id: newNodeId, name: newNodeLabel, type: shapeType }, position: newNodePosition }, // 新节点
+                    { group: 'edges', data: { id: 'edge-' + selectedNode.id() + '-' + newNodeId, source: selectedNode.id(), target: newNodeId, label: "自动连接" } } // 新边
+                ]);
+            } else {
+                console.log('请先选择一个节点。');
+            }
+        }
+
+
+        var edgeMenu = document.getElementById('context-menu');
+        var nodeMenu = document.getElementById('node-menu');
+
+
+        // 隐藏右键菜单
+        function hideContextMenu(curMenu) {
+            curMenu.style.display = 'none';
+            curMenu.target = null;
+        }
+
+        // 显示右键菜单
+        function showContextMenu(curMenu, event, target) {
+            event.preventDefault(); // 阻止默认的右键菜单
+            var x = event.clientX;
+            var y = event.clientY;
+            curMenu.style.left = x + 'px';
+            curMenu.style.top = y + 'px';
+            curMenu.style.display = 'flex';
+            curMenu.target = target;
+        }
+
+
+        document.addEventListener('DOMContentLoaded', function () {
+            var datas = [
+                { data: { id: 'j', name: 'Jerry', icon: "/imags/node.svg" }, position: { x: 600, y: 200 }, },
+                { data: { id: 'e', name: 'Elaine', color: 'yellow', bgcolor: "red" }, position: { x: 400, y: 100 }, },
+                { data: { id: 'em', name: '这是节点的注释内容', type: "memo" }, position: { x: 400, y: 0 }, },
+                { data: { id: 'k', name: 'Kramer' }, position: { x: 600, y: 100 }, },
+                { data: { id: 'g', name: 'HRS属性特性结构' }, position: { x: 300, y: 200 }, },
+                /*{ data: { id: 'l', name: 'George1' }, position: { x: 60, y: 0 }, },
+                { data: { id: 'm', name: 'George2' }, position: { x: 140, y: 30 }, },
+                { data: { id: 'n', name: 'George3' }, position: { x: 60, y: 60 }, },
+                { data: { id: 'o', name: 'George4' }, position: { x: 140, y: 90 }, },
+                { data: { id: 'p', name: 'George5' }, position: { x: 60, y: 120 }, },
+                { data: { id: 'q', name: 'George6' }, position: { x: 140, y: 150 }, },
+                { data: { id: 'r', name: 'George7' }, position: { x: 60, y: 180 }, },
+                { data: { id: 's', name: 'George8' }, position: { x: 140, y: 210 }, },
+                { data: { id: 't', name: 'George9' }, position: { x: 60, y: 240 }, },
+                { data: { id: 'u', name: 'George10' }, position: { x: 140, y: 270 }, },
+                { data: { id: 'v', name: 'George11' }, position: { x: 60, y: 300 }, },
+                { data: { id: 'w', name: 'George12' }, position: { x: 140, y: 330 }, },
+                { data: { id: 'x', name: 'George13' }, position: { x: 60, y: 360 }, },
+                { data: { id: 'y', name: 'George14' }, position: { x: 140, y: 390 }, },
+                { data: { id: 'z', name: 'George15' }, position: { x: 60, y: 420 }, },
+                { data: { id: 'a', name: 'George16' }, position: { x: 140, y: 450 }, },
+                { data: { id: 'b', name: 'George17' }, position: { x: 60, y: 480 }, },
+                { data: { id: 'c', name: 'George18' }, position: { x: 140, y: 510 }, },
+                { data: { id: 'd', name: 'George19' }, position: { x: 60, y: 540 }, },
+                { data: { id: 'e', name: 'George20' }, position: { x: 140, y: 570 }, },
+                { data: { id: 'h', name: 'George21' }, position: { x: 60, y: 600 }, },
+                { data: { id: 'i', name: 'George22' }, position: { x: 140, y: 630 }, },*/
+            ];
+
+            var links = [
+                { data: { source: 'j', target: 'e', label: "连接1" } },
+                { data: { source: 'j', target: 'k', label: "连接2" } },
+                { data: { source: 'j', target: 'g', label: "连接3" } },
+                { data: { source: 'e', target: 'j' } },
+                /*{ data: { source: 'e', target: 'em' } },
+                { data: { source: 'e', target: 'k' } },
+                { data: { source: 'k', target: 'j' } },
+                { data: { source: 'k', target: 'e' } },
+                { data: { source: 'k', target: 'g' } },
+                { data: { source: 'g', target: 'j' } },
+                { data: { source: 'g', target: 'h' } },
+                { data: { source: 'g', target: 'i' } },
+                { data: { source: 'g', target: 'j' } },
+                { data: { source: 'g', target: 'k' } },
+                { data: { source: 'g', target: 'l' } },
+                { data: { source: 'g', target: 'm' } },
+                { data: { source: 'g', target: 'n' } },
+                { data: { source: 'g', target: 'o' } },
+                { data: { source: 'g', target: 'p' } },
+                { data: { source: 'g', target: 'q' } },
+                { data: { source: 'g', target: 'r' } },
+                { data: { source: 'g', target: 's' } },
+                { data: { source: 'g', target: 't' } },
+                *///{ data: { source: 'g', target: 'g', label: "这是一个比较长的文本，自己连接自己" } }
+
+            ];
+
+            // 加载节点位置
+            const storedPositions = JSON.parse(localStorage.getItem('nodePositions')) || {};
+            datas.forEach(node => {
+                const nodeId = node.data.id;
+                if (storedPositions[nodeId]) {
+                    node.position = {};
+                    node.position.x = storedPositions[nodeId].x; // 设置节点位置
+                    node.position.y = storedPositions[nodeId].y; // 设置节点位置
+                }
+            });
+
+            // 创建图谱
+            var cy = window.cy = cytoscape({
+                container: document.getElementById('cy'),
+                zoom: 1,
+                minZoom: 0.05,
+                maxZoom: 3,
+                pixelRatio: 2, // 或者设置为1以强制使用设备像素比
+                //quality: 'high', // 设置渲染质量为高
+                wheelSensitivity: 0.2,
+                layout: {
+                    name: 'preset',
+                },
+                renderer: { name: 'canvas' },
+                style: [
+                    {
+                        selector: 'node',
+                        style: {
+                            'opacity': '0.9',
+                            'shape': 'round-rectangle',
+                            'padding': "8px",
+                            //'color': "data(color)",
+                            'color': (ele) => {
+                                if (ele.data("color")) {
+                                    return ele.data("color");
+                                }
+                                else {
+                                    return "black";
+                                }
+                            },
+                            'text-valign': 'center',
+                            'text-halign': 'center',
+                            'text-max-width': '100', // 设置每行的最大宽度
+                            'text-wrap': 'wrap',
+                            'text-overflow-wrap': 'anywhere',
+                            'text-outline-width': 0, // 设置文本轮廓宽度
+
+                            //'text-rendering': 'optimizeLegibility', // 优化文本渲染
+                            //'text-shadow': '1px 1px 2px rgba(0, 0, 0, 0.3)',
+
+                            'font-family': 'Arial, sans-serif', // 设置字体族
+                            //'font-family': 'wf', // 设置字体族
+                            'font-size': '1.5em',
+                            'font-weight': 'none',
+                            //'width': 'label',
+                            'width': '100px',
+                            'height': '100px',
+
+
+                            'background-color': (ele) => {
+                                if (ele.data("bgcolor")) {
+                                    return ele.data("bgcolor");
+                                }
+                                else {
+                                    return "skyBlue";
+                                }
+                            },
+                            'border-color': 'rgb(21,81,138)',
+                            'border-style': 'solid',
+                            'border-width': 1,
+                            'label': 'data(name)',
+
+                            'background-image': 'data(icon)', // 使用节点数据中的图标 URL
+                            'background-fit': 'none', // 图标适应节点大小
+                            'background-clip': 'none', // 不裁剪图标
+                            'background-position-x': '100%', // 图标水平位置在右边缘
+                            'background-position-y': '0%', // 图标垂直位置在上边缘
+                            'background-width': 20, // 图标宽度
+                            'background-height': 20, // 图标高度
+                        }
+                    },
+                    {
+                        selector: 'node[type="memo"]',
+                        style: {
+                            'background-color': 'rgb(255,247,229)',
+                            'label': 'data(name)',
+                            'shape': 'bottomroundrectangle',
+                            'color': "black",
+                            'font-size': '1em',
+                        }
+                    },
+                    {
+                        selector: 'node:selected',
+                        style: {
+                            //'background-color': 'yellowgreen' // 选中节点的颜色
+                            'border-color': 'rgb(8,77,155)',
+                            'border-style': 'solid',
+                            'border-width': 3,
+                        }
+                    },
+                    {
+                        selector: 'edge',
+                        style: {
+                            'width': defaultCfg.lineWidth,
+                            'line-color': 'skyblue',
+                            'line-style': 'solid',
+                            'curve-style': 'bezier',
+                            'control-point-step-size': 60, // 控制点步长
+                            'target-arrow-shape': 'triangle',
+                            'target-arrow-border-width': 1,
+                            'target-arrow-border-color': 'gray',
+                            //'target-arrow-scale': 3, // 调整目标箭头的大小
+                            'source-arrow-color': '#ff0000', // 设置起始箭头颜色为红色
+                            'target-arrow-color': 'skyblue', // 设置结束箭头颜色为绿色
+                            'text-justification': 'auto', // 自动调整文本位置，使其在边上居中显示
+                            'text-halign': 'center', // 文本水平居中对齐
+                            'text-valign': 'top', // 垂直对齐为顶部
+                            'text-margin': '25px', // 设置统一的边距
+                            'text-clip': 'yes', // 确保文本不会超出边界
+                            'text-rotation': 'autorotate', // 根据边的曲度自动旋转文本
+                            'text-background-color': '#fffaf0', // 设置文本背景颜色为白色
+                            'text-background-opacity': 0.5, // 设置文本背景透明度为半透明
+                            'text-border': 'none', // 设置文本边框宽度
+                            'opacity': '0.9', // 设置透明度为半透明
+                            'font-size': '1em',
+                            'font-weight': 'normal',
+                            'color': 'rgb(56,56,56)',
+                            'label': 'data(label)', // 显示边的数据中的 label 字段
+                            //'source-label': 'data(source)', // 源端文本
+                            //'target-label': 'data(target)', // 目标端文本
+                            //'source-text-offset': 20, // 源端文本偏移
+                            //'target-text-offset': 20, // 目标端文本偏移
+                        }
+                    },
+
+                    // some style for the extension
+                    /*
+                    {
+                      selector: '.eh-handle',
+                      style: {
+                        'background-color': 'red',
+                        'width': 12,
+                        'height': 12,
+                        'shape': 'ellipse',
+                        'overlay-opacity': 0,
+                        'border-width': 12, // makes the handle easier to hit
+                        'border-opacity': 0
+                      }
+                    },
+
+                    {
+                      selector: '.eh-hover',
+                      style: {
+                        'background-color': 'red'
+                      }
+                    },
+
+                    {
+                      selector: '.eh-source',
+                      style: {
+                        'border-width': 2,
+                        'border-color': 'red'
+                      }
+                    },
+
+                    {
+                      selector: '.eh-target',
+                      style: {
+                        'border-width': 2,
+                        'border-color': 'red'
+                      }
+                    },
+
+                    {
+                      selector: '.eh-preview, .eh-ghost-edge',
+                      style: {
+                        'background-color': 'red',
+                        'line-color': 'red',
+                        'target-arrow-color': 'red',
+                        'source-arrow-color': 'red'
+                      }
+                    },
+
+                    {
+                      selector: '.eh-ghost-edge.eh-preview-active',
+                      style: {
+                        'opacity': 0
+                      }
+                    }
+                    */
+                ],
+
+                elements: null,
+            });
+
+
+            var contextMenu = cy.contextMenus({
+                menuItems: [
+                    {
+                        id: 'remove',
+                        content: 'remove',
+                        tooltipText: 'remove',
+                        image: { src: "assets/remove.svg", width: 12, height: 12, x: 6, y: 4 },
+                        selector: 'node, edge',
+                        onClickFunction: function (event) {
+                            var target = event.target || event.cyTarget;
+                            removed = target.remove();
+
+                            contextMenu.showMenuItem('undo-last-remove');
+                        },
+                        hasTrailingDivider: true
+                    },
+                    {
+                        id: 'undo-last-remove',
+                        content: 'undo last remove',
+                        selector: 'node, edge',
+                        show: false,
+                        coreAsWell: true,
+                        onClickFunction: function (event) {
+                            if (removed) {
+                                removed.restore();
+                            }
+                            contextMenu.hideMenuItem('undo-last-remove');
+                        },
+                        hasTrailingDivider: true
+                    },
+                    {
+                        id: 'color',
+                        content: 'change color',
+                        tooltipText: 'change color',
+                        selector: 'node',
+                        hasTrailingDivider: true,
+                        submenu: [
+                            {
+                                id: 'color-blue',
+                                content: 'blue',
+                                tooltipText: 'blue',
+                                onClickFunction: function (event) {
+                                    let target = event.target || event.cyTarget;
+                                    target.style('background-color', 'blue');
+                                },
+                                submenu: [
+                                    {
+                                        id: 'color-light-blue',
+                                        content: 'light blue',
+                                        tooltipText: 'light blue',
+                                        onClickFunction: function (event) {
+                                            let target = event.target || event.cyTarget;
+                                            target.style('background-color', 'lightblue');
+                                        },
+                                    },
+                                    {
+                                        id: 'color-dark-blue',
+                                        content: 'dark blue',
+                                        tooltipText: 'dark blue',
+                                        onClickFunction: function (event) {
+                                            let target = event.target || event.cyTarget;
+                                            target.style('background-color', 'darkblue');
+                                        },
+                                    },
+                                ],
+                            },
+                            {
+                                id: 'color-green',
+                                content: 'green',
+                                tooltipText: 'green',
+                                onClickFunction: function (event) {
+                                    let target = event.target || event.cyTarget;
+                                    target.style('background-color', 'green');
+                                },
+                            },
+                            {
+                                id: 'color-red',
+                                content: 'red',
+                                tooltipText: 'red',
+                                onClickFunction: function (event) {
+                                    let target = event.target || event.cyTarget;
+                                    target.style('background-color', 'red');
+                                },
+                            },
+                        ]
+                    },
+                    {
+                        id: 'add-node',
+                        content: 'add node',
+                        tooltipText: 'add node',
+                        image: { src: "assets/add.svg", width: 12, height: 12, x: 6, y: 4 },
+                        coreAsWell: true,
+                        onClickFunction: function (event) {
+                            var data = {
+                                group: 'nodes'
+                            };
+
+                            var pos = event.position || event.cyPosition;
+
+                            cy.add({
+                                data: data,
+                                position: {
+                                    x: pos.x,
+                                    y: pos.y
+                                }
+                            });
+                        }
+                    },
+                    {
+                        id: 'select-all-nodes',
+                        content: 'select all nodes',
+                        selector: 'node',
+                        coreAsWell: true,
+                        show: true,
+                        onClickFunction: function (event) {
+                            selectAllOfTheSameType('node');
+
+                            contextMenu.hideMenuItem('select-all-nodes');
+                            contextMenu.showMenuItem('unselect-all-nodes');
+                        }
+                    },
+                    {
+                        id: 'unselect-all-nodes',
+                        content: 'unselect all nodes',
+                        selector: 'node',
+                        coreAsWell: true,
+                        show: false,
+                        onClickFunction: function (event) {
+                            unselectAllOfTheSameType('node');
+
+                            contextMenu.showMenuItem('select-all-nodes');
+                            contextMenu.hideMenuItem('unselect-all-nodes');
+                        }
+                    },
+                    {
+                        id: 'select-all-edges',
+                        content: 'select all edges',
+                        selector: 'edge',
+                        coreAsWell: true,
+                        show: true,
+                        onClickFunction: function (event) {
+                            selectAllOfTheSameType('edge');
+
+                            contextMenu.hideMenuItem('select-all-edges');
+                            contextMenu.showMenuItem('unselect-all-edges');
+                        }
+                    },
+                    {
+                        id: 'unselect-all-edges',
+                        content: 'unselect all edges',
+                        selector: 'edge',
+                        coreAsWell: true,
+                        show: false,
+                        onClickFunction: function (event) {
+                            unselectAllOfTheSameType('edge');
+
+                            contextMenu.showMenuItem('select-all-edges');
+                            contextMenu.hideMenuItem('unselect-all-edges');
+                        }
+                    },
+                    {
+                        id: 'test',
+                        content: '测试菜单',
+                        selector: 'node',
+                        coreAsWell: false,
+                        show: true,
+                        onClickFunction: function (event) {
+                            alert("测试")
+                        }
+                    }
+                ]
+            });
+
+
+
+
+            cy.navigator({
+                container: '.cytoscape-navigator', // 小地图容器
+                viewLiveFramerate: 0, // 设置为0以提高性能
+                thumbnailEventFramerate: 30
+            });
+
+
+
+            cy.add({
+                nodes: datas,
+                edges: links,
+            });
+
+
+            //cy.zoom(1); // 设置缩放级别
+            //cy.center(); // 使图形居中显示
+            cy.fit(); // 使图形适应容器
+
+            if (cy.zoom() > 1) {
+                cy.zoom(1);
+                cy.center();
+            }
+
+            document.getElementById('cy').setAttribute("tabindex", "0");
+            document.getElementById('cy').addEventListener('keydown', function (event) {
+                debugger;
+            });
+
+
+            cy.on('dblclick', 'node', function (event) {
+                if (event.target.data("type")) {
+                    let result = prompt("请输入注释：", event.target.data("name"));
+                    if (result) {
+                        event.target.data('name', result);
+                    }
+                }
+                else {
+                    alert("ok");
+                }
+            });
+
+            cy.on('mouseover', 'node', function (event) {
+                var node = event.target;
+                var connectedEdges = node.connectedEdges();
+
+                // 加粗节点文本
+                node.style('font-weight', 'bold');
+
+                // 加粗连线及连线文本
+                connectedEdges.style({
+                    'width': defaultCfg.highlightLineWidth, // 增加连线宽度
+                    'font-weight': 'bold' // 加粗连线文本
+                });
+            });
+
+            cy.on('mouseout', 'node', function (event) {
+                var node = event.target;
+                var connectedEdges = node.connectedEdges();
+
+                // 恢复节点文本样式
+                node.style('font-weight', 'normal');
+
+                // 恢复连线及连线文本样式
+                connectedEdges.style({
+                    'width': defaultCfg.lineWidth, // 恢复连线宽度
+                    'font-weight': 'normal' // 恢复连线文本样式
+                });
+            });
+
+            cy.on('mouseover', 'edge', function (event) {
+                var edge = event.target;
+
+                // 高亮连线
+                edge.style({
+                    'width': defaultCfg.highlightLineWidth, // 增加连线宽度
+                    'font-weight': 'bold' // 加粗连线文本
+                });
+            });
+
+            cy.on('mouseout', 'edge', function (event) {
+                var edge = event.target;
+
+                // 恢复连线样式
+                edge.style({
+                    'width': defaultCfg.lineWidth, // 恢复连线宽度
+                    'font-weight': 'normal' // 恢复连线文本样式
+                });
+            });
+
+            cy.on('position', 'node', function (event) {
+                const nodeId = event.target.id();
+                const position = event.target.position();
+
+                // 获取当前存储的节点位置
+                const storedPositions = JSON.parse(localStorage.getItem('nodePositions')) || {};
+
+                // 更新节点位置
+                storedPositions[nodeId] = position;
+
+                // 保存到本地存储
+                localStorage.setItem('nodePositions', JSON.stringify(storedPositions));
+            });
+
+
+            cy.on("cxttap", function (event) {
+                cy.nodes().unselect();
+                event.target.select();
+            });
+
+            /*
+            cy.on("cxttap", "edge", function (event) {
+                cy.nodes().unselect();
+                event.target.select();
+            });*/
+            /*
+            cy.on("cxttap", "node", function (event) {
+                var target = event.target;
+
+                if (target === cy) {
+                    // 点击在画布上
+                    showContextMenu(nodeMenu, event.originalEvent, target);
+                } else {
+                    // 点击在元素上
+                    cy.nodes().unselect();
+                    event.target.select();
+
+                    console.log('右键点击了元素:', target.id());
+                    showContextMenu(nodeMenu, event.originalEvent, target);
+                }
+            });
+
+            cy.on("cxttap", "edge", function (event) {
+                var target = event.target;
+
+                if (target === cy) {
+                    // 点击在画布上
+                    showContextMenu(edgeMenu, event.originalEvent, target);
+                } else {
+                    // 点击在元素上
+                    console.log('右键点击了元素:', target.id());
+                    showContextMenu(edgeMenu, event.originalEvent, target);
+                }
+
+            });*/
+
+            // 监听点击事件以隐藏右键菜单
+            document.addEventListener('click', function (event) {
+                cy.container().focus();
+                if (event.button !== 2) { // 只有当点击不是右键时隐藏菜单
+                    hideContextMenu(edgeMenu);
+                    hideContextMenu(nodeMenu);
+                }
+            });
+        });
+    </script>
+</body>
+
+</html>

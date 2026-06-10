@@ -1,0 +1,14 @@
+﻿zl-leveltreelist {
+    display: block;
+    width: 100%;
+    height: 100%;
+    padding: 4px 8px;
+}
+
+    zl-leveltreelist > .dx-widget {
+        height: 100%;
+    }
+
+.dx-datagrid-content .dx-datagrid-table .dx-row > td {
+    vertical-align: middle;
+}

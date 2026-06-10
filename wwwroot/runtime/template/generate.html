@@ -1,0 +1,117 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+</head>
+<body>
+    <div class="zl-content-box-top">
+        <zl-content-header class="zl-content-header" id="contentHeader" title="#TMP_PAGE_NAME__"></zl-content-header>
+    </div>
+    <div id="contentArea" class="zl-content-box-bottom">
+        <zl-pagecontent class="zl-home" id="normalArea" ismobile="#TMP_IS_MOBILE__" layouttype="#TMP_LAYOUT_TYPE__">
+            <div class="zl-tools">
+                <div class="zl-tool" id="configBar">
+                    <div class="tools-power">
+                        <select class="tools-power-select"></select>
+                    </div>
+                </div>
+                <div id="designBar"></div>
+            </div>
+
+            <div class="zl-module">
+                <div class="page-container">
+                    <!-- 主要内容区域 -->
+                    <div class="row mx-0 hide-component" id="container">
+                        #TMP_PAGE_CONTENT__
+                    </div>
+                </div>
+            </div>
+        </zl-pagecontent>
+    </div>
+
+    <script type="module" id="pageScript">
+        import { Expression } from "/runtime/utils/expression.js?v=[import-ver]";
+        import { CommandMap, ParameterInfo, OperationCommand } from "/runtime/operation/operationdefine.js?v=[import-ver]";
+        window.pageMemory.Clear();
+        
+        const elePageContent = document.getElementById("normalArea");
+        try {
+            const env = elePageContent.GetScriptEnv('#TMP_PAGE_ID__');
+            const pageId = '#TMP_PAGE_ID__';
+
+            try {
+                await (async ({ page, window, globalThis, document, parent, self, setTimeout, setInterval, pageStorage }) => {
+                    //_componentxxx = null;
+
+                    #TMP_COMPONENT_DEFINE__
+
+                    try {
+
+                        //scriptCode.replaceAll("[import-ver]", window.viewBag?.CacheVerTime);
+                        #TMP_SCRIPT_CODE__
+
+                    }
+                    finally {
+                        page.InitEnv = function () {
+                            //_componentxxx = page.pageContent.ComponentList.get("${cptInfo.id}");
+                            #TMP_COMPONENT_SET__
+
+                        }
+                    }
+
+                })(env);
+            }
+            catch (e) {
+                zlHint.Error("页面自定义脚本执行异常", e);
+            }
+
+            //组件定义
+            #TMP_COMPONENT_CONFIG__
+
+
+            elePageContent.Init({
+                id: pageId,
+                ismobile: #TMP_IS_MOBILE__,
+                linkage: #TMP_LINKAGE__,
+                urlParameters: #TMP_URL_PARAMETER__,
+                allowExternalDataSource: #TMP_EXTERNAL_DATASOURCE__,
+            });
+
+            //载入组件依赖
+            #TMP_COMPONENT_DEPENDENCY__
+
+            //绑定组件实例
+            #TMP_COMPONENT_INSTANCE__
+
+            elePageContent.InitEnv();
+            if (elePageContent.onComponentLoaded) elePageContent.onComponentLoaded(elePageContent.pageContent);
+
+            //载入组件界面
+            #TMP_COMPONENT_LOADFACE__
+
+            if (elePageContent.onComponentRender) elePageContent.onComponentRender(elePageContent.pageContent);
+
+            //配置组件联动
+            elePageContent.SetLinkage();
+
+            //加载组件数据
+            #TMP_COMPONENT_LOADDATA__
+
+
+            //加载页面内容
+            elePageContent.LoadPage();
+        }
+        catch (e) {
+            if (elePageContent && '#TMP_PAGE_ID__' == window.loadPageId) {
+                zlHint.ShowError("页面加载异常", e);
+            }
+            else {
+                zlHint.Error("页面加载异常", e);
+            }
+        }
+
+        #TMP_OPER__
+    </script>
+</body>
+
+
+</html> 

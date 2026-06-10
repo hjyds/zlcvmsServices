@@ -1,0 +1,249 @@
+﻿
+zl-image {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+img.zl-image {
+    max-width: 100%;
+    max-height: 100%;
+}
+
+zl-pdf {
+    display: block;
+    height: 100%;
+    width: 100%;
+    overflow: hidden;
+}
+
+iframe.zl-pdf {
+    width: 100%;
+    height: 100%;
+    max-width: 100%;
+    max-height: 100%;
+    border: none;
+}
+
+zl-doc {
+    display: flex !important;
+    flex-wrap: nowrap;
+    height: 100%;
+}
+
+zl-doctree.zl-doc-tree-list {
+    flex: 0 0 300px;
+    max-width: 300px;
+    padding: 0;
+    position: relative;
+    z-index: 1;
+}
+
+.zl-doc-content iframe {
+    border: none;
+}
+
+.zl-doc-content {
+    padding: 4px;
+    height: calc(100% - 41px);
+}
+
+zl-ckeditor {
+    height: 100%;
+    width: 100%;
+    display: block;
+    overflow: auto;
+    padding: 4px 8px;
+}
+
+.ck.ck-editor {
+    color: var(--BodyText);
+}
+
+.zl-doc-type-container {
+    flex: 0 0 calc(100% - 300px);
+    max-width: calc(100% - 300px);
+    border-left: 1px solid var(--DisabledLines);
+}
+
+.zl-doc-type-container-notree {
+    flex: 0 0 calc(100%);
+    max-width: calc(100%);
+}
+
+.zl-doc-head {
+    height: 40px;
+    background-color: var(--NavigationAccent);
+    display: flex;
+    flex-wrap: wrap;
+}
+
+.zl-document-header {
+    display: flex;
+    align-items: center;
+    flex-wrap: nowrap;
+    justify-content: flex-end;
+    position: relative;
+    top: 4px;
+    z-index: 8;
+    height: 23px;
+}
+
+.zl-doc-head-info {
+    display: flex;
+    align-items: baseline;
+    color: var(--SubtleBodyText);
+    padding: 3px 4px 3px;
+    margin-right: auto;
+}
+
+span.zl-doc-head-info-name {
+    margin-right: 8px;
+}
+
+span.zl-doc-head-info-title {
+    font-size: 20px;
+    font-weight: bold;
+    color: var(--BodyText);
+    margin-left: 4px;
+    margin-right: 8px;
+    max-width: 200px;
+    display: inline-block;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+
+.header-info-name {
+    padding: 6px 8px;
+    font-size: 14px;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+    .header-info-name:hover {
+        background-color: var(--NavigationHoverBackground);
+    }
+
+    .header-info-name svg {
+        width: 16px;
+        height: 16px;
+        margin-right: 4px;
+        position: relative;
+        top: -2px;
+    }
+
+.zl-document-container {
+    width: 100%;
+    height: 100%;
+}
+
+.zl-document-header-info-title {
+    width: 100%;
+    font-size: 14px;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    overflow: hidden;
+}
+
+.zl-document-header-info-sub {
+    font-size: 12px;
+    color: var(--SubtleBodyText);
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    overflow: hidden;
+    width: 100%;
+}
+
+.zl-document-main-nav-a {
+    display: inline-block;
+    margin: 0 2px;
+    font-size: 13px;
+    font-weight: bold;
+    padding: 3px 2px;
+    min-width: 40px;
+    text-align: center;
+    border-bottom: 2px solid var(--ContentAccent1);
+}
+
+.doc-tree-svg > svg {
+    position: relative;
+    top: -2px;
+    margin-right: 4px;
+    width: 20px;
+    height: 20px;
+}
+
+.zl-document-main-nav {
+    width: 100%;
+    height: 30px;
+    padding: 0 4px;
+}
+
+.zl-document-main {
+    padding: 0px;
+    height: calc(100% - 1px);
+    margin-top: -22px;
+}
+
+.zl-document-main-list {
+    padding: 0;
+    height: calc(100% - 30px);
+    overflow: auto;
+}
+
+svg.icon.doc-tree-tools {
+    opacity: 0;
+    position: relative;
+    top: 2px;
+}
+
+tr.dx-row.dx-data-row:hover svg.icon.doc-tree-tools {
+    opacity: 1;
+}
+
+i.dx-icon.dx-svg-icon.dx-link-icon {
+    padding: 6px 9px 8px;
+    margin-top: 2px;
+    border-radius: 4px;
+}
+
+    i.dx-icon.dx-svg-icon.dx-link-icon ~ i.dx-icon.dx-svg-icon.dx-link-icon {
+        padding: 6px 2px 8px;
+    }
+
+    i.dx-icon.dx-svg-icon.dx-link-icon:has(~ i.dx-icon.dx-svg-icon.dx-link-icon ) {
+        padding: 6px 2px 8px;
+    }
+
+.zl-document-main-list.dx-treelist .dx-row > td.dx-command-edit-with-icons:last-child {
+    padding: 0;
+}
+
+.zl-document-main-list i.dx-icon.dx-svg-icon.dx-link-icon:hover {
+    background-color: var(--NavigationSelectedBackground);
+}
+
+.header-info-position .dropdown-toggle::after {
+    display: none;
+}
+
+.header-info-position.dropdown {
+    padding: 0 8px;
+}
+
+    .header-info-position.dropdown svg {
+        color: var(--ContentAccent1);
+    }
+
+.header-info-position .dropdown-menu {
+    padding: 1px;
+    min-width: 120px;
+}
+
+zl-doctree .dx-treelist-rowsview .dx-treelist-table-fixed .dx-treelist-icon-container {
+    top: 0;
+}

@@ -1,0 +1,13 @@
+[Unit]
+Description=中联危急值管理系统   
+
+[Service]
+WorkingDirectory=/usr/local/sbin/zlsoft/zlcvms
+ExecStart=/usr/share/dotnet10/dotnet /usr/local/sbin/zlsoft/zlcvms/zlcvmsServices.dll
+Restart=always
+RestartSec=3
+KillSignal=SIGINT
+SyslogIdentifier=zlcvmsServices
+
+[Install]
+WantedBy=multi-user.target

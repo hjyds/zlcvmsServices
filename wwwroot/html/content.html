@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>系统主页</title>
+    <link rel="icon" href="/runtime/color/zlimg/zlsoft.ico" type="image/x-icon">
+
+    <link rel="preload" as="script" href="/runtime/module/elementBase.js?v=[import-ver]" crossorigin>
+    <link rel="preload" as="script" href="/runtime/utils/zlCustomElement.js?v=[import-ver]" crossorigin>
+    <link rel="preload" as="script" href="/runtime/module/elementBase.js?v=[import-ver]" crossorigin>
+    <link rel="preload" as="script" href="/runtime/layout/layoutbase.js?v=[import-ver]" crossorigin>
+    <link rel="preload" as="script" href="/runtime/utils/designer.js?v=[import-ver]" crossorigin>
+    <link rel="preload" as="script" href="/runtime/component/componentfactory.js?v=[import-ver]" crossorigin>
+    <link rel="preload" as="script" href="/runtime/component/baseComponent.js?v=[import-ver]" crossorigin>
+    <link rel="preload" as="script" href="/runtime/utils/corehelper.js?v=[import-ver]" crossorigin>
+    <link rel="preload" as="script" href="/runtime/utils/domproxy.js?v=[import-ver]" crossorigin>
+    <link rel="preload" as="script" href="/runtime/api/hrsqmapi.js?v=[import-ver]" crossorigin>
+
+    <link rel="preload" as="script" href="/runtime/module/zlform/zlform.js?v=[import-ver]" crossorigin>
+
+    <script src="/lib/jquery-3.7.1/jquery.min.js"></script>
+    <script src="/lib/popper-2.0.0/popper.min.js"></script>
+    <script src="/lib/bootstrap-4.6.0/js/bootstrap.min.js"></script>
+    <link href="/lib/bootstrap-4.6.0/css/bootstrap.min.css" cssid="bootstrap" rel="stylesheet" />
+
+    <!--layer弹出层插件-->
+    <script src="/lib/layer-3.1.1/layer.js"></script>
+
+    <script>
+        window.ViewBag = {"isLevelLoad":"False","circleType":"外部数据库","udsCode":"zl_cvms","sysId":"c677436016b7a36a249511e6620359d0","udsCodeId":"db8f9b7c-f890-4040-97b8-da5c7e2b6c2d","isDevelop":"True","fileSaveType":"按时间存储","CircleInfo":"{\"resource_detail_id\":\"db8f9b7c-f890-4040-97b8-da5c7e2b6c2d\",\"resource_type_id\":\"9d60ea62-1ff1-42b6-bf78-270d41c99ad4\",\"detail_name\":\"危急值管理系统\",\"df16a9b8-8f3f-41f1-bc2a-dff9a0dc0a8b\":\"危急值管理系统\",\"b9f069d5-0b1a-4cb4-8d19-9f3123d0f4d5\":\"陈丹\",\"c5dd264c-d84a-465f-9fed-598b9f54e13d\":\"2026-05-26T19:04:31.593021\",\"0fe38cd1-8773-40c6-8106-ef1b897b7e87\":\"zl_cvms\",\"24a5591c-2a25-4175-a9c1-598950eca53d\":\"True\",\"3213904c-13bd-453b-ae62-c06c04f2c42e\":\"cvms\",\"4e99621d-2f66-4040-990b-131c53e5be67\":\"False\",\"6e61d49e-8fcf-4481-aefd-96cd777c0991\":\"True\",\"8cf0f60c-d423-49e6-b951-137100da9430\":\"True\",\"a63cf88d-030b-4833-aad3-37225aa84f4a\":\"False\",\"a831504b-b043-4269-9bb7-66029c79b388\":\"\",\"c2703124-f957-46e3-b9c5-52e61f833eba\":\"按时间存储\",\"cf25cd4a-cc3b-4165-a899-0808e5b1b958\":\"一直保留\",\"daf8f6c8-1806-40da-8658-d52ef2e5d8ac\":\"外部数据库\",\"dd4fd385-51c0-49fd-bfba-688cfac1a7e5\":\"False\",\"f4c14f71-286c-457d-97d3-a0372a17ab7a\":\"True\",\"fc86e0dd-b0c8-4424-9ff7-a30e542685a7\":\"\",\"fe8165dc-f981-483c-a1fe-6b6bd4fc2032\":\"\"}","EnableSSOAuth":true,"IsRelease":true,"Ver":"1.0.0","sysName":"db8f9b7c-f890-4040-97b8-da5c7e2b6c2d","orgUdsCode":"organization","sysUdsCode":"zlhrssys","CacheVerTime":"639161122474549534","theme":"住院产品"};
+        window.ViewBag.ReleaseWay = 0;
+    </script>
+
+    <link href="/runtime/color/color.css?v=[import-ver]" id="color" rel="stylesheet" />
+
+    <script type="module" src="/runtime/main/alone.startup.js?v=[import-ver]"></script>
+
+    <style>
+        .zl-content {
+            flex: 0 0 100%;
+            max-width: 100%;
+            height: 100%;
+        }
+
+        div#contentArea {
+            flex: 0 0 100%;
+            max-width: 100%;
+            height: 100%;
+        }
+
+        .zl-content-body {
+            height: 100%;
+        }
+
+        .zl-module {
+            height: 100%;
+        }
+
+        .message-btn-pos {
+            position: absolute;
+            right: 12px;
+            top: 4px;
+            z-index: 9;
+            width: 32px;
+            height: 32px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+            .message-btn-pos + .zl-content .zl-tools {
+                padding-right: 40px;
+            }
+
+            .message-btn-pos:hover {
+                background-color: var(--SubtleEmphasisBackground);
+            }
+
+        .message-btn-pos-discuss {
+            position: absolute;
+            right: 0;
+            top: 0;
+            z-index: 10;
+            background-color: var(--PageBackground);
+            height: 100%;
+        }
+
+        .zl-content .zl-content-box:has( + zl-discuss .zl-discuss-show) {
+            flex: 0 0 calc(100% - 350px);
+            max-width: calc(100% - 350px);
+        }
+    </style>
+</head>
+<body>
+    <div class="zl-container">        
+        <!-- 内容区域 -->
+        <div class="zl-content">
+            <div class="zl-content-body">
+                <div class="zl-content-side zl-tree-inited zl-hide"></div>
+                <div class="zl-content-box" id="contentBox"></div>
+            </div>
+        </div>
+    </div>
+
+    <script type="module">
+        import { PlatformHelper } from "/runtime/platform/platform.js?v=[import-ver]";
+        import { NoRepeatedClickHelper } from "/runtime/utils/norepeatedclickhelper.js?v=[import-ver]";
+
+        async function getStaticHtml(htmlPath) {
+            try {
+                const response = await fetch(htmlPath);
+
+                if (!response.ok) {
+                    throw new Error(`请求失败：${response.status} ${response.statusText}`);
+                }
+
+                const htmlContent = await response.text();
+                return htmlContent;
+
+            } catch (error) {
+                console.error('读取 HTML 文件失败：', error);
+                throw error; // 抛出错误，让调用方处理
+            }
+        }
+
+
+        //加载导航
+        window.onload = async function () {
+            const eleContentBox = document.getElementById("contentBox");
+            let pageId = HrsApp.PageUrlPar.id ?? HrsApp.PageUrlPar.pageid;
+
+            NoRepeatedClickHelper.RegNoRepeatedClick();
+
+            window.loadPageId = pageId;
+            getStaticHtml(`/html/_${pageId}.html`).then(async (html) => {
+                eleContentBox.style.visibility = "hidden";
+                try {
+                    eleContentBox.innerHTML = html;
+
+                    if (document.getElementById("normalArea").getAttribute("isMobile") === "true") {
+                        await PlatformHelper.PlatformAdapt(true);
+                    }
+                    else {
+                        await PlatformHelper.PlatformAdapt(false);
+                    }
+
+                    document.getElementsByClassName("zl-content-box-top")[0]?.classList.add("zl-hide");
+
+                    const pageScript = document.getElementById("pageScript");
+                    const exeScript = document.createElement("script");
+
+                    exeScript.setAttribute("type", "module");
+                    exeScript.innerHTML = pageScript.innerHTML;
+
+                    pageScript.remove();
+                    eleContentBox.appendChild(exeScript);
+                }
+                finally {
+                    setTimeout(() => {
+                        eleContentBox.style.visibility = "visible";
+                    }, 10);
+                }
+            });
+             
+        }
+
+
+    </script>
+</body>
+
+
+</html> 

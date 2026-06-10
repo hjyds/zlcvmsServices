@@ -1,0 +1,314 @@
+.zl-diagram-container {
+    width: 100%;
+    height: 100%;
+    position: relative;
+}
+
+.zl-diagram-diagram-container {
+    width: 100%;
+    height: 100%;
+    position: relative;
+}
+
+.zl-diagram-diagram-container-property-show {
+    width: calc(100% - 300px) !important;
+}
+
+.zl-diagram-diagram-content {
+    width: 100%;
+    height: 100%;
+}
+
+.zl-diagram-diagram-content-error-show {
+    height: calc(100% - 175px);
+}
+
+.zl-diagram-property-container {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 300px;
+    height: 100%;
+    background-color: var(--PageBackground);
+    border: 1px solid var(--DisabledLines);
+    display: none;
+}
+
+.zl-diagram-property-container-show {
+    display: block !important;
+}
+
+.zl-diagram-property-info-container {
+    overflow: auto;
+    height: calc(100% - 50px);
+}
+
+.zl-diagram-property-container iframe {
+    border: none;
+}
+
+.zl-diagram-node-icon {
+    min-width: 25px;
+    min-height: 25px;
+    max-width: 25px;
+    max-height: 25px;
+    margin-left: 10px;
+}
+
+.zl-diagram-node-text {
+    margin-left: 10px;
+}
+
+.zl-diagram-toolbox-text-item {
+    height: 30px;
+    display: flex;
+    flex-direction: row;
+    justify-content: flex-start;
+    align-items: center;
+}
+
+.zl-diagram-record-group {
+    font-size: 14px !important;
+    font-weight: bold;
+    margin-top: 10px;
+}
+
+.zl-diagram-record-item {
+    width: 100%;
+    height: auto;
+    position: relative;
+    padding-bottom: 5px;
+    padding-left: 10px;
+}
+
+.zl-diagram-record-label {
+    font-size: 14px !important;
+    padding: 0 4px;
+    margin: 8px 0 2px;
+    width: 100% !important;
+    align-items: center;
+    justify-content: flex-start;
+    color: var(--StrongBodyText);
+}
+
+.zl-diagram-record-input {
+    width: 100% !important;
+    padding: 0 4px;
+    display: flex;
+}
+
+.zl-diagram-input-button {
+    background-color: var(--PageBackground);
+    color: var(--BodyText);
+    border: 1px solid var(--DisabledLines);
+    border-radius: 4px;
+    padding: 5px 10px;
+    margin-top: 8px;
+    width: 100%;
+}
+.zl-diagram-input-button:hover {
+    background-color: var(--ButtonBackground);
+}
+
+.zl-diagram-property-add-branch-btn {
+    cursor: pointer;
+}
+
+.zl-diagram-property-add-branch-btn:hover {
+    outline: 1px solid #ccc;
+}
+
+.zl-diagram-property-form {
+    padding: 0px 10px;
+    height: auto !important;
+}
+
+.zl-diagram-property-btn-container {
+    display: flex;
+    flex-direction: row;
+    justify-content: flex-end;
+    align-items: center;
+    margin: 10px 0px;
+}
+
+.zl-diagram-property-btn {
+    margin: 0 5px;
+}
+
+/* .zl-diagram-property-btn-save {
+    height: 32px;
+    padding: 4px 10px;
+    font-size: 14px;
+    background-color: var(--ButtonPressedBackground);
+    color: var(--ButtonText);
+    width: fit-content;
+    cursor: pointer;
+    border: none;
+} */
+.zl-diagram-property-btn-cancel {
+    height: 32px;
+    padding: 4px 20px 6px;
+    font-size: 14px;
+    font-weight: 600;
+    width: fit-content;
+    border: 1px solid var(--EmphasisBackground);
+    background-color: var(--EmphasisBackground);
+    color: var(--StrongBodyText);
+    border-radius: 0;
+    text-align: center;
+}
+
+.zl-diagram-property-branch-row {
+    display: flex;
+    align-items: center;
+    white-space: nowrap;
+}
+
+.zl-diagram-property-branch-label {
+    text-align: right;
+    margin-right: 10px;
+    width: 120px;
+}
+
+.zl-diagram-property-branch-value {
+    text-align: left;
+    width: 100px;
+    border: none;
+    border-bottom: 1px solid var(--DisabledLines);
+    height: 30px;
+}
+
+.zl-diagram-property-branch-value:focus {
+    outline: none;
+}
+
+.zl-diagram-property-branch-delete-btn {
+    background-color: transparent;
+    border: none;
+    outline: none;
+}
+
+.zl-diagram-property-branch-table-container {
+    display: block;
+}
+
+.dx-diagram-toolbar .dx-diagram-color-edit-item .dx-dropdowneditor-field-template-wrapper .dx-icon,
+.dx-diagram-toolbar .dx-diagram-image-dropdown-item .dx-dropdowneditor-field-template-wrapper .dx-icon,
+.dx-dropdownmenu-popup .dx-diagram-color-edit-item .dx-dropdowneditor-field-template-wrapper .dx-icon,
+.dx-dropdownmenu-popup .dx-diagram-image-dropdown-item .dx-dropdowneditor-field-template-wrapper .dx-icon {
+    color: var(--BodyText);
+    border-bottom-color: var(--BodyText) !important;
+}
+
+.dx-button-mode-outlined .dx-icon {
+    color: var(--BodyText);
+}
+
+.dx-accordion-item-title {
+    color: var(--BodyText);
+}
+
+.dx-accordion-item-title::before {
+    color: var(--BodyText);
+}
+
+.dx-diagram-properties-panel,
+.dx-diagram-toolbox-panel {
+    background: var(--PageBackground);
+}
+
+.dx-diagram .dxdi-control .dxdi-canvas {
+    background-color: var(--PageBackground);
+}
+
+.dxdi-canvas .page {
+    fill: var(--PageBackground);
+}
+
+.dxdi-canvas .grid-outer-line {
+    stroke: var(--ButtonGlyphDisabled);
+}
+
+.dxdi-canvas .shape ellipse,
+.dxdi-canvas .shape line,
+.dxdi-canvas .shape path,
+.dxdi-canvas .shape rect,
+.dxdi-canvas .toolbox-item ellipse,
+.dxdi-canvas .toolbox-item line,
+.dxdi-canvas .toolbox-item path,
+.dxdi-canvas .toolbox-item rect {
+    stroke: var(--PageBackground);
+    fill: var(--BodyText);
+}
+
+.dxdi-canvas .shape text,
+.dxdi-canvas .toolbox-item text {
+    fill: var(--BodyText);
+}
+
+.dxdi-canvas .shape text[appliedSize="4620"] {
+    fill: var(--PageBackground);
+}
+
+.dx-diagram .dxdi-control:not(.focused) .dxdi-canvas .geometry-mark,
+.dx-diagram .dxdi-control:not(.focused) .dxdi-canvas .selection-mark {
+    stroke: var(--SubtleBodyText);
+}
+
+.form-control:focus {
+    box-shadow: none;
+}
+
+.zl-diagram-property-btn-cancel:hover {
+    background-color: var(--HeaderSubtleText);
+}
+
+.dxdi-canvas .connector text {
+    fill: var(--BodyText);
+    filter: none;
+}
+
+.dxdi-canvas .connector line,
+.dxdi-canvas .connector path {
+    stroke: var(--BodyText);
+}
+
+.zl-diagram-error-container {
+    position: absolute;
+    bottom: 10px;
+    left: 2px;
+    background-color: var(--PageBackground);
+    display: none;
+}
+
+.zl-diagram-error-container-show {
+    display: block;
+}
+
+.zl-diagram-error-msg {
+    display: flex;
+    align-items: center;
+}
+
+.zl-diagram-error-icon {
+    display: flex;
+    align-items: center;
+}
+
+.dx-diagram-toolbox-popup {
+    z-index: 1 !important;
+}
+
+.dx-diagram-toolbox-panel path {
+    fill: var(--BodyText);
+    stroke: var(--PageBackground);
+}
+
+.dx-diagram-toolbox-panel rect {
+    fill: var(--PageBackground);
+    stroke: var(--BodyText);
+}
+
+.dxdi-canvas .shape rect:has(~ .shape-expand-btn) {
+    stroke: var(--BodyText);
+}

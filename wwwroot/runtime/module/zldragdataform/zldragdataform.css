@@ -1,0 +1,16 @@
+.zl-drag-data-form-record-container {
+    position: relative;
+    width: 100%;
+    height: calc(100% - 40px);
+}
+
+.zl-drag-data-form-btn-container {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+}
+
+.zl-drag-data-form-record-row{
+    margin: 5px;
+}

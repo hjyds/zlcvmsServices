@@ -1,0 +1,284 @@
+.zl-monitor-container {
+    width: 100%;
+    height: 100%;
+    padding-right: 8px;
+}
+
+.zl-monitor-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-content: flex-start;
+    width: 100%;
+    height: 100%;
+}
+
+.zl-monitor-left {
+    flex: 0 0 calc(90% - 200px);
+    max-width: calc(90% - 200px);
+    height: 100%;
+    min-width: 300px;
+}
+
+.zl-monitor-right {
+    flex: 0 0 calc(10% + 200px);
+    max-width: calc(10% + 200px);
+    height: 100%;
+    padding: 0 4px;
+    border-left: 1px solid var(--DisabledLines);
+}
+
+.zl-monitor-item {
+    display: inline-flex;
+    flex-wrap: nowrap;
+    align-items: center;
+    height: 30px;
+    margin-right: 12px;
+}
+
+.zl-monitor-col {
+    flex: 0 0 180px;
+    max-width: 180px;
+}
+
+.zl-monitor-select {
+    width: 100%;
+    height: 32px;
+    border: none;
+    border-bottom: 1px solid var(--DisabledLines);
+    background-color: transparent;
+    color: var(--BodyText);
+}
+
+.zl-monitor-chart-label {
+    padding-left: 4px;
+}
+
+.zl-monitor-label {
+    padding-left: 4px;
+    padding-right: 4px;
+    white-space: nowrap;
+}
+
+.zl-monitor-filter {
+    width: 100%;
+    overflow-y: hidden;
+    display: flex;
+    flex-wrap: nowrap;
+    height: 40px;
+    align-items: center;
+}
+
+.zl-monitor-chart {
+    width: 100%;
+    height: 100%
+}
+
+.zl-monitor-chart.zl-monitor-charts {
+    height: calc(100% - 40px);
+    padding: 4px 0;
+}
+
+.zl-monitor-list {
+    height: 100%;
+    width: 100% !important;
+    max-width: 100% !important;
+    padding-bottom: 4px;
+}
+
+.zl-monitor-select:focus {
+    outline: none;
+}
+
+.zl-monitor-select option {
+    background-color: var(--PageBackground);
+    color: var(--BodyText);
+}
+
+.zl-content-box-bottom:has( .zl-monitor-container) {
+    overflow: initial;
+}
+
+.lay_layout-fill .lay_editable-component:has( .zl-monitor-container) {
+    overflow: initial;
+}
+
+.zl-monitor-hidden {
+    display: none;
+}
+
+.zl-monitor-chart-top {
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: center;
+    position: absolute;
+    right: 0;
+    top: 0;
+    z-index: 3;
+}
+
+.zl-monitor-chart-content {
+    width: 100%;
+    height: 100%;
+}
+
+.zl-monitor-show-info {
+    width: 100%;
+    height: 100%;
+}
+
+.zl-monitor-left:has(+ .zl-monitor-hidden) {
+    flex: 0 0 100%;
+    max-width: 100%;
+}
+
+.zl-monitor-btn-show-info {
+    border: none;
+    background-color: transparent;
+    color: var(--ContentAccent1);
+    text-align: right;
+    position: absolute;
+    left: 0;
+    opacity: 0;
+    width: 100%;
+    z-index: 4;
+}
+
+.zl-monitor-chart-top:hover .zl-monitor-chart-name {
+    opacity: 0;
+}
+
+.zl-monitor-chart-top:hover .zl-monitor-btn-show-info {
+    opacity: 1;
+}
+
+.zl-monitor-chart-row {
+    display: flex;
+    align-items: center;
+    height: 34px;
+    flex-wrap: nowrap;
+}
+
+.uds {
+    min-width: 300px;
+}
+
+.zl-monitor-chart-name {
+    font-size: 15px;
+    position: relative;
+    top: 2px;
+    color: var(--StrongBodyText);
+    font-weight: 600;
+}
+
+.monitor-chart-list {
+    height: calc(100% - 34px);
+    width: 100%;
+    display: flex;
+    flex-wrap: wrap;
+    align-content: flex-start;
+}
+
+
+.zl-monitor-chart-container {
+    position: relative;
+    flex: 0 0 25%;
+    max-width: 25%;
+    height: 25%;
+}
+
+.monitor-chart-list-1 > .zl-monitor-chart-container {
+    flex: 0 0 100%;
+    max-width: 100%;
+    height: 100%;
+}
+
+.monitor-chart-list-2 > .zl-monitor-chart-container {
+    flex: 0 0 50%;
+    max-width: 50%;
+    height: 100%;
+}
+
+.monitor-chart-list-3 > .zl-monitor-chart-container {
+    flex: 0 0 50%;
+    max-width: 50%;
+    height: 50%;
+}
+
+.monitor-chart-list-4 > .zl-monitor-chart-container {
+    flex: 0 0 50%;
+    max-width: 50%;
+    height: 50%;
+}
+
+.monitor-chart-list-5 > .zl-monitor-chart-container {
+    flex: 0 0 33.3333%;
+    max-width: 33.3333%;
+    height: 50%;
+}
+
+.monitor-chart-list-6 > .zl-monitor-chart-container {
+    flex: 0 0 33.3333%;
+    max-width: 33.3333%;
+    height: 50%;
+}
+
+.monitor-chart-list-7 > .zl-monitor-chart-container {
+    flex: 0 0 33.3333%;
+    max-width: 33.3333%;
+    height: 33.3333%;
+}
+
+.monitor-chart-list-8 > .zl-monitor-chart-container {
+    flex: 0 0 33.3333%;
+    max-width: 33.3333%;    
+    height: 33.3333%;
+}
+
+.monitor-chart-list-9 > .zl-monitor-chart-container {
+    flex: 0 0 33.3333%;
+    max-width: 33.3333%;
+    height: 33.3333%;
+}
+
+.monitor-chart-list-10 > .zl-monitor-chart-container {
+    flex: 0 0 25%;
+    max-width: 25%;
+    height: 33.3333%;
+}
+
+.monitor-chart-list-11 > .zl-monitor-chart-container {
+    flex: 0 0 25%;
+    max-width: 25%;
+    height: 33.3333%;
+}
+
+.monitor-chart-list-12 > .zl-monitor-chart-container {
+    flex: 0 0 25%;
+    max-width: 25%;
+    height: 33.3333%;
+}
+
+.monitor-chart-list-13 > .zl-monitor-chart-container {
+    flex: 0 0 25%;
+    max-width: 25%;
+    height: 25%;
+}
+
+
+.monitor-chart-list-14 > .zl-monitor-chart-container {
+    flex: 0 0 25%;
+    max-width: 25%;
+    height: 25%;
+}
+
+.monitor-chart-list-15 > .zl-monitor-chart-container {
+    flex: 0 0 25%;
+    max-width: 25%;
+    height: 25%;
+}
+
+.monitor-chart-list-16 > .zl-monitor-chart-container {
+    flex: 0 0 25%;
+    max-width: 25%;
+    height: 25%;
+}

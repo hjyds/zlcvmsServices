@@ -1,0 +1,166 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>系统主页</title>
+    <link rel="icon" href="/runtime/color/zlimg/zlsoft.ico" type="image/x-icon">
+
+    <link rel="preload" as="script" href="/runtime/module/elementBase.js?v=[import-ver]" crossorigin>
+    <link rel="preload" as="script" href="/runtime/utils/zlCustomElement.js?v=[import-ver]" crossorigin>
+    <link rel="preload" as="script" href="/runtime/module/elementBase.js?v=[import-ver]" crossorigin>
+    <link rel="preload" as="script" href="/runtime/layout/layoutbase.js?v=[import-ver]" crossorigin>
+    <link rel="preload" as="script" href="/runtime/utils/designer.js?v=[import-ver]" crossorigin>
+    <link rel="preload" as="script" href="/runtime/component/componentfactory.js?v=[import-ver]" crossorigin>
+    <link rel="preload" as="script" href="/runtime/component/baseComponent.js?v=[import-ver]" crossorigin>
+    <link rel="preload" as="script" href="/runtime/utils/corehelper.js?v=[import-ver]" crossorigin>
+    <link rel="preload" as="script" href="/runtime/utils/domproxy.js?v=[import-ver]" crossorigin>
+    <link rel="preload" as="script" href="/runtime/api/hrsqmapi.js?v=[import-ver]" crossorigin>
+
+    <link rel="preload" as="script" href="/runtime/module/zlheader/zlheader.js?v=[import-ver]" crossorigin>
+    <link rel="preload" as="script" href="/runtime/module/zlform/zlform.js?v=[import-ver]" crossorigin>
+    <link rel="preload" as="script" href="/runtime/module/zlContentHeader/zlContentHeader.js?v=[import-ver]" crossorigin>
+    <link rel="preload" as="script" href="/runtime/module/zlteamtree/zlteamtree.js?v=[import-ver]" crossorigin>
+
+    <script src="/lib/jquery-3.7.1/jquery.min.js"></script>
+    <script src="/lib/popper-2.0.0/popper.min.js"></script>
+    <script src="/lib/bootstrap-4.6.0/js/bootstrap.min.js"></script>
+    <link href="/lib/bootstrap-4.6.0/css/bootstrap.min.css" cssid="bootstrap" rel="stylesheet" />
+
+    <!--layer弹出层插件-->
+    <script src="/lib/layer-3.1.1/layer.js"></script>
+
+    <script>
+        window.ViewBag = #TMP_VIEW_BAG__;
+        window.ViewBag.ReleaseWay = 0;
+    </script>
+
+    <link href="/runtime/color/color.css?v=[import-ver]" id="color" rel="stylesheet" />
+
+    <script type="module" src="/runtime/main/alone.startup.js?v=[import-ver]"></script>
+
+    <style>
+        .zl-header-function {
+            background-color: transparent !important;
+        }
+
+        .function-dropdown:hover {
+            background-color: transparent !important;
+        }
+    </style>
+
+</head>
+<body>
+    <div class="zl-container">
+        <!-- 顶部导航栏 -->
+        <zl-header class="zl-header" id="header"></zl-header>
+        
+        <!-- 内容区域 -->
+        <div class="zl-content">
+            <div class="zl-content-body">
+                <div class="zl-content-side">
+                    <zl-teamtree class="zl-teamTree" id="teamTree"></zl-teamtree>
+                </div>
+                <div class="zl-content-box" id="contentBox">
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <script type="module">
+        import { PlatformHelper } from "/runtime/platform/platform.js?v=[import-ver]";
+        import { NoRepeatedClickHelper } from "/runtime/utils/norepeatedclickhelper.js?v=[import-ver]";
+
+        async function getStaticHtml(htmlPath) {
+            try {
+                const response = await fetch(htmlPath);
+
+                if (!response.ok) {
+                    throw new Error(`请求失败：${response.status} ${response.statusText}`);
+                }
+
+                const htmlContent = await response.text();
+                return htmlContent;
+
+            } catch (error) {
+                console.error('读取 HTML 文件失败：', error);
+                throw error; // 抛出错误，让调用方处理
+            }
+        }
+
+
+        //加载导航
+        window.onload = async function () {
+            await PlatformHelper.AllPlatform();
+
+            NoRepeatedClickHelper.RegNoRepeatedClick();
+
+            let isFirstLoad = false;
+
+            //初始化目录树
+            const zl_teamtree = document.getElementById("teamTree");
+            const eleContentBox = document.getElementById("contentBox");
+
+            let { Data: data, View: view, Icon: icons } = #TMP_NAVSTRUCTOR__;
+            let pageId;
+
+            if (!view) return;
+
+            zl_teamtree.Init({
+                data,
+                view,
+                opers:[],
+                icons,
+                structs:[],
+                nodeClick: (nodeId, pageData, option) => {
+                    if (isFirstLoad) {
+                        console.clear();
+                        AbortXHR();
+                    }
+                                        
+                    if (window.define) delete define.amd;
+                    if (pageId && pageData.nodeId === pageId) return;
+                    pageId = pageData.nodeId;
+
+
+                    eleContentBox.replaceChildren();
+
+                    if (pageData.srcTypeId === "c22a36b5-fe3d-165f-bfaa-b3e5b34199df") {
+                        isFirstLoad = true;
+
+                        window.loadPageId = pageData.nodeId;
+                        getStaticHtml(`/html/_${pageData.nodeId}.html`).then(html => {
+                            eleContentBox.innerHTML = html;
+
+                            const pageScript = document.getElementById("pageScript");
+                            const exeScript = document.createElement("script");
+
+                            exeScript.setAttribute("type", "module");
+                            exeScript.innerHTML = pageScript.innerHTML;
+
+                            pageScript.remove();
+                            eleContentBox.appendChild(exeScript);
+                        });
+                    }
+                    else if (pageData.srcTypeId === "d9d3a1ba-bb83-4013-b4aa-8613b9179885") {
+                        //加载自定义页面  customhtml/测试自定义页面/index.html
+                        const customPage = document.createElement("iframe");
+                        customPage.src = `/customhtml/${pageData.nodeName}/index.html`;
+                        customPage.style.border = "none";
+                        customPage.style.width = "100%";
+                        customPage.style.height = "100%";
+                        eleContentBox.appendChild(customPage);
+                    }
+                }
+            });
+
+            document.querySelector(".zl-content-side").classList.add("zl-tree-inited");
+        }
+
+
+    </script>
+</body>
+
+
+</html> 

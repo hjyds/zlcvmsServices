@@ -1,0 +1,782 @@
+{
+  "Version": "1",
+  "ThemeCacheToken": "/sites/test::61:",
+  "IsInverted": true,
+  "IsDefault": false,
+  "NoImageRecoloring": false,
+  "BackgroundImageUri": "064710ad-82e5-420d-ac6a-de6f7b1417d2bkimage-9B12EC02.jpg",
+  "Palette": {
+    "Colors": {
+      "BodyText": {
+        "DefaultColor": {
+          "A": 255,
+          "R": 216,
+          "G": 216,
+          "B": 216
+        }
+      },
+      "SubtleBodyText": {
+        "DefaultColor": {
+          "A": 255,
+          "R": 172,
+          "G": 172,
+          "B": 172
+        }
+      },
+      "StrongBodyText": {
+        "DefaultColor": {
+          "A": 255,
+          "R": 247,
+          "G": 247,
+          "B": 247
+        }
+      },
+      "DisabledText": {
+        "DefaultColor": {
+          "A": 255,
+          "R": 140,
+          "G": 140,
+          "B": 140
+        }
+      },
+      "SiteTitle": {
+        "DefaultColor": {
+          "A": 255,
+          "R": 242,
+          "G": 43,
+          "B": 176
+        }
+      },
+      "WebPartHeading": {
+        "DefaultColor": {
+          "A": 255,
+          "R": 216,
+          "G": 216,
+          "B": 216
+        }
+      },
+      "ErrorText": {
+        "DefaultColor": {
+          "A": 255,
+          "R": 255,
+          "G": 0,
+          "B": 0
+        }
+      },
+      "AccentText": {
+        "DefaultColor": {
+          "A": 255,
+          "R": 242,
+          "G": 43,
+          "B": 176
+        }
+      },
+      "SearchURL": {
+        "DefaultColor": {
+          "A": 255,
+          "R": 53,
+          "G": 135,
+          "B": 0
+        }
+      },
+      "Hyperlink": {
+        "DefaultColor": {
+          "A": 255,
+          "R": 242,
+          "G": 43,
+          "B": 176
+        }
+      },
+      "Hyperlinkfollowed": {
+        "DefaultColor": {
+          "A": 255,
+          "R": 214,
+          "G": 149,
+          "B": 185
+        }
+      },
+      "HyperlinkActive": {
+        "DefaultColor": {
+          "A": 255,
+          "R": 207,
+          "G": 11,
+          "B": 143
+        }
+      },
+      "CommandLinks": {
+        "DefaultColor": {
+          "A": 255,
+          "R": 183,
+          "G": 179,
+          "B": 172
+        }
+      },
+      "CommandLinksSecondary": {
+        "DefaultColor": {
+          "A": 255,
+          "R": 147,
+          "G": 142,
+          "B": 132
+        }
+      },
+      "CommandLinksHover": {
+        "DefaultColor": {
+          "A": 242,
+          "R": 0,
+          "G": 0,
+          "B": 0
+        }
+      },
+      "CommandLinksPressed": {
+        "DefaultColor": {
+          "A": 153,
+          "R": 0,
+          "G": 0,
+          "B": 0
+        }
+      },
+      "CommandLinksDisabled": {
+        "DefaultColor": {
+          "A": 255,
+          "R": 122,
+          "G": 116,
+          "B": 105
+        }
+      },
+      "BackgroundOverlay": {
+        "DefaultColor": {
+          "A": 166,
+          "R": 0,
+          "G": 0,
+          "B": 0
+        }
+      },
+      "DisabledBackground": {
+        "DefaultColor": {
+          "A": 203,
+          "R": 0,
+          "G": 0,
+          "B": 0
+        }
+      },
+      "PageBackground": {
+        "DefaultColor": {
+          "A": 255,
+          "R": 0,
+          "G": 0,
+          "B": 0
+        }
+      },
+      "HeaderBackground": {
+        "DefaultColor": {
+          "A": 102,
+          "R": 0,
+          "G": 0,
+          "B": 0
+        }
+      },
+      "FooterBackground": {
+        "DefaultColor": {
+          "A": 127,
+          "R": 0,
+          "G": 0,
+          "B": 0
+        }
+      },
+      "SelectionBackground": {
+        "DefaultColor": {
+          "A": 127,
+          "R": 199,
+          "G": 80,
+          "B": 147
+        }
+      },
+      "HoverBackground": {
+        "DefaultColor": {
+          "A": 89,
+          "R": 205,
+          "G": 69,
+          "B": 50
+        }
+      },
+      "RowAccent": {
+        "DefaultColor": {
+          "A": 102,
+          "R": 105,
+          "G": 105,
+          "B": 105
+        }
+      },
+      "StrongLines": {
+        "DefaultColor": {
+          "A": 255,
+          "R": 200,
+          "G": 200,
+          "B": 200
+        }
+      },
+      "Lines": {
+        "DefaultColor": {
+          "A": 255,
+          "R": 114,
+          "G": 104,
+          "B": 104
+        }
+      },
+      "SubtleLines": {
+        "DefaultColor": {
+          "A": 255,
+          "R": 31,
+          "G": 31,
+          "B": 31
+        }
+      },
+      "DisabledLines": {
+        "DefaultColor": {
+          "A": 255,
+          "R": 82,
+          "G": 78,
+          "B": 70
+        }
+      },
+      "AccentLines": {
+        "DefaultColor": {
+          "A": 255,
+          "R": 242,
+          "G": 43,
+          "B": 176
+        }
+      },
+      "DialogBorder": {
+        "DefaultColor": {
+          "A": 255,
+          "R": 71,
+          "G": 71,
+          "B": 63
+        }
+      },
+      "Navigation": {
+        "DefaultColor": {
+          "A": 255,
+          "R": 216,
+          "G": 216,
+          "B": 216
+        }
+      },
+      "NavigationAccent": {
+        "DefaultColor": {
+          "A": 255,
+          "R": 51,
+          "G": 51,
+          "B": 51
+        }
+      },
+      "NavigationHover": {
+        "DefaultColor": {
+          "A": 255,
+          "R": 33,
+          "G": 33,
+          "B": 33
+        }
+      },
+      "NavigationPressed": {
+        "DefaultColor": {
+          "A": 255,
+          "R": 51,
+          "G": 51,
+          "B": 51
+        }
+      },
+      "NavigationHoverBackground": {
+        "DefaultColor": {
+          "A": 255,
+          "R": 51,
+          "G": 51,
+          "B": 51
+        }
+      },
+      "NavigationSelectedBackground": {
+        "DefaultColor": {
+          "A": 255,
+          "R": 102,
+          "G": 102,
+          "B": 102
+        }
+      },
+      "EmphasisText": {
+        "DefaultColor": {
+          "A": 255,
+          "R": 0,
+          "G": 0,
+          "B": 0
+        }
+      },
+      "EmphasisBackground": {
+        "DefaultColor": {
+          "A": 255,
+          "R": 102,
+          "G": 102,
+          "B": 102
+        }
+      },
+      "EmphasisHoverBackground": {
+        "DefaultColor": {
+          "A": 255,
+          "R": 218,
+          "G": 52,
+          "B": 162
+        }
+      },
+      "EmphasisBorder": {
+        "DefaultColor": {
+          "A": 255,
+          "R": 139,
+          "G": 32,
+          "B": 100
+        }
+      },
+      "EmphasisHoverBorder": {
+        "DefaultColor": {
+          "A": 255,
+          "R": 139,
+          "G": 32,
+          "B": 100
+        }
+      },
+      "SubtleEmphasisText": {
+        "DefaultColor": {
+          "A": 255,
+          "R": 153,
+          "G": 153,
+          "B": 153
+        }
+      },
+      "SubtleEmphasisCommandLinks": {
+        "DefaultColor": {
+          "A": 255,
+          "R": 140,
+          "G": 135,
+          "B": 124
+        }
+      },
+      "SubtleEmphasisBackground": {
+        "DefaultColor": {
+          "A": 204,
+          "R": 0,
+          "G": 0,
+          "B": 0
+        }
+      },
+      "TopBarText": {
+        "DefaultColor": {
+          "A": 255,
+          "R": 207,
+          "G": 190,
+          "B": 170
+        }
+      },
+      "TopBarBackground": {
+        "DefaultColor": {
+          "A": 191,
+          "R": 0,
+          "G": 0,
+          "B": 0
+        }
+      },
+      "TopBarHoverText": {
+        "DefaultColor": {
+          "A": 255,
+          "R": 226,
+          "G": 216,
+          "B": 204
+        }
+      },
+      "TopBarPressedText": {
+        "DefaultColor": {
+          "A": 255,
+          "R": 207,
+          "G": 190,
+          "B": 170
+        }
+      },
+      "HeaderText": {
+        "DefaultColor": {
+          "A": 255,
+          "R": 216,
+          "G": 216,
+          "B": 216
+        }
+      },
+      "HeaderSubtleText": {
+        "DefaultColor": {
+          "A": 255,
+          "R": 112,
+          "G": 112,
+          "B": 112
+        }
+      },
+      "HeaderDisableText": {
+        "DefaultColor": {
+          "A": 255,
+          "R": 95,
+          "G": 90,
+          "B": 81
+        }
+      },
+      "HeaderNavigationText": {
+        "DefaultColor": {
+          "A": 255,
+          "R": 216,
+          "G": 216,
+          "B": 216
+        }
+      },
+      "HeaderNavigationHoverText": {
+        "DefaultColor": {
+          "A": 255,
+          "R": 248,
+          "G": 248,
+          "B": 248
+        }
+      },
+      "HeaderNavigationPressedText": {
+        "DefaultColor": {
+          "A": 255,
+          "R": 216,
+          "G": 216,
+          "B": 216
+        }
+      },
+      "HeaderNavigationSelectedText": {
+        "DefaultColor": {
+          "A": 255,
+          "R": 242,
+          "G": 43,
+          "B": 176
+        }
+      },
+      "HeaderLines": {
+        "DefaultColor": {
+          "A": 255,
+          "R": 113,
+          "G": 103,
+          "B": 103
+        }
+      },
+      "HeaderStrongLines": {
+        "DefaultColor": {
+          "A": 255,
+          "R": 155,
+          "G": 145,
+          "B": 145
+        }
+      },
+      "HeaderAccentLines": {
+        "DefaultColor": {
+          "A": 255,
+          "R": 242,
+          "G": 43,
+          "B": 176
+        }
+      },
+      "HeaderSubtleLines": {
+        "DefaultColor": {
+          "A": 255,
+          "R": 71,
+          "G": 63,
+          "B": 63
+        }
+      },
+      "HeaderDisabledLines": {
+        "DefaultColor": {
+          "A": 255,
+          "R": 82,
+          "G": 78,
+          "B": 70
+        }
+      },
+      "HeaderDisabledBackground": {
+        "DefaultColor": {
+          "A": 255,
+          "R": 15,
+          "G": 13,
+          "B": 10
+        }
+      },
+      "HeaderFlyoutBorder": {
+        "DefaultColor": {
+          "A": 255,
+          "R": 71,
+          "G": 71,
+          "B": 63
+        }
+      },
+      "HeaderSiteTitle": {
+        "DefaultColor": {
+          "A": 255,
+          "R": 242,
+          "G": 43,
+          "B": 176
+        }
+      },
+      "SuiteBarBackground": {
+        "DefaultColor": {
+          "A": 255,
+          "R": 0,
+          "G": 0,
+          "B": 0
+        }
+      },
+      "SuiteBarHoverBackground": {
+        "DefaultColor": {
+          "A": 255,
+          "R": 139,
+          "G": 32,
+          "B": 100
+        }
+      },
+      "SuiteBarText": {
+        "DefaultColor": {
+          "A": 255,
+          "R": 216,
+          "G": 216,
+          "B": 216
+        }
+      },
+      "SuiteBarDisabledText": {
+        "DefaultColor": {
+          "A": 255,
+          "R": 195,
+          "G": 195,
+          "B": 195
+        }
+      },
+      "ButtonText": {
+        "DefaultColor": {
+          "A": 255,
+          "R": 191,
+          "G": 191,
+          "B": 191
+        }
+      },
+      "ButtonDisabledText": {
+        "DefaultColor": {
+          "A": 255,
+          "R": 81,
+          "G": 77,
+          "B": 69
+        }
+      },
+      "ButtonBackground": {
+        "DefaultColor": {
+          "A": 255,
+          "R": 0,
+          "G": 0,
+          "B": 0
+        }
+      },
+      "ButtonHoverBackground": {
+        "DefaultColor": {
+          "A": 255,
+          "R": 159,
+          "G": 70,
+          "B": 130
+        }
+      },
+      "ButtonPressedBackground": {
+        "DefaultColor": {
+          "A": 255,
+          "R": 151,
+          "G": 33,
+          "B": 109
+        }
+      },
+      "ButtonDisabledBackground": {
+        "DefaultColor": {
+          "A": 255,
+          "R": 0,
+          "G": 0,
+          "B": 0
+        }
+      },
+      "ButtonBorder": {
+        "DefaultColor": {
+          "A": 255,
+          "R": 105,
+          "G": 95,
+          "B": 95
+        }
+      },
+      "ButtonHoverBorder": {
+        "DefaultColor": {
+          "A": 255,
+          "R": 202,
+          "G": 30,
+          "B": 147
+        }
+      },
+      "ButtonPressedBorder": {
+        "DefaultColor": {
+          "A": 255,
+          "R": 124,
+          "G": 28,
+          "B": 89
+        }
+      },
+      "ButtonDisabledBorder": {
+        "DefaultColor": {
+          "A": 255,
+          "R": 64,
+          "G": 61,
+          "B": 54
+        }
+      },
+      "ButtonGlyph": {
+        "DefaultColor": {
+          "A": 255,
+          "R": 119,
+          "G": 113,
+          "B": 113
+        }
+      },
+      "ButtonGlyphActive": {
+        "DefaultColor": {
+          "A": 255,
+          "R": 191,
+          "G": 191,
+          "B": 191
+        }
+      },
+      "ButtonGlyphDisabled": {
+        "DefaultColor": {
+          "A": 255,
+          "R": 70,
+          "G": 70,
+          "B": 70
+        }
+      },
+      "TileText": {
+        "DefaultColor": {
+          "A": 255,
+          "R": 216,
+          "G": 216,
+          "B": 216
+        }
+      },
+      "TileBackgroundOverlay": {
+        "DefaultColor": {
+          "A": 166,
+          "R": 0,
+          "G": 0,
+          "B": 0
+        }
+      },
+      "ContentAccent1": {
+        "DefaultColor": {
+          "A": 255,
+          "R": 242,
+          "G": 43,
+          "B": 176
+        }
+      },
+      "ContentAccent2": {
+        "DefaultColor": {
+          "A": 255,
+          "R": 191,
+          "G": 166,
+          "B": 143
+        }
+      },
+      "ContentAccent3": {
+        "DefaultColor": {
+          "A": 255,
+          "R": 150,
+          "G": 103,
+          "B": 36
+        }
+      },
+      "ContentAccent4": {
+        "DefaultColor": {
+          "A": 255,
+          "R": 192,
+          "G": 80,
+          "B": 54
+        }
+      },
+      "ContentAccent5": {
+        "DefaultColor": {
+          "A": 255,
+          "R": 47,
+          "G": 123,
+          "B": 171
+        }
+      },
+      "ContentAccent6": {
+        "DefaultColor": {
+          "A": 255,
+          "R": 37,
+          "G": 119,
+          "B": 99
+        }
+      },
+      "ContentAccent7": {
+        "DefaultColor": {
+          "A": 128,
+          "R": 51,
+          "G": 51,
+          "B": 51
+        }
+      }
+    },
+    "ServerRelativeUrl": "/sites/test/_catalogs/theme/Themed/2EB74B6D/theme.spcolor",
+    "PreviewSlot1": "BackgroundOverlay",
+    "PreviewSlot2": "BodyText",
+    "PreviewSlot3": "AccentText",
+    "AccessibleDescription": "此调色板主要是 黑色，带有 灰色-25% 和 粉红色。"
+  },
+  "Fonts": null,
+  "ColorNames": {
+    "Aqua": "水绿色",
+    "Black": "黑色",
+    "Blue": "蓝色",
+    "BlueGray": "蓝灰色",
+    "BrightGreen": "鲜绿色",
+    "Brown": "褐色",
+    "Coral": "珊瑚红",
+    "DarkBlue": "深蓝色",
+    "DarkGreen": "深绿色",
+    "DarkPurple": "深紫色",
+    "DarkRed": "深红色",
+    "DarkTeal": "深青色",
+    "DarkYellow": "深黄色",
+    "Gold": "金色",
+    "Gray25": "灰色-25%",
+    "Gray50": "灰色-50%",
+    "Gray80": "灰色-80%",
+    "Green": "绿色",
+    "IceBlue": "冰蓝",
+    "Indigo": "靛蓝色",
+    "Lavender": "淡紫色",
+    "LightBlue": "浅蓝色",
+    "LightGreen": "浅绿色",
+    "LightOrange": "橙色",
+    "LightTurquoise": "浅青绿色",
+    "LightYellow": "浅黄色",
+    "Lime": "酸橙色",
+    "OliveGreen": "橄榄绿",
+    "Orange": "橙色",
+    "PaleBlue": "淡蓝色",
+    "Periwinkle": "长春花色",
+    "Pink": "粉红色",
+    "Plum": "梅红色",
+    "Purple": "紫色",
+    "Red": "红色",
+    "Rose": "玫瑰红",
+    "SkyBlue": "天蓝色",
+    "Tan": "棕褐色",
+    "Teal": "青色",
+    "Turquoise": "青绿色",
+    "White": "白色",
+    "Yellow": "黄色"
+  }
+}

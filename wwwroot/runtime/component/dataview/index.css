@@ -1,0 +1,38 @@
+.zl-dataview-table-container {
+    width: calc(100% - 16px);
+    height: 100%;
+    overflow: auto;
+    margin: 0 8px;
+    background-color: var(--PageBackground);
+}
+
+.zl-dataview-table thead tr {
+    padding: 4px;
+    position: sticky;
+    top: 0px;
+    z-index: 8;
+    background-color: var(--PageBackground);
+}
+
+.zl-dataview-table tr {
+    border-bottom: 1px solid var(--DisabledLines);
+}
+
+.zl-dataview-table td {
+    padding: 9px 8px;
+    vertical-align: top;
+}
+
+table.zl-dataview-table {
+    table-layout: fixed;
+    width: 100%;
+}
+
+.zl-dataview-get-width-div{
+    position: fixed;
+    left: -1000px;
+    top: -1000px;
+    visibility: hidden;
+    white-space: nowrap;
+    padding: 10px;
+}

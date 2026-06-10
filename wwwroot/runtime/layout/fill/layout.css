@@ -1,0 +1,592 @@
+﻿.layout.lay_layout-fill {
+    height: 100%;
+    padding: 0 12px;
+}
+
+.layout.lay_layout-fill.lay_edit-mode.lay_layout-filledit {
+    padding: 32px 20px;
+}
+
+.lay_layout-filledit .lay_editable-component {
+    padding: 0 !important;
+}
+
+.layout-btn-posleft {
+    left: 15px;
+    position: absolute;
+    top: calc(50% - 13px);
+}
+
+.layout-btn-posright {
+    right: 15px;
+    position: absolute;
+    top: calc(50% - 13px);
+}
+
+.layout-btn-postop {
+    left: calc(50% - 13px);
+    position: absolute;
+    top: 15px;
+}
+
+.layout-btn-posbottom {
+    left: calc(50% - 13px);
+    position: absolute;
+    bottom: 15px;
+}
+
+.layout-btn-poscenter {
+    left: calc(50% - 13px);
+    position: absolute;
+    top: calc(50% - 13px);
+}
+
+
+.lay_layout-fill .lay_layout-add-component {
+    border-radius: 12px;
+    width: 26px;
+    height: 26px;
+    border: 1px dotted var(--Lines);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--BodyText);
+    background-color: var(--PageBackground);
+    z-index: 9;
+}
+
+    .lay_layout-fill .lay_layout-add-component:hover {
+        color: white;
+        border: 1px solid var(--ContentAccent1);
+        background-color: var(--ContentAccent1);
+    }
+
+.fdesign-padding {
+    padding: 0;
+}
+
+.design-selected.fdesign-padding {
+    background-color: var(--HoverBackground);
+}
+
+    .design-selected.fdesign-padding .zl-list-container {
+        background-color: transparent;
+    }
+
+.design-selected > .view {
+    height: auto !important;
+    outline: 1px dashed var(--ContentAccent1) !important;
+}
+
+.lay_layout-fill .lay_component-toolbar {
+    left: 66px;
+    right: auto;
+}
+
+.fdesign-draggable-container {
+    width: 88px;
+    height: 67px;
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 6px;
+}
+
+.fdesign-draggable-selected {
+    border: none !important;
+    /*border-radius: 10px;*/
+}
+
+.fdesign-drag-move {
+    width: 40px;
+    height: 40px;
+    background-color: antiquewhite;
+    position: absolute;
+}
+
+.fdesign-drag-move-border {
+    border: 2px dotted var(--ContentAccent1) !important;
+}
+
+.fdesign-drag-full:after {
+    position: absolute;
+    content: "";
+    top: 0%;
+    width: 100%;
+    height: 100%;
+    background-image: radial-gradient(circle, var(--SubtleBodyText) 1px, transparent 3px), radial-gradient(circle, var(--SubtleBodyText) 1px, transparent 3px), radial-gradient(circle, var(--SubtleBodyText) 1px, transparent 3px), radial-gradient(circle, var(--SubtleBodyText) 1px, transparent 3px);
+    background-position: 25% 25%, 75% 25%, 25% 75%, 75% 75%;
+    background-repeat: no-repeat;
+    background-size: 20px 20px;
+    z-index: 2;
+}
+
+/*左上*/
+.left-up:before {
+    content: " ";
+    background-color: greenyellow;
+    width: 50%;
+    height: 50%;
+    position: absolute;
+    left: 0;
+    top: 0;
+    opacity: 0.8;
+    z-index: 1;
+}
+
+/*左中*/
+.left-center:before {
+    content: " ";
+    background-color: greenyellow;
+    width: 20%;
+    height: 100%;
+    position: absolute;
+    left: 0;
+    top: 0;
+    opacity: 0.8;
+    z-index: 1;
+}
+
+/*左下*/
+.left-down:before {
+    content: " ";
+    background-color: greenyellow;
+    width: 50%;
+    height: 50%;
+    position: absolute;
+    left: 0;
+    top: 50%;
+    opacity: 0.8;
+    z-index: 1;
+}
+
+/*右上*/
+.right-up:before {
+    content: " ";
+    background-color: greenyellow;
+    width: 50%;
+    height: 50%;
+    position: absolute;
+    left: 50%;
+    top: 0;
+    opacity: 0.8;
+    z-index: 1;
+}
+
+/*右中*/
+.right-center:before {
+    content: " ";
+    background-color: greenyellow;
+    width: 20%;
+    height: 100%;
+    position: absolute;
+    left: 80%;
+    top: 0;
+    opacity: 0.8;
+    z-index: 1;
+}
+
+/*右下*/
+.right-down:before {
+    content: " ";
+    background-color: greenyellow;
+    width: 50%;
+    height: 50%;
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    opacity: 0.8;
+    z-index: 1;
+}
+
+/*中上*/
+.center-up:before {
+    content: " ";
+    background-color: greenyellow;
+    width: 100%;
+    height: 20%;
+    position: absolute;
+    left: 0;
+    top: 0;
+    opacity: 0.8;
+    z-index: 1;
+}
+
+/*中中*/
+.center-center:before {
+    content: " ";
+    background-color: greenyellow;
+    width: 100%;
+    height: 100%;
+    position: absolute;
+    left: 0;
+    top: 0;
+    opacity: 0.8;
+    z-index: 1;
+}
+
+/*中下*/
+.center-down:before {
+    content: " ";
+    background-color: greenyellow;
+    width: 100%;
+    height: 20%;
+    position: absolute;
+    left: 0;
+    top: 80%;
+    opacity: 0.8;
+    z-index: 1;
+}
+
+.design-panel {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-wrap: wrap;
+}
+
+.design-container {
+    display: inline-block;
+    position: relative;
+    margin: 0px;
+    vertical-align: top;
+    width: 100%;
+    height: 100%;
+}
+
+.editor-darg .design-panel .design-container {
+    padding: 8px;
+}
+
+.lay_layout-filledit .design-container {
+    outline: 1px dashed var(--Lines);
+}
+
+.design-selected {
+    /*background-color: var(--NavigationHoverBackground);*/
+}
+
+.abort-drag {
+    background-color: rgb(225, 223, 223);
+    pointer-events: none;
+    opacity: 0.5;
+}
+
+.fdesign-preview {
+    padding: 0px !important;
+    border: none !important;
+    box-shadow: 0 0 0 1px var(--Lines), 0 0 0 1px var(--Lines), 0 0 0 1px var(--Lines);
+}
+
+.view {
+    overflow: hidden !important;
+    font-size: 16px;
+}
+
+li.zl-nav-li {
+    list-style: none;
+    text-align: center;
+    flex: 1 1 auto;
+    border-bottom: 2px solid transparent;
+    cursor: pointer;
+}
+
+ul.zl-nav-ul {
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    padding-left: 0;
+    height: 30px;
+    margin: 0;
+}
+
+.zl-nav-content {
+    height: calc(100% - 30px);
+}
+
+.fdesign-draggable > .view {
+    display: none;
+}
+
+.view-left {
+    text-align: center;
+}
+
+.lay_layout-filledit .split-line {
+    display: inline-block !important;
+}
+
+.design-panel.design-h > .split-line {
+    width: 4px;
+    height: 100%;
+    position: relative;
+    left: -8px;
+    cursor: e-resize;
+    display: inline-block;
+    align-self: center;
+    border-right: 1px solid transparent;
+    z-index: 9;
+    opacity: 0;
+}
+
+    .design-panel.design-h > .split-line:hover {
+        opacity: 1;
+        cursor: e-resize;
+        border-right: 1px solid var(--Lines);
+    }
+
+.layout.lay_layout-fill.lay_edit-mode .design-panel.design-h > .split-line {
+    opacity: 1;
+    cursor: e-resize;
+}
+
+
+.design-panel.design-h > .split-line::before {
+    content: " ";
+    position: absolute;
+    top: calc(50% - 15px);
+    left: 0;
+    height: 30px;
+    width: 6px !important;
+    border-left: 2px solid var(--SubtleLines);
+    border-right: 2px solid var(--SubtleLines);
+    z-index: 1;
+}
+
+.design-panel.design-h > .split-line::after {
+    content: '';
+    position: absolute;
+    top: calc(50% - 20px);
+    left: -3px;
+    height: 40px;
+    background-color: var(--StrongLines);
+    width: 12px;
+    cursor: e-resize;
+}
+
+.design-panel.design-h > .split-line:hover::after {
+    background-color: var(--ContentAccent1);
+}
+
+.design-panel.design-h > .split-line.show-line {
+    opacity: 1;
+    cursor: e-resize;
+    border-color: var(--Lines) !important;
+}
+
+    .design-panel.design-h > .split-line.show-line::after {
+        background-color: var(--ContentAccent1) !important;
+    }
+
+.design-panel.design-h:has(> .show-line) {
+    cursor: e-resize;
+}
+
+
+.design-panel.design-v > .split-line {
+    height: 4px;
+    width: 100%;
+    position: relative;
+    top: -1px;
+    left: 0;
+    cursor: n-resize;
+    display: inline-block;
+    border-bottom: 1px solid transparent;
+    z-index: 9;
+    opacity: 0;
+}
+
+    .design-panel.design-v > .split-line:hover {
+        cursor: n-resize;
+        border-bottom: 1px solid var(--Lines);
+        opacity: 1;
+    }
+
+.layout.lay_layout-fill.lay_edit-mode .design-panel.design-v > .split-line {
+    opacity: 1;
+    cursor: n-resize;
+}
+
+
+.design-panel.design-v > .split-line::before {
+    content: " ";
+    position: absolute;
+    left: calc(50% - 15px);
+    top: 0;
+    width: 30px;
+    height: 6px !important;
+    border-top: 2px solid var(--SubtleLines);
+    border-bottom: 2px solid var(--SubtleLines);
+    cursor: n-resize;
+    z-index: 1;
+}
+
+.design-panel.design-v > .split-line::after {
+    content: '';
+    position: absolute;
+    top: -3px;
+    left: calc(50% - 20px);
+    height: 12px;
+    background-color: var(--StrongLines);
+    cursor: n-resize;
+    width: 40px;
+}
+
+.design-panel.design-v > .split-line:hover::after {
+    background-color: var(--ContentAccent1);
+}
+
+.design-panel.design-v > .split-line.show-line {
+    opacity: 1;
+    cursor: n-resize;
+    border-color: var(--Lines) !important;
+}
+
+.design-panel.design-v > .split-line.show-line::after {
+    background-color: var(--ContentAccent1) !important;
+}
+
+
+.design-panel.design-v:has( > .show-line) {
+    cursor: n-resize;
+}
+
+.design-panel.design-v {
+    position: relative;
+}
+
+.design-panel.design-h {
+    position: relative;
+}
+
+.fdesign-noselect * {
+    -webkit-user-select: none; /* Safari */
+    -khtml-user-select: none; /* Konqueror HTML */
+    -moz-user-select: none; /* Old versions of Firefox */
+    -ms-user-select: none; /* Internet Explorer/Edge */
+    user-select: none; /* Non-prefixed version, currently supported by Chrome, Opera and Firefox */
+}
+
+
+div.design-editor-padding {
+    padding: 0;
+    background-color: transparent !important;
+}
+
+.design-editor .view {
+    width: 100%;
+    height: 100%;
+}
+
+.design-editor:empty::after {
+    content: " ";
+    color: var(--DisabledText);
+    /*position: fixed;*/
+    font-size: 16px;
+}
+
+.lay_layout-filledit .design-editor:empty::after {
+    content: "请拖拽所需部件到当前区域中" !important;
+}
+
+.design-editor .zl-container {
+    width: 100%;
+    height: 100%;
+}
+
+.single-record-btn {
+    top: 0px;
+    right: 2px;
+}
+
+.stacked-single-record-item .single-record-btn {
+    top: -14px;
+    right: -12px;
+}
+
+.layopers {
+    text-align: right;
+    position: absolute;
+    left: 0;
+    top: -32px;
+    margin: 0;
+    z-index: 9;
+    font-weight: bold;
+    border-block-color: silver;
+    background-color: var(--StrongBodyText);
+    box-shadow: 1px 1px 2px var(--HeaderDisabledLines), -1px -1px 2px var(--HeaderDisabledLines);
+    border-radius: 4px;
+}
+
+.layoperitem {
+    width: 32px;
+    text-align: center;
+    font-size: 16px;
+    padding: 0 4px;
+    min-width: 32px;
+    height: 32px;
+    line-height: 30px;
+    border-radius: 4px;
+    color: var(--PageBackground);
+}
+
+    .layoperitem:hover {
+        background-color: var(--ContentAccent1);
+        color: white;
+        cursor: pointer;
+    }
+
+    .layoperitem[data-cmd="darg"] {
+        cursor: move;
+    }
+
+.design-tools {
+    top: -0px;
+    background-color: white;
+    height: 24px;
+    left: 0px;
+    border: 1px solid silver;
+    border-radius: 5px;
+    opacity: 0.9;
+}
+
+    .design-tools img {
+        vertical-align: baseline;
+        max-width: 20px;
+        max-height: 20px;
+    }
+
+.design-tool {
+    display: inline-block;
+    vertical-align: baseline;
+    max-width: 22px;
+    max-height: 22px;
+    vertical-align: middle;
+}
+
+.design-editor .zl-container {
+    padding: 2px 8px;
+}
+
+
+.lay_layout-fill .lay_draggable-component-wrapper {
+    height: 100%;
+}
+
+.lay_layout-fill .lay_editable-component {
+    height: 100%;
+    overflow: auto;
+}
+
+.lay_layout-fill.lay_edit-mode .lay_editable-component {
+    overflow: inherit;
+}
+.layout.lay_layout-fill.lay_edit-mode {
+    overflow: auto;
+}
+
+.lay_editable-component:has(> iframe) {
+    display: flex;
+    align-items: flex-start;
+}

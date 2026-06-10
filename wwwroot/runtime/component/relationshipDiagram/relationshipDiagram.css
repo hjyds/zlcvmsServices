@@ -1,0 +1,73 @@
+.relation-row {
+    display: flex;
+    align-items: center;
+    width: 300px;
+    float: right;
+    margin-right: 36px;
+}
+
+.relation-row-col {
+    flex: 0 0 calc(100% - 80px);
+    max-width: calc(100% - 80px);
+}
+
+.relation-row-btn {
+    background-color: transparent;
+    border: none;
+    color: var(--BodyText);
+    border-radius: 6px;
+    padding: 6px 8px;
+}
+
+.relation-row-pos {
+    position: absolute;
+    right: 6px;
+    top: 0;
+    z-index: 8;
+}
+
+.relation {
+    position: relative;
+    width: 100%;
+    height: 100%;
+}
+
+.relation-row-btn:hover {
+    background-color: var(--SubtleEmphasisBackground);
+}
+
+.relation-row-chart {
+    width: 100%;
+    height: calc(100% - 33px);
+}
+
+.relation-180 {
+    transform: rotate(180deg);
+}
+
+.resource-type-id-container {
+    padding: 8px;
+}
+
+.resource-type-id-title {
+    padding: 8px 0;
+}
+
+select.resource-type-id-select {
+    width: 100%;
+    height: 30px;
+    border: none;
+    border-bottom: 1px solid var(--DisabledLines);
+    background-color: transparent;
+    border-radius: 0;
+    color: var(--BodyText);
+    padding: 0 4px;
+}
+
+    select.resource-type-id-select:focus {
+        border-color: var(--ContentAccent1);
+    }
+
+    select.resource-type-id-select option {
+        background-color: var(--PageBackground);
+    }

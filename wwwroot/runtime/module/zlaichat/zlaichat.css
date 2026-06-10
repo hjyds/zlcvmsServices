@@ -1,0 +1,404 @@
+.zl-ai-content-default {
+    font-size: 16px;
+    font-weight: 600;
+}
+
+pre code.hljs {
+    display: block;
+    overflow-x: auto;
+    padding: 12px;
+}
+
+.hljs-comment, .hljs-quote {
+    color: #a0a1a7;
+    font-style: italic;
+}
+
+.hljs-addition, .hljs-attribute, .hljs-meta .hljs-string, .hljs-regexp, .hljs-string {
+    color: #50a14f;
+}
+
+.hljs-attr, .hljs-number, .hljs-selector-attr, .hljs-selector-class, .hljs-selector-pseudo, .hljs-template-variable, .hljs-type, .hljs-variable {
+    color: #986801;
+}
+
+img.zl-ai-img {
+    width: 18px;
+    height: 18px;
+    margin-right: 6px;
+}
+
+.zl-ai-header {
+    font-size: 15px;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    padding: 2px 8px;
+    height: 36px;
+}
+
+.zl-ai-ask-row {
+    flex: 0 0 100%;
+    margin-top: 6px;
+    display: flex;
+    justify-content: flex-end;
+}
+
+.zl-ai-message-row {
+    display: flex;
+    flex-direction: row;
+    flex: 0 0 100%;
+    max-width: 100%;
+}
+
+.zl-ai-message-img {
+    color: var(--SubtleBodyText);
+    flex: 0 0 48px;
+    max-width: 48px;
+}
+
+.zl-ai-ask {
+    display: inline-block;
+    padding: 8px 12px;
+    border-radius: 12px;
+    background: #0082ff;
+    color: white;
+}
+
+.zl-ai-ask-img {
+    display: flex;
+    align-items: center;
+    margin-left: 8px;
+    color: #0082ff;
+}
+
+.zl-ai-content {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    height: calc(100% - 161px);
+    width: 100%;
+    max-width: 880px;
+    padding: 16px;
+    overflow: auto;
+    align-content: flex-start;
+    margin: 0 auto;
+}
+
+.zl-ai-message {
+    width: 100%;
+    padding: 6px;
+    min-height: 22px;
+    border-radius: 12px;
+    background: var(--PageBackground);
+    color: var(--BodyText);
+    box-shadow: 0 0 -1px 1px var(--PageBackground);
+    font-size: 13px;
+    line-height: 24px !important;
+}
+
+.zl-ai-container {
+    background-color: var(--ContentAccent7);
+    padding: 0;
+    height: 100%;
+    display: flex;
+    flex-wrap: wrap;
+}
+
+textarea.zl-ai-textarea {
+    width: 100%;
+    height: 120px;
+    padding: 4px 8px;
+    border-radius: 8px;
+    border: 1px solid var(--NavigationSelectedBackground);
+    box-shadow: 0px 4px 10px 0px var( --NavigationAccent);
+    font-size: 14px;
+    color: var( --BodyText);
+    background-color: transparent;
+}
+
+.zl-ai-fotter-value {
+    position: relative;
+}
+
+.zl-ai-send {
+    position: absolute;
+    right: 16px;
+    bottom: 14px;
+    z-index: 3;
+    cursor: pointer;
+    color: var(--TileText);
+    width: 32px;
+    height: 32px;
+    padding-left: 4px;
+    border-radius: 16px;
+    background-color: var(--DisabledText);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+textarea.zl-ai-textarea:focus {
+    outline: none;
+}
+
+.zl-ai-left {
+    flex: 0 0 260px;
+    max-width: 260px;
+    height: 100%;
+}
+
+.zl-ai-right {
+    flex: 0 0 calc(100% - 260px);
+    max-width: calc(100% - 260px);
+    height: 100%;
+    margin: 0 auto;
+    padding: 0 8px;
+    background-color: var(--PageBackground);
+}
+
+.zl-ai-sider-title {
+    padding: 8px 0;
+    color: var(--DisabledText);
+}
+
+.zl-ai-sider-li {
+    padding: 9px 8px;
+    border-radius: 6px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    cursor: pointer;
+}
+
+    .zl-ai-sider-li:hover {
+        background-color: var(--NavigationSelectedBackground);
+    }
+
+    .zl-ai-sider-li.ai-select {
+        background-color: var(--NavigationSelectedBackground);
+    }
+
+.zl-ai-sider {
+    padding: 0 12px;
+    height: calc(100% - 89px);
+    overflow: auto;
+}
+
+.zl-ai-body {
+    max-width: 880px;
+    margin: 0 auto;
+    background-color: var(--PageBackground);
+}
+
+.zl-ai-fotter {
+    width: 100%;
+    max-width: 880px;
+    margin: 0 auto;
+}
+
+.zl-ai-select {
+    position: absolute;
+    left: 18px;
+    bottom: 12px;
+    z-index: 3;
+    color: var(--StrongBodyText);
+    font-size: 14px;
+    font-weight: 600;
+}
+
+span.zl-ai-select-icon {
+    color: var(--DisabledText);
+}
+
+.zl-ai-select-value {
+    background-color: var(--NavigationPressed);
+    padding: 6px 10px;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.zl-ai-select-list {
+    position: absolute;
+    background-color: var(--PageBackground);
+    box-shadow: 0 2px 5px 0 var(--DisabledLines);
+    bottom: 40px;
+    left: -16px;
+    padding: 6px;
+    display: none;
+}
+
+.zl-ai-select-item {
+    padding: 4px 8px;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+    .zl-ai-select-item:hover {
+        background-color: var(--NavigationHoverBackground);
+    }
+
+.zl-ai-select-item-sub {
+    font-size: 12px;
+    font-weight: 300;
+    color: var(--SubtleBodyText);
+    white-space: nowrap;
+}
+
+.zl-ai-select-item.ai-select {
+    background-color: var(--NavigationSelectedBackground);
+}
+
+.zl-ai-send:hover {
+    background-color: var(--BodyText);
+}
+
+.zl-ai-tools-add {
+    background-color: var(--PageBackground);
+    padding: 8px 16px;
+    border-radius: 8px;
+    width: calc(100% - 32px);
+    margin: 0 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+}
+
+    .zl-ai-tools-add > svg {
+        position: relative;
+        left: -6px;
+    }
+
+.zl-ai-tools {
+    padding: 8px 0;
+}
+
+.zl-ai-message-svg {
+    text-align: center;
+}
+
+.zl-ai-message-info {
+    flex: 0 0 calc(100% - 48px);
+    max-width: calc(100% - 48px);
+}
+
+.zl-ai-message-name {
+    font-size: 15px;
+    font-weight: 600;
+    padding: 6px;
+    color: var(--StrongBodyText);
+    display: flex;
+    align-items: center;
+}
+
+.zl-ai-message-time {
+    cursor: pointer;
+    color: var(--SubtleBodyText);
+    position: relative;
+}
+
+    .zl-ai-message-time:hover {
+        color: var(--BodyText);
+    }
+
+.zl-ai-message-header .width.collapse.show {
+    border-left: 2px solid var(--DisabledLines);
+    padding-left: 12px;
+    color: var(--SubtleBodyText);
+}
+
+.zl-ai-message-time:after {
+    content: '';
+    width: 8px;
+    height: 8px;
+    position: absolute;
+    top: 7px;
+    margin-left: 6px;
+    border-top: 1px solid var(--SubtleBodyText);
+    border-right: 1px solid var(--SubtleBodyText);
+    border-bottom: 1px solid transparent;
+    border-left: 1px solid transparent;
+    transform: rotate(135deg);
+}
+
+.zl-ai-message-time[aria-expanded="true"]:after {
+    top: 11px;
+    transform: rotate(315deg);
+}
+
+.zl-ai-message-body {
+    font-size: 14px;
+    margin-top: 6px;
+}
+
+zl-aichat pre {
+    color: var(--BodyText);
+}
+
+.loader-container {
+    display: inline-block;
+    height: 24px;
+    width: 24px;
+    margin-left: 12px;
+}
+  .loader {
+    position: relative;
+  }
+  
+  .six {
+    height: 100%;
+    width: 100%;
+    border-radius: 50%;
+    animation: loader6Animation .8s linear infinite;
+    margin: 0;
+  }
+  .six:before {
+    content: "";
+    height: 15%;
+    width: 15%;
+    background-color: rgba(0, 0, 0, 1);
+    position: absolute;
+    top: 0;
+    left: 42%;
+    border-radius: 50%;
+  }
+  .six:after {
+    content: "";
+    height: 15%;
+    width: 15%;
+    background-color: rgba(0, 0, 0, 0.75);
+    position: absolute;
+    top: 5%;
+    left: 22%;
+    border-radius: 50%;
+  }
+  .six span:before {
+    content: "";
+    position: absolute;
+    top: 19%;
+    left: 7%;
+    width: 15%;
+    height: 15%;
+    background-color: rgba(0, 0, 0, 0.5);
+    border-radius: 50%;
+  }
+  .six span:after {
+    content: "";
+    position: absolute;
+    top: 38%;
+    left: 0;
+    width: 15%;
+    height: 15%;
+    background-color: rgba(0, 0, 0, 0.25);
+    border-radius: 50%;
+  }
+  @keyframes loader6Animation {
+    0% {
+      tranform: rotate(0deg);
+    }
+    100% {
+      transform: rotate(360deg);
+    }
+  }

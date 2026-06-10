@@ -1,0 +1,92 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>脚本界面</title>
+    <link rel="icon" href="/runtime/color/zlimg/zlsoft.ico" type="image/x-icon">
+    <script src="/lib/jquery-3.7.1/jquery.min.js"></script>
+    <script src="/lib/popper-2.0.0/popper.min.js"></script>
+    <script src="/lib/bootstrap-4.6.0/js/bootstrap.js"></script>
+    <link href="/lib/bootstrap-4.6.0/css/bootstrap.css" cssid="bootstrap" rel="stylesheet" />
+
+    <script src="/lib/rightkeymenu-2.0.0/jquery.contextmenu.r2.js"></script>
+    <script src="/lib/layer-3.1.1/layer.js"></script>
+
+    <link href="/lib/devexpress-22.2.4/css/dx.light.css" rel="stylesheet" />
+
+    <script src="/lib/devexpress-22.2.4/js/dx.all.js"></script>
+    <script src="/lib/devexpress-22.2.4/js/localization/dx.messages.zh.js"></script>
+
+    <link href="/lib/ztree-3.5.40/css/zTreeStyle/zTreeStyle.css" rel="stylesheet" />
+    <script src="/lib/ztree-3.5.40/js/jquery.ztree.all.min.js"></script>
+    <script src="/lib/ztree-3.5.40/js/jquery.ztree.exhide.min.js"></script>
+
+    <link rel="stylesheet" data-name="vs/editor/editor.main" href="/lib/monaco-0.52.2/min/vs/editor/editor.main.css">
+    <script src="/lib/monaco-0.52.2/min/vs/loader.js"></script>
+
+    <script type="module" src="/runtime/module/zlpagecontent/scripteditor.startup.js?v=[import-ver]"></script>
+    <link href="/runtime/color/color.css?v=[import-ver]" rel="stylesheet" />
+    <link href="/runtime/module/zlpagecontent/scripteditor.css?v=[import-ver]" rel="stylesheet" />
+</head>
+
+
+<body>
+    <div class="container-fluid px-0">
+        <div id="editorArea">
+            <div class="script-tools">
+                <span class="title">脚本编辑</span>
+                <button id="btnSave" class="zl-btn zl-primary">确定</button>
+                <button id="btnClose" class="zl-btn">退出</button>
+            </div>
+            <div class="editor-row">
+                <div class="editor-left">
+                    <div id="envArea">
+                        <ul class="nav nav-tabs" id="editorNav" role="tablist">
+                            <li class="nav-item">
+                                <a class="nav-link active" id="editorNavPageTab" data-toggle="tab" href="#editorNavPage" role="tab" aria-controls="editorNavPage" aria-selected="true">
+                                    <h6 id="tabPartName">页面对象</h6>
+                                </a>
+                            </li>
+                            <!--
+                            <li class="nav-item">
+                                <a class="nav-link" id="second-tab" data-toggle="tab" href="#second" role="tab" aria-controls="second" aria-selected="false">
+                                    <h6>函数</h6>
+                                </a>
+                            </li>
+                            -->
+                        </ul>
+                        <div class="tab-content" id="editorTabContent">
+                            <div class="tab-pane fade show active" id="editorNavPage" role="tabpanel" aria-labelledby="editorNavPageTab">
+                                <div class="editor-tree-row">
+                                    <div class="editor-tree-search">
+                                        <span class="editor-tree-search-icon">
+                                            <svg t="1749712937890" class="icon" viewBox="0 0 1024 1024" version="1.1" xmlns="http://www.w3.org/2000/svg" p-id="2370" width="20" height="20"><path d="M415.59889935 818.40673751c-103.69194019 0-207.38388041-39.48836529-286.31642412-118.42090898-157.86508737-157.87981634-157.86508737-414.78248979 0-572.66230613 157.85035841-157.85035841 414.76776082-157.90927428 572.64757719 0 157.86508737 157.87981634 157.86508737 414.78248979 0 572.66230613-78.93254368 78.93254368-182.63921287 118.42090898-286.33115307 118.42090898z m0-725.22496474c-82.09927197 0-164.21327292 31.25487175-226.70828746 93.74988629-125.00475803 125.00475803-125.00475803 328.44127481 0 453.44603281 125.01948701 124.9753001 328.41181686 125.03421596 453.43130386 0 125.00475803-125.00475803 125.00475803-328.44127481 0-453.44603281-62.5097435-62.49501453-144.60901547-93.74988627-226.7230164-93.74988629z" fill="currentColor" p-id="2371"></path><path d="M973.48804978 1013.69813456c-10.78160515 0-21.57793927-4.10938229-29.79670383-12.34287584L658.31757585 715.95203069c-16.46698708-16.46698708-16.46698708-43.14114955 0-59.60813666s43.14114955-16.46698708 59.60813665 0l285.37377009 285.38849908c16.46698708 16.46698708 16.46698708 43.14114955 0 59.60813663a42.07329932 42.07329932 0 0 1-29.81143281 12.35760482z" fill="currentColor" p-id="2372"></path></svg>
+                                        </span>
+                                        <input type="text" autocomplete="off" class="editor-tree-search-input" name="search" placeholder="输入名称进行搜索..." value="" />
+                                    </div>
+                                </div>
+                                <div class="editor-tree-row" style="height:calc(100% - 32px)">
+                                    <div class="nav-height-item">
+                                        <div id="pageObjTree" class="ztree"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="editor-right">
+                    <div id="codeNav" class="script-nav"></div>
+                    <div class="d-flex zl-overlay">
+                        <div class="w-100 px-1">
+                            <div id="codeEditor" class="code"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+
+        </div>
+    </div>
+</body>
+</html>

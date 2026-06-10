@@ -1,0 +1,114 @@
+﻿.sideLeft {
+    flex: 0 0 40%;
+    max-width: 40%;
+    padding: 8px;
+}
+
+.stepArea {
+    flex: 0 0 60%;
+    max-width: 60%;
+    padding: 8px;
+}
+
+.operTitle {
+    font-size: 14px;
+    font-weight: bold;
+    border-left: 4px solid var(--ContentAccent1);
+    padding-left: 6px;
+    margin: 4px;
+}
+
+.dataPanel {
+    padding: 4px 8px;
+    height: calc(100vh - 48px);
+}
+
+.stepToolbar {
+    display: flex;
+    justify-content: flex-end;
+    gap: 6px;
+    height: 30px;
+    margin-bottom: 6px;
+}
+
+.stepMoveButton {
+    min-width: 58px;
+    height: 28px;
+    border: 1px solid var(--Lines);
+    border-radius: 4px;
+    color: var(--ContentText);
+    background: var(--PageBackground);
+    cursor: pointer;
+}
+
+.stepMoveButton:disabled {
+    color: var(--ContentText2);
+    cursor: not-allowed;
+    opacity: 0.55;
+}
+
+zl-form#operDefine {
+    height: auto;
+    max-height: calc(100vh - 48px);
+    overflow: auto;
+}
+
+div#applyOperDefine {
+    float: right;
+    margin-top: 6px;
+}
+
+.stepTitle {
+    font-size: 14px;
+    font-weight: bold;
+    border-left: 4px solid var(--ContentAccent1);
+    padding-left: 6px;
+    margin: 4px;
+}
+
+.parTitle {
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.zl-select {
+    border: none;
+    border-bottom: 1px solid var(--Lines);
+    min-width: 60px;
+    text-align: center;
+}
+
+.zl-button-select-conainer {
+    padding: 0 20px;
+}
+
+.zl-button-oper-conainer {
+    padding: 4px 8px;
+    height: 100%;
+}
+
+.zl-select:focus {
+    outline: none;
+}
+
+.zl-select option {
+    background-color: var(--PageBackground);
+}
+
+.zl-button-iframe-conainer {
+    height: calc(100% - 30px);
+}
+
+.zl-button-iframe-conainer > iframe {
+    width: 100%;
+    height: 100%;
+    border: none;
+}
+
+#stepList .dx-datagrid .dx-row > td {
+    padding: 7px;
+}
+
+#stepList {
+    height: calc(100% - 36px);
+}

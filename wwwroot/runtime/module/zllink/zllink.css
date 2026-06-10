@@ -1,0 +1,66 @@
+.zl-link-add-linkfield-multi {
+    position: relative;
+}
+
+button.px-2.expression-edit {
+    position: absolute;
+    bottom: 2px;
+    right: 0;
+    border: none;
+    background-color: transparent;
+    cursor: pointer;
+}
+
+.zl-link-add-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+}
+
+input.zl-link-add-expr--radio {
+    margin-right: 3px;
+}
+
+label.zl-link-add-expr--label {
+    display: inline-flex;
+    align-items: center;
+    margin-left: 8px;
+}
+
+label.zl-link-add-expr-switch-label {
+    position: absolute;
+    right: 6px;
+    top: 0;
+}
+
+label.zl-link-add-expr-switch-label > input {
+    position: relative;
+    top: 2px;
+    left: -3px;
+}
+
+.zl-link-add-form {
+    padding: 24px 6px 4px;
+}
+
+.zl-link-add-expr--div {
+    display: flex;
+    align-items: center;
+}
+
+.zl-link-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    flex: 0 0 100%;
+    padding: 4px 6px;
+}
+
+.zl-link-row > div {
+    flex: 1;
+    min-width: 0;
+}
+
+div#zl-link-add-linkfield-multi {
+    position: relative;
+}

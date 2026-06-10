@@ -1,0 +1,114 @@
+﻿.nav-tabs {
+    border-bottom: 1px solid var(--Lines);
+}
+
+    .nav-tabs .nav-link.active, .nav-tabs .nav-item.show .nav-link {
+        color: var(--BodyText);
+        background-color: var(--PageBackground);
+        border-color: var(--Lines) var(--Lines) transparent;
+    }
+
+    .nav-tabs .nav-link {
+        margin-bottom: -1px;
+        border: 1px solid transparent;
+        border-top-left-radius: 0.25rem;
+        border-top-right-radius: 0.25rem;
+    }
+
+.nav-link {
+    display: block;
+    padding: 0.5rem 1rem;
+}
+
+a {
+    color: var(--Hyperlink);
+    text-decoration: none;
+    background-color: transparent;
+}
+
+.fade:not(.show) {
+    opacity: 0;
+}
+
+.fade {
+    transition: opacity 0.15s linear;
+}
+
+.tab-content {
+    height: calc(100vh - 35px);
+    overflow: auto;
+}
+
+    .tab-content > .active {
+        display: block;
+    }
+
+.nav-tabs .nav-link.active, .nav-tabs .nav-item.show .nav-link {
+    border-bottom: 2px solid var(--ContentAccent1);
+    color: var(--ContentAccent1);
+}
+
+.nav-tabs .nav-link {
+    padding: 1px 6px;
+    border: none;
+    color: var(--BodyText);
+    font-size: 15px;
+    font-weight: 600;
+}
+
+    .nav-tabs .nav-link h6 {
+        font-size: 14px;
+        margin: 8px 0;
+    }
+
+.nav-tabs > li.active > a, .nav-tabs > li.active > a:focus, .nav-tabs > li.active > a:hover {
+    border: none;
+}
+
+.nav-tabs {
+    border-bottom: none;
+}
+
+.nav > li > a:focus, .nav > li > a:hover {
+    background-color: var(--TileText);
+    border-bottom: 2px solid var(--ContentAccent1);
+    color: var(--ContentAccent1);
+}
+
+.nav-tabs > li {
+    flex: 1 1 auto;
+    text-align: center;
+    margin: 0 4px;
+}
+
+.tag-nav-list {
+    margin-top: 10px;
+    display: flex;
+    flex-wrap: wrap;
+}
+
+.tag-nav-svg {
+    cursor: pointer;
+    padding: 6px;
+    margin: 2px 3px;
+}
+
+    .tag-nav-svg svg {
+        width: 28px;
+        height: 28px;
+        padding: 2px;
+    }
+
+    .tag-nav-svg:hover, .tag-nav-svg.active {
+        background-color: var(--NavigationSelectedBackground);
+        border-radius: 5px;
+        color: var( --ContentAccent1);
+    }
+
+    .tag-nav-svg svg:not(.icon-fill-none) path {
+        fill: var(--BodyText);
+    }
+
+    .tag-nav-svg:hover svg:not(.icon-fill-none) path {
+        fill: var(--ContentAccent1);
+    }

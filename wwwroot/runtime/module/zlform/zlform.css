@@ -1,0 +1,598 @@
+zl-form {
+    padding: 4px 8px;
+    display: block;
+    height: 100%;
+    width: 100%;
+}
+
+form {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+.zl-form-resource-description-container + form {
+    height: calc(100% - var(--tableheight,0px));
+}
+
+.zl-form-button-container + form {
+    height: calc(100% - 48px);
+}
+
+.zl-form-button-container ~ .zl-form-resource-description-container + form {
+    height: calc(100% - 48px - var(--tableheight, 0px));
+}
+
+form:has(+ .view-table-toolbar-show) {
+    height: calc(100% - 48px);
+}
+
+.zl-form-resource-description-container + form:has(+ .view-table-toolbar-show) {
+    height: calc(100% - 48px - var(--tableheight, 0px));
+}
+
+zl-rightpage .zl-form-container {
+    height: 100%;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    border: 1px solid var(--DisabledLines);
+    border-radius: 4px;
+    padding: 8px;
+    align-content: flex-start;
+}
+
+zl-barcode>input {
+    border: none;
+    color: var(--Bodytext);
+    background-color: transparent;
+    border-bottom: 1px solid var(--DisabledLines);
+}
+
+zl-barcode>input:focus {
+    border: none !important;
+    border-bottom: 1px solid var(--ContentAccent1) !important;
+}
+
+zl-numberunit>input:focus {
+    border: none !important;
+    border-bottom: 1px solid var(--ContentAccent1) !important;
+}
+
+zl-numberunit>input {
+    border: none;
+    color: var(--Bodytext);
+    padding: 0 12px;
+    background-color: transparent;
+    border-bottom: 1px solid var(--DisabledLines);
+}
+
+zl-multilinetext>textarea {
+    border: none !important;
+    color: var(--Bodytext);
+    background-color: transparent;
+    border-bottom: 1px solid var(--DisabledLines) !important;
+}
+
+zl-multilinetext>textarea:focus {
+    border: none !important;
+    border-bottom: 1px solid var(--ContentAccent1) !important;
+}
+
+zl-multipleselect .dx-texteditor.dx-state-active.dx-editor-filled,
+zl-multipleselect .dx-texteditor.dx-state-active.dx-editor-outlined,
+zl-multipleselect .dx-texteditor.dx-state-active.dx-editor-underlined,
+zl-multipleselect .dx-texteditor.dx-state-focused.dx-editor-filled,
+zl-multipleselect .dx-texteditor.dx-state-focused.dx-editor-outlined,
+zl-multipleselect .dx-texteditor.dx-state-focused.dx-editor-underlined {
+    border-color: var(--ContentAccent1);
+}
+
+.record-input .dx-texteditor-input-container input:focus {
+    outline: none;
+    border: 1px solid transparent;
+}
+
+zl-input>input {
+    border: 1px solid transparent !important;
+    border-bottom: 1px solid var(--DisabledLines) !important;
+    width: 100%;
+    padding: 0 12px;
+    background-color: transparent;
+    color: var(--BodyText);
+    height: 34px;
+}
+
+.record-input .dx-texteditor-input-container input:focus {
+    border: none;
+}
+
+zl-input>input:focus {
+    outline: none;
+    border-bottom: 1px solid var(--ContentAccent1) !important;
+}
+
+zl-select[disabled]>.td-word {
+    border: none;
+    border-bottom: 1px solid var(--DisabledLines);
+    width: 100%;
+    padding: 0 12px;
+    min-height: 34px;
+    background-color: transparent;
+    color: var(--BodyText);
+    cursor: no-drop;
+}
+
+zl-select>.dx-select-imitate-run>input {
+    border: none;
+    border-bottom: 1px solid var(--DisabledLines);
+    width: 100%;
+    padding: 0 11px;
+    height: 33px;
+    font-size: 14px;
+    line-height: 33px;
+    background-color: transparent;
+    color: var(--BodyText) !important;
+}
+
+zl-numberunit input {
+    color: var(--BodyText);
+}
+
+.record-input {
+    width: 100% !important;
+    padding: 0 4px;
+    display: flex;
+    /*align-items: center;*/
+}
+
+.record-input:hover .record-input-btn {
+    display: block;
+}
+
+.record-input-btn {
+    display: none;
+    cursor: pointer;
+}
+
+.record-input-edit {
+    margin: 0px 10px;
+}
+
+.form-control {
+    color: var(--BodyText);
+    border-color: var(--DisabledLines);
+    background-color: transparent;
+    height: 30px;
+}
+
+.form-control:focus {
+    box-shadow: none;
+    border-color: var(--ContentAccent1);
+}
+
+select.form-control {
+    border-radius: 0;
+    border: none;
+    color: var(--BodyText);
+    border-bottom: 1px solid var(--DisabledLines);
+    background-color: transparent;
+}
+
+a.img-DownloadLink {
+    font-size: 15px;
+    color: var(--ContentAccent1) !important;
+    margin: 0 !important;
+    display: block;
+    width: 100%;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+.record-label {
+    color: var(--StrongBodyText);
+}
+
+.zl-form-record-container {
+    width: 100%;
+    height: 100%;
+    overflow: auto;
+    padding: 2px 0;
+    background-color: transparent;
+}
+
+.zl-form-container {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+.zl-form-button-container:has( ~ form) {
+    margin-bottom: 12px;
+}
+
+form ~ .zl-form-button-container:has( .dx-button) {
+    margin-top: 12px;
+}
+
+
+.zl-form-button-container {
+    width: 100%;
+}
+
+.record-group {
+    width: 100%;
+    margin-bottom: 8px;
+}
+
+.record-group-text {
+    border-left: 3px solid var(--ContentAccent1);
+    padding-left: 6px;
+    color: var(--ContentAccent1);
+    width: 100%;
+    margin-top: 4px;
+    font-size: 15px;
+    height: 20px;
+    line-height: 20px;
+}
+
+.zl-form .record-label, zl-form .record-label {
+    font-size: 14px !important;
+    padding: 0 4px;
+    margin: 8px 0 2px;
+    width: 100% !important;
+}
+
+input.form-control.expression-text {
+    border: none;
+    border-bottom: 1px solid var(--DisabledLines);
+    border-radius: 0;
+    background-color: transparent;
+    padding: 0 4px;
+    font-size: 14px;
+}
+
+td input.form-control.expression-text {
+    border: none;
+}
+
+button.expression-edit {
+    color: var(--BodyText);
+}
+
+button.expression-edit:hover {
+    color: var(--ContentAccent1);
+}
+
+input.form-control.expression-text:focus {
+    box-shadow: none;
+}
+
+body hrs-svg .file-container {
+    width: 100%;
+    border-bottom: 1px solid var(--DisabledLines);
+    padding-bottom: 4px;
+    min-height: 32px;
+}
+
+.file-container>svg {
+    max-width: 18px;
+    max-height: 18px;
+}
+
+span.file-select {
+    position: absolute;
+    right: 68px;
+    bottom: 0;
+    width: 32px;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 4px;
+}
+
+span.file-select:hover {
+    cursor: pointer;
+    color: var(--ContentAccent1);
+    background-color: var(--NavigationHoverBackground);
+}
+
+body td hrs-svg .file-container {
+    width: 100%;
+    border-bottom: 1px solid transparent;
+    padding-bottom: 0;
+    min-height: 32px;
+    padding: 0;
+}
+
+zl-form .zl-file .file-clear,
+td .zl-file .file-clear {
+    color: var(--BodyText);
+    background-color: transparent;
+    border-color: transparent;
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    z-index: 8;
+    width: 32px;
+    height: 32px;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+}
+
+.zl-file.input-group .file-container {
+    border-bottom: 1px solid var(--DisabledLines);
+    width: 100%;
+    overflow: auto;
+}
+
+.file-container:focus {
+    outline: none;
+    border-color: var(--ContentAccent1) !important;
+}
+
+td .zl-file.input-group .file-container {
+    border-bottom: none;
+    width: 100%;
+}
+
+hrs-imagefile .zl-file .img-Preview-tag {
+    flex: 1;
+    padding: 8px;
+    position: relative;
+}
+
+.img-Preview + .file-detele {
+    position: absolute;
+    right: 0;
+    top: 0;
+    opacity: 0;
+}
+
+.img-Preview-tag:hover .file-detele {
+    opacity: 1;
+}
+
+zl-form .zl-file .file-clear:hover,
+td .zl-file .file-clear:hover {
+    color: var(--ContentAccent1);
+    background-color: var(--NavigationHoverBackground);
+}
+
+zl-form .zl-file .btn-file,
+td .zl-file .btn-file {
+    color: var(--BodyText);
+    position: absolute;
+    right: 34px;
+    bottom: 0;
+    z-index: 8;
+    width: 32px;
+    height: 32px;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+}
+
+zl-form .zl-file .btn-file:hover,
+td .zl-file .btn-file:hover {
+    color: var(--ContentAccent1);
+    background-color: var(--NavigationHoverBackground);
+}
+
+zl-form .zl-file .btn-file>input.zl-file-input,
+td .zl-file .btn-file>input.zl-file-input {
+    position: relative;
+    opacity: 0;
+}
+
+zl-form .zl-file .btn-file>svg,
+td .zl-file .btn-file>svg {
+    width: 18px;
+    height: 18px;
+    flex: 0 0 18px;
+    margin: 0 8px;
+}
+
+.zl-file input.form-control.form-control-lg {
+    border: none;
+    border-radius: 0 !important;
+    border-bottom: 1px solid var(--DisabledLines);
+    font-size: 14px;
+    color: var(--BodyText);
+    padding: 0 4px;
+}
+
+td .zl-file input.form-control.form-control-lg {
+    border: none;
+}
+
+input.upload-fileName:focus {
+    background-color: transparent;
+}
+
+a.file-DownloadLink {
+    width: 100%;
+    display: inline-block;
+    color: var(--BodyText) !important;
+    white-space: nowrap;
+}
+
+.zl-img-file {
+    width: 100%;
+    position: relative;
+}
+
+.img-container {
+    padding: 0 4px;
+}
+
+input.zl-img-file-input {
+    border: none;
+    border-bottom: 1px solid var(--DisabledLines);
+    width: 100%;
+    padding: 0 68px 0 12px;
+    min-height: 34px;
+    background-color: transparent;
+    color: var(--BodyText);
+}
+
+input.zl-img-file-input:focus {
+    outline: none;
+    border: none;
+    border-bottom: 1px solid var(--ContentAccent1);
+}
+
+.zl-img-file-btn {
+    position: absolute;
+    top: 0;
+    right: 0;
+}
+
+.zl-img-file-btn>label {
+    padding: 4px;
+    width: 28px;
+    height: 28px;
+    line-height: 18px;
+    text-align: center;
+    overflow: hidden;
+    position: relative;
+}
+
+.zl-img-file-btn>label:hover {
+    color: var(--ContentAccent1);
+    cursor: pointer;
+    background-color: var(--HoverBackground);
+    border-radius: 4px;
+}
+
+input.zl-img-file-btn-input {
+    width: 100%;
+    height: 100%;
+    position: absolute;
+    left: 0;
+    top: 0;
+    z-index: 1;
+    opacity: 0;
+}
+
+.zl-form-record {
+    display: flex;
+    flex-wrap: wrap;
+}
+
+zl-form .zl-form-record .record-label {
+    width: 124px !important;
+    flex: 0 0 124px;
+    margin: 0;
+    padding: 4px;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    text-align: right;
+    position: relative;
+}
+
+zl-form .zl-form-record .record-input input[type="checkbox"],
+zl-form .zl-form-record .record-input input[type="radio"] {
+    top: -1px;
+    position: relative;
+}
+
+zl-form .zl-form-record .record-input {
+    flex: 1 1 auto;
+    width: auto !important;
+    max-width: calc(100% - 124px);
+}
+
+.zl-form-record .record-item {
+    display: flex;
+    flex-wrap: nowrap;
+}
+
+zl-form .zl-form-record .record-input>* {
+    align-items: flex-start;
+}
+
+.zl-form-record input[type="radio"],
+.zl-form-record input[type="checkbox"] {
+    margin: 7px 0;
+}
+
+.zl-form-add-property-btn {
+    cursor: pointer;
+    margin-top: 10px;
+    display: flex;
+    align-items: center;
+}
+
+.record-label-data-property {
+    text-decoration: underline;
+}
+
+span.file-edit.input-group-text {
+    color: var(--BodyText);
+    background-color: transparent;
+    border-color: transparent;
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    z-index: 8;
+    width: 32px;
+    height: 32px;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+}
+
+hrs-docfile {
+    width: 100%;
+    position: relative;
+}
+
+hrs-docfile span.file-edit.input-group-text {
+    right: 34px;
+}
+
+hrs-docfile label.browse.btn.btn-file {
+    right: 68px;
+}
+
+span.file-edit.input-group-text:hover {
+    color: var(--ContentAccent1);
+    background-color: var(--NavigationHoverBackground);
+}
+
+
+hrs-docfile .doc-type .doc-type-option {
+    padding: 0 8px;
+    border-bottom: 1px solid var(--DisabledLines);
+    color: var(--BodyText);
+}
+
+body hrs-docfile .doc-type .doc-type-option:hover {
+    background-color: var(--NavigationPressed);
+}
+
+hrs-docfile .doc-type {
+    border: 1px solid var(--DisabledLines);
+    background-color: var(--PageBackground);
+    box-shadow: 0 2px 12px var(--DisabledLines);
+}
+
+hrs-docfile .doc-type .doc-type-option:last-child {
+    border-bottom: none;
+}
+
+.fixed-form-cells {
+    display: flex;
+    flex-wrap: wrap;
+}

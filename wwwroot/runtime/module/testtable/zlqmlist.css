@@ -1,0 +1,843 @@
+zl-qmlist {
+    padding: 4px 8px;
+    height: 100%;
+    display: block;
+}
+
+.zl-list-container {
+    height: 100%;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-content: flex-start;
+}
+
+.view-table-data-container {
+    display: flex;
+    height: calc(100% - 44px);
+    padding: 0;
+    border-radius: 0;
+    flex: 0 0 100%;
+    max-width: 100%;
+    background-color: var(--PageBackground);
+}
+
+.view-table-toolbar-hide {
+    display: none;
+}
+
+.view-table-toolbar-hide~.view-table-data-container {
+    height: 100%;
+}
+
+.view-table-table {
+    flex: 0 0 calc(100% - 20px);
+    max-width: calc(100% - 20px);
+    height: 100%;
+}
+
+.view-table-data-container:not(.view-table-ground) div.dx-widget {
+    max-width: 100% !important;
+}
+
+.zl-qmlist-mark-table-item-group {
+    display: none;
+}
+
+.view-table-add-column {
+    flex: 0 0 20px;
+    height: 100%;
+    overflow: hidden;
+    position: relative;
+    left: -1px;
+    z-index: 8;
+}
+
+.view-table-add-column .dx-datagrid-headers .dx-datagrid-table .dx-row>td {
+    padding: 8px 2px !important;
+}
+
+.view-table-view-list-container {
+    display: flex;
+    justify-content: flex-end;
+    padding: 0 16px;
+}
+
+.view-table-view-list-content {
+    display: flex;
+    align-items: flex-end;
+}
+
+
+.view-table-dropdown {
+    margin-left: 5px;
+    display: none;
+}
+
+
+.view-table-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    padding: 4px 8px;
+    justify-content: flex-end;
+}
+
+.view-table-toolbar-item-ico {
+    margin-right: 5px;
+}
+
+.view-table-toolbar-split:has(+ .view-table-toolbar-item) {
+    background-color: var(--Lines);
+    width: 1px;
+    height: 24px;
+}
+
+.view-table-toolbar-container {
+    flex: 1 1 calc(100% - 480px);
+    height: 44px;
+    overflow: auto;
+}
+
+.view-table-table-name {
+    padding: 0 30px 0 0;
+    height: 44px;
+    line-height: 44px;
+    flex: 0 1 auto;
+    max-width: 480px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    font-family: "Segoe UI Light WestEuropean", "Segoe UI Light", "Segoe UI", Tahoma, Arial, sans-serif;
+    font-size: 25px;
+    font-weight: 400;
+    position: relative;
+    display: flex;
+    flex-wrap: nowrap;
+}
+
+.view-table-table-name .header-tools-message-btn {
+    opacity: 0;
+    position: absolute;
+    right: -12px;
+    top: 0;
+}
+
+.view-table-table-name:hover .header-tools-message-btn {
+    opacity: 1;
+}
+
+.view-table-filter-container {
+    display: flex;
+    position: relative;
+    top: 0;
+    width: 100%;
+    height: 41px;
+    z-index: 9;
+    overflow: auto;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.view-table-filter-container:has(~ .view-table-data-container .dx-datagrid-header-panel) {
+    position: absolute;
+    top: 44px;
+    width: calc(100% - 308px);
+    flex: 1 1 calc(100% - 380px);
+}
+
+.view-table-filter-container:has(~ .view-table-data-container .dx-datagrid-header-panel .dx-datagrid-group-panel .dx-group-panel-message) {
+    position: relative;
+    top: 0;
+}
+
+div.view-table-filter-container:has(> .zl-data-service-filter-container + .zl-data-local-filter-container) {
+    height: 80px;
+    position: relative;
+    top: 0;
+    width: 100%;
+    overflow-y: hidden;
+}
+
+.zl-data-service-filter-container {
+    display: flex;
+    flex-wrap: nowrap;
+}
+
+.zl-data-local-filter-container {
+    display: flex;
+    flex-wrap: nowrap;
+}
+
+
+.view-table-filter-item {
+    display: flex;
+    align-items: center;
+    padding: 0 4px;
+    min-width: 60px;
+    flex-wrap: nowrap;
+    flex: 1 0 auto;
+}
+
+span.view-table-filter-item-title {
+    white-space: nowrap;
+    padding-right: 6px;
+    padding-left: 2px;
+}
+
+.view-table-filter-item-mark {
+    min-width: 60px;
+    flex: 1;
+}
+
+.view-table-table-name~.view-table-data-container,
+.view-table-toolbar-container~.view-table-data-container {
+    height: calc(100% - 44px);
+}
+
+.view-table-table-name~.view-table-filter-container~.view-table-data-container,
+.view-table-toolbar-container~.view-table-filter-container~.view-table-data-container {
+    height: calc(100% - 85px);
+}
+
+.view-table-filter-container:has(~ .view-table-data-container .dx-datagrid-header-panel)~.view-table-data-container {
+    height: calc(100% - 44px);
+}
+
+.view-table-table-name~.view-table-filter-container:has(> .zl-data-service-filter-container + .zl-data-local-filter-container)~.view-table-data-container {
+    height: calc(100% - 124px);
+}
+
+.view-table-table-name~.view-table-resource-description~.view-table-data-container {
+    height: calc(100% - 44px - var(--tableheight, 0px));
+}
+
+.view-table-table-name~.view-table-resource-description~.view-table-filter-container~.view-table-data-container,
+.view-table-toolbar-container~.view-table-resource-description~.view-table-filter-container~.view-table-data-container {
+    height: calc(100% - 85px - var(--tableheight, 0px));
+}
+
+.view-table-table-name~.view-table-resource-description~.view-table-filter-container:has(> .zl-data-service-filter-container + .zl-data-local-filter-container)~.view-table-data-container {
+    height: calc(100% - 124px - var(--tableheight, 0px));
+}
+
+.zl-btn.zl-primary.view-table-filter-button {
+    min-width: 60px;
+}
+
+.view-table-table-header-cell {
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+    min-height: 20px;
+}
+
+.view-table-table-header-cell-add-column-ico {
+    display: flex;
+    justify-content: center;
+    margin-right: 5px;
+    color: var(--BodyText);
+    position: relative;
+    top: 4px;
+}
+
+.view-table-table-header-btn-container {
+    position: relative;
+    margin-left: 5px;
+    width: 20px;
+    height: 20px;
+}
+
+.view-table-table-header-btn {
+    position: absolute;
+    top: 0px;
+    left: 0px;
+}
+
+
+.view-table-table-header-drop-button-split-line-container {
+    height: 2px;
+    padding: 0px;
+    line-height: 0px;
+}
+
+.view-table-table-header-drop-button-split-line {
+    height: 1px;
+    width: 100%;
+    background-color: var(--Lines);
+}
+
+.view-table-table tbody td {
+    border-left: none;
+    border-right: none;
+}
+
+
+.view-table-mark-container {
+    overflow-x: hidden;
+    overflow-y: auto;
+    height: calc(100% - 60px);
+    border-bottom: 1px solid var(--SubtleLines);
+}
+
+.view-table-mark-item {
+    display: flex;
+    align-items: center;
+    margin: 10px;
+    flex-wrap: wrap;
+}
+
+.view-table-mark-label {
+    flex: 0 0 100%;
+    max-width: 100%;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    overflow: hidden;
+}
+
+.view-table-mark-input {
+    flex: 0 0 100%;
+    height: 34px;
+    font-size: 14px;
+}
+
+.view-table-mark-table-item {
+    margin: 10px;
+    display: none;
+}
+
+.view-table-option-container {
+    width: 100%;
+}
+
+.view-table-option-table {
+    width: 100%;
+}
+
+.view-table-option-table td {
+    padding: 3px;
+}
+
+.view-table-option-add {
+    border: none;
+    cursor: pointer;
+    color: var(--ContentAccent1);
+    padding: 3px;
+    margin-top: 4px;
+    display: inline-block;
+}
+
+.view-table-option-item-name {
+    border: 1px solid transparent;
+    border-bottom: 1px solid var(--Lines);
+    border-radius: 0px;
+    width: 100%;
+    padding: 0 12px;
+    height: 34px;
+    font-size: 14px;
+    color: var(--BodyText);
+    background-color: transparent;
+}
+
+.view-table-option-item-name:focus {
+    outline: none;
+    border-bottom: 1px solid var(--ContentAccent1);
+}
+
+.view-table-option-delete {
+    cursor: pointer;
+    color: var(--BodyText);
+}
+
+.view-table-option-delete:hover {
+    cursor: pointer;
+    color: var(--ContentAccent1);
+}
+
+.view-table-btn-container {
+    position: absolute;
+    bottom: 10px;
+    width: 100%;
+    display: flex;
+    justify-content: flex-end;
+}
+
+.view-table-mark-btn-save {
+    margin-right: 10px;
+}
+
+.view-table-mark-btn-cancel {
+    margin-right: 10px;
+}
+
+.view-table-edit-data-sidebar {
+    position: fixed;
+    display: none;
+    top: 49px;
+    right: 0px;
+    width: 300px;
+    height: calc(100vh - 50px);
+    background: var(--PageBackground);
+    border: 1px solid rgba(0, 0, 0, 0.2);
+    border: 1px solid var(--DisabledLines);
+    border-radius: 0.3rem;
+    transition: right 0.3s;
+    z-index: 9;
+}
+
+.view-table-edit-data-mark-container {
+    overflow-x: hidden;
+    overflow-y: auto;
+    height: calc(100% - 60px);
+    padding: 8px;
+    border-bottom: 1px solid var(--SubtleLines);
+}
+
+.view-table-edit-data-btn-container {
+    position: absolute;
+    bottom: 10px;
+    width: 100%;
+    display: flex;
+    justify-content: flex-end;
+}
+
+.view-table-edit-data-btn-save {
+    margin-right: 10px;
+}
+
+.view-table-edit-data-btn-cancel {
+    margin-right: 10px;
+}
+
+
+.view-table-chat-container {
+    outline: 1px solid var(--Lines);
+    height: calc(100% - 70px);
+}
+
+.view-table-chat-show-container {
+    width: 100%;
+    height: 100%;
+}
+
+.zl-modal-input.view-table-mark-input.data-type {
+    border: none;
+    width: 100%;
+    padding: 0;
+    background-color: transparent;
+    color: var(--BodyText);
+}
+
+td zl-select[disabled]>.td-word {
+    border: none;
+    cursor: auto;
+}
+
+td zl-input>input,
+td zl-input>div {
+    width: 100%;
+    border: none !important;
+    padding: 0;
+    color: var(--BodyText);
+    background-color: transparent;
+}
+
+td zl-multilinetext>textarea,
+td zl-multilinetext>div {
+    width: 100%;
+    border: none !important;
+    padding: 0;
+    color: var(--BodyText);
+    background-color: transparent;
+}
+
+td input,
+td select {
+    background-color: transparent;
+}
+
+td .zl-file.input-group+.file-container {
+    width: 100%;
+}
+
+td div.dx-texteditor.dx-editor-outlined {
+    border-bottom: none !important;
+}
+
+.view-table-edit-data-sidebar input,
+.view-table-edit-data-sidebar select {
+    border: none;
+    border-bottom: 1px solid var(--Lines);
+    border-radius: 0;
+    width: 100%;
+    padding: 0 12px;
+    font-size: 14px;
+    height: 34px !important;
+    background-color: transparent;
+    color: var(--BodyText);
+}
+
+.view-table-edit-data-sidebar textarea {
+    border: none !important;
+    border-bottom: 1px solid var(--Lines) !important;
+    border-radius: 0;
+    width: 100%;
+    padding: 0 12px;
+    font-size: 14px;
+    height: auto;
+    background-color: transparent;
+    color: var(--BodyText);
+}
+
+.view-table-edit-data-sidebar input:focus,
+.view-table-edit-data-sidebar select:focus,
+.view-table-edit-data-sidebar textarea:focus {
+    outline: none;
+    border: 1px solid transparent !important;
+    border-bottom: 1px solid var(--ContentAccent1) !important;
+}
+
+.view-table-table-header-btn-container .dx-button-content {
+    padding: 0 !important;
+}
+
+.dx-column-indicators {
+    float: left !important;
+    margin-right: 5px;
+}
+
+.dx-datagrid .dx-column-indicators .dx-header-filter.dx-header-filter::after {
+    width: 0px;
+}
+
+/* 没有设置筛选列不是显示筛选按钮图标 */
+.dx-header-filter-empty {
+    display: none !important;
+}
+
+.dx-header-filter {
+    outline: none !important;
+
+}
+
+.dx-header-filter .dx-header-filter-empty {
+    width: 0px;
+}
+
+.view-table-table-header-property-title {
+    font-weight: 600;
+    padding: 0 4px;
+    font-size: 13px;
+}
+
+.view-table-table-header-property-value {
+    padding: 0 4px;
+    font-size: 12px;
+    white-space: normal;
+}
+
+.view-table-table-header-property-row:after {
+    content: '';
+    position: absolute;
+    width: 100%;
+    height: 1px;
+    background-color: var(--DisabledLines);
+    bottom: 0;
+    left: 0;
+}
+
+.view-table-table-header-property-row {
+    color: var(--SubtleBodyText);
+    position: relative;
+}
+
+.view-table-table-header-property-row-hide {
+    display: none;
+}
+
+.view-table-table-header-property-collapse-button {
+    border: none;
+    background-color: transparent;
+}
+
+button.view-table-table-header-property-collapse-button {
+    color: var(--StrongBodyText);
+    position: sticky;
+    left: 0;
+    top: 0px;
+    z-index: 7;
+}
+
+button.view-table-table-header-property-collapse-button:hover {
+    color: var(--ContentAccent1);
+}
+
+table.zl-qmlist-deco-prop-table {
+    width: 100%;
+}
+
+.zl-qmlist-option-container {
+    max-height: 100px;
+    overflow: auto;
+}
+
+.zl-qmlist-mark-deco-prop-item {
+    margin-top: 12px;
+}
+
+.zl-qmlist-mark-table-item {
+    margin-top: 12px;
+}
+
+.zl-qmlist-mark-more-property {
+    display: none;
+}
+
+.zl-qmlist-mark-more-property-group-title {
+    cursor: pointer;
+}
+
+.dx-datagrid-group-panel .dx-group-panel-item {
+    color: var(--SubtleBodyText);
+    border: 1px solid var(--DisabledLines);
+}
+
+.view-table-filter-container:has(~ .view-table-data-container .dx-datagrid-group-panel .dx-group-panel-item) {
+    position: relative;
+    top: 0;
+}
+
+.view-table-table-focus-input {
+    position: fixed;
+    top: -1000px;
+    left: -1000px;
+}
+
+/* 公共数据过滤栏 */
+.zl-filter-group {
+    display: flex;
+    flex-wrap: nowrap;
+    padding: 0 8px;
+    flex: none;
+    align-items: center;
+}
+
+.zl-filter-name {
+    white-space: nowrap;
+    overflow: hidden;
+    padding: 4px 0;
+    flex: none;
+}
+
+.zl-filter-name:after {
+    content: ':';
+    font-weight: bold;
+    margin-left: 4px;
+}
+
+.zl-filter-item {
+    margin: 0 12px;
+    display: flex;
+    align-items: center;
+}
+
+.Data.zl-filter-item.zl-filter-item-number {
+    width: 64px;
+}
+
+input.Data.zl-filter-item {
+    margin: 0 2px 0 4px;
+}
+
+span.zl-filter-name + input.Data.zl-filter-item {
+    border: none;
+    border-bottom: 1px solid var(--DisabledLines);
+    color: var(--BodyText);
+    background-color: transparent;
+}
+
+span.zl-filter-name + input.Data.zl-filter-item:focus {
+    border-color: var(--ContentAccent1);
+}
+
+td.dx-group-row-add-new-row-td {
+    cursor: pointer;
+}
+
+zl-qmlist:has(.view-table-ground.view-table-data-container) {
+    background-color: var(--ContentAccent7);
+    border-radius: 6px;
+}
+
+.view-table-ground.view-table-data-container {
+    padding: 0;
+    background-color: transparent;
+}
+
+.view-table-ground .view-table-table-header-property-row {
+    background-color: var(--PageBackground);
+}
+
+.view-table-ground .view-table-table-header-property-row:after {
+    display: none;
+}
+
+.view-table-ground .view-table-table-header-property-row td {
+    border: 1px solid var(--DisabledLines);
+}
+
+.view-table-ground .dx-datagrid-rowsview .dx-row.dx-group-row:not(.dx-row-focused) {
+    background-color: transparent;
+    color: var(--BodyText);
+    border-top: 16px solid transparent;
+}
+
+.view-table-ground .dx-datagrid .dx-row>td {
+    background-color: var(--PageBackground);
+}
+
+.view-table-ground .dx-datagrid-content .dx-datagrid-table [class*=column]+[class*=column]:last-child>td {
+    background-color: transparent;
+}
+
+.view-table-ground .dx-datagrid-group-closed,
+.view-table-ground .dx-datagrid-group-opened {
+    height: 34px;
+    line-height: 34px;
+}
+
+.view-table-ground td.dx-command-expand:has(> .dx-datagrid-group-closed)+td.dx-group-cell,
+.view-table-ground td.dx-command-expand:has(> .dx-datagrid-group-opened)+td.dx-group-cell {
+    line-height: 34px;
+}
+
+.view-table-ground .dx-datagrid-rowsview .dx-datagrid-table .dx-row.dx-freespace-row>td,
+.view-table-ground .dx-datagrid-rowsview .dx-datagrid-table .dx-row.dx-virtual-row>td {
+    background-color: transparent;
+}
+
+.view-table-cell-icon-list {
+    display: flex;
+    align-items: center;
+    min-height: 28px;
+}
+
+.view-table-cell-icon-list-item svg {
+    width: 16px;
+    height: 16px;
+}
+
+.view-table-cell-icon-list-item svg path {
+    fill: var(--ContentAccent1);
+}
+
+.view-table-cell-icon-list-item + .view-table-cell-icon-list-item {
+    padding-left: 6px;
+}
+
+.view-table-ground .dx-datagrid-headers .dx-datagrid-table .dx-row > td {
+    border: 1px solid var(--DisabledLines) !important;
+}
+
+.view-table-ground .dx-datagrid .dx-column-lines > td {
+    border-left: 1px solid var(--DisabledLines);
+}
+
+.view-table-ground .dx-datagrid-content .dx-datagrid-table .dx-row > td:first-child {
+    border-left: 1px solid var(--DisabledLines);
+}
+
+.view-table-ground .dx-datagrid .dx-column-lines > td:last-child {
+    border-right: 1px solid var(--DisabledLines);
+}
+
+.view-table-ground .dx-datagrid-rowsview .dx-datagrid-table .dx-row.dx-freespace-row td {
+    border-color: transparent !important;
+}
+
+.view-table-ground .dx-datagrid-headers .dx-datagrid-content {
+    margin-bottom: 0;
+}
+
+.view-table-ground .dx-datagrid .dx-row > td {
+    border-bottom: 1px solid var(--DisabledLines);
+}
+
+.view-table-ground .dx-datagrid-content .dx-datagrid-table .dx-row > td.dx-datagrid-group-space + td {
+    border-left: 1px solid var(--DisabledLines);
+}
+
+.view-table-ground .dx-datagrid-content .dx-datagrid-table .dx-row.dx-group-row > td.dx-datagrid-group-space + td {
+    border-left: 0;
+}
+
+.view-table-ground tr.dx-row.dx-column-lines.dx-group-row > td:before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    border-top: 1px solid var(--DisabledLines);
+}
+
+.view-table-ground tr.dx-row.dx-column-lines.dx-group-row:has( .dx-datagrid-group-closed) > td:after {
+    content: '';
+    width: 100%;
+    height: 1px;
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    border-bottom: 1px solid var(--DisabledLines);
+}
+
+.view-table-ground tr.dx-row.dx-column-lines.dx-group-row:has(+ .dx-row.dx-freespace-row) > td:after {
+    border-bottom: none !important;
+}
+
+.view-table-ground tr.dx-row.dx-column-lines.dx-group-row > td {
+    position: relative;
+}
+
+.view-table-ground tr.dx-row.dx-data-row:has(+ .dx-group-row) {
+    position: relative;
+}
+
+.view-table-ground .dx-datagrid-headers {
+    border-bottom: none;
+}
+
+.view-table-ground tr.dx-row.dx-data-row:has(+ .dx-group-row) > td {
+    position: relative;
+}
+
+.view-table-ground tr.dx-row.dx-data-row:has(+ .dx-group-row) > td:before {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    border-top: 1px solid var(--DisabledLines);
+}
+
+.view-table-ground .dx-datagrid-group-panel .dx-group-panel-item {
+    background-color: var(--PageBackground);
+}
+
+.view-table-ground div.dx-texteditor.dx-editor-outlined.dx-datagrid-search-panel {
+    background-color: var(--PageBackground);
+}
+
+.view-table-ground .view-table-add-column .dx-datagrid-table.dx-datagrid-table-fixed.dx-datagrid-table .dx-row > td.dx-cell-focus-disabled {
+    border: none !important;
+}
+
+.dx-treelist-rowsview .dx-treelist-table-fixed .dx-treelist-icon-container {
+    position: relative;
+    top: 6px;
+}
+
+zl-treelist {
+    padding: 4px 8px;
+    height: 100%;
+    display: block;
+}

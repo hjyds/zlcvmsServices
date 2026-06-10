@@ -1,0 +1,998 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>移动端标签验证</title>
+
+    <link rel="stylesheet" href="../lib/weui-1.2.17/css/weui.min.css">
+    <script>
+        window.guid = () => {
+            return 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, function (c) {
+                var r = Math.random() * 16 | 0,
+                    v = c == 'x' ? r : (r & 0x3 | 0x8);
+                return v.toString(16);
+            });
+        };
+    </script>
+    <link rel="stylesheet" href="../HrsMobileLabel/HrsMobile.css">
+
+
+    <script src="../lib/JsBarcode-3.11.5/JsBarcode.all.js"></script>
+    <script src="../lib/weui-1.2.17/js/weui.min.js"></script>
+    <script src="../HrsMobileLabel/HrsMobileBase.js"></script>
+    <script src="../HrsMobileLabel/HrsMobileDate.js"></script>
+    <script src="../HrsMobileLabel/HrsMobileBoolSingle.js"></script>
+    <script src="../HrsMobileLabel/HrsMobileBoolSwitch.js"></script>
+    <script src="../HrsMobileLabel/HrsMobileInput.js"></script>
+    <script src="../HrsMobileLabel/HrsMobileMultilineText.js"></script>
+    <script src="../HrsMobileLabel/HrsMobileRangeNumber.js"></script>
+    <script src="../HrsMobileLabel/HrsMobileBarCode.js"></script>
+    <script src="../HrsMobileLabel/HrsMobileSelect.js"></script>
+    <script src="../HrsMobileLabel/HrsMobileTemperatureNumber.js"></script>
+
+
+</head>
+
+<body>
+    <div class="phone">
+        <div class="volume"></div>
+        <div class="power"></div>
+        <div class="receiver"></div>
+        <div class="tab">
+            <div class="tab-items">
+                <div id="tab-item-1" class="tab-item ">编写功能时使用</div>
+                <div id="tab-item-2" class="tab-item active">调整样式时使用</div>
+            </div>
+            <div class="tab-content">
+                <div id="tab-content-item-1" class="tab-content-item ">
+                    <!-- 日期标签 -->
+                    <div class="hrs-mobile-label-item">
+                        <label>日期：</label>
+                        <hrs-mobile-date id="date" data-showname="日期"></hrs-mobile-date>
+                    </div>
+                    <button id="changeTypeToDate">修改类型为date</button>
+                    <button id="setDateVal">设置日期值为2023-08-15</button>
+                    <br>
+                    <button id="changeTypeToMonth">修改类型为month</button>
+                    <button id="setMonthVal">设置月份值为2023-08</button>
+                    <br>
+                    <button id="changeTypeToWeek">修改类型为week</button>
+                    <button id="setWeekVal">设置周值为2023-W32</button>
+                    <br>
+                    <button id="changeTypeToTime">修改类型为time</button>
+                    <button id="setTimeVal">设置时间值为12:30</button>
+                    <br>
+                    <button id="changeTypeToDateTimeLocal">修改类型为datetime-local</button>
+                    <button id="setDateTimeLocalVal">设置日期时间值为2023-08-15 12:30</button>
+                    <br>
+                    <button id="changeTypeToDisabled">修改为禁用</button>
+                    <button id="changeTypeToEnabled">修改为启用</button>
+                    <br>
+                    <button id="changeTypeToRequired">修改为必填</button>
+                    <button id="changeTypeToNotRequired">修改为非必填</button>
+                    <button id="testRequired">必填校验测试</button>
+                    <br>
+                    <button id="clearVal">清空值</button>
+                    <br>
+                    <button id="createInMemory">创建在内存中</button>
+                    <button id="mountToPage">挂载到页面</button>
+                    <script>
+                        let date = document.getElementById("date");
+                        date.addEventListener("change", (e) => {
+                            console.log("change", e.target.value);
+                        });
+                        date.addEventListener("valuechange", (e) => {
+                            console.log("valuechange", e.target.value);
+                        });
+                        const changeTypeToDate = document.getElementById("changeTypeToDate");
+                        changeTypeToDate.addEventListener("click", (e) => {
+                            e.preventDefault();
+                            date.type = "date";
+                        });
+                        const setDateVal = document.getElementById("setDateVal");
+                        setDateVal.addEventListener("click", (e) => {
+                            e.preventDefault();
+                            date.value = "2023-08-15";
+                        });
+                        const changeTypeToMonth = document.getElementById("changeTypeToMonth");
+                        changeTypeToMonth.addEventListener("click", (e) => {
+                            e.preventDefault();
+                            date.type = "month";
+                        });
+                        const setMonthVal = document.getElementById("setMonthVal");
+                        setMonthVal.addEventListener("click", (e) => {
+                            e.preventDefault();
+                            date.value = "2023-08";
+                        });
+                        const changeTypeToWeek = document.getElementById("changeTypeToWeek");
+                        changeTypeToWeek.addEventListener("click", (e) => {
+                            e.preventDefault();
+                            date.type = "week";
+                        });
+                        const setWeekVal = document.getElementById("setWeekVal");
+                        setWeekVal.addEventListener("click", (e) => {
+                            e.preventDefault();
+                            date.value = "2023-W32";
+                        });
+                        const changeTypeToTime = document.getElementById("changeTypeToTime");
+                        changeTypeToTime.addEventListener("click", (e) => {
+                            e.preventDefault();
+                            date.type = "time";
+                        });
+                        const setTimeVal = document.getElementById("setTimeVal");
+                        setTimeVal.addEventListener("click", (e) => {
+                            e.preventDefault();
+                            date.value = "12:30";
+                        });
+                        const changeTypeToDateTimeLocal = document.getElementById("changeTypeToDateTimeLocal");
+                        changeTypeToDateTimeLocal.addEventListener("click", (e) => {
+                            e.preventDefault();
+                            date.type = "datetime-local";
+                        });
+                        const setDateTimeLocalVal = document.getElementById("setDateTimeLocalVal");
+                        setDateTimeLocalVal.addEventListener("click", (e) => {
+                            e.preventDefault();
+                            date.value = "2023-08-15 12:30";
+                        });
+                        const changeTypeToDisabled = document.getElementById("changeTypeToDisabled");
+                        changeTypeToDisabled.addEventListener("click", (e) => {
+                            e.preventDefault();
+                            date.disabled = true;
+                        });
+                        const changeTypeToEnabled = document.getElementById("changeTypeToEnabled");
+                        changeTypeToEnabled.addEventListener("click", (e) => {
+                            e.preventDefault();
+                            date.disabled = false;
+                        });
+                        const changeTypeToRequired = document.getElementById("changeTypeToRequired");
+                        changeTypeToRequired.addEventListener("click", (e) => {
+                            e.preventDefault();
+                            date.required = true;
+                        });
+                        const changeTypeToNotRequired = document.getElementById("changeTypeToNotRequired");
+                        changeTypeToNotRequired.addEventListener("click", (e) => {
+                            e.preventDefault();
+                            date.required = false;
+                        });
+                        const testRequired = document.getElementById("testRequired");
+                        testRequired.addEventListener("click", (e) => {
+                            e.preventDefault();
+                            if (!date.reportValidity()) {
+                                return;
+                            }
+                            weui.toast("校验通过");
+                        });
+                        const clearVal = document.getElementById("clearVal");
+                        clearVal.addEventListener("click", (e) => {
+                            e.preventDefault();
+                            date.value = "";
+                        });
+                        const createInMemory = document.getElementById("createInMemory");
+                        createInMemory.addEventListener("click", (e) => {
+                            e.preventDefault();
+                            date = document.createElement("hrs-mobile-date");
+                            date.type = "datetime-local";
+                            date.value = "2023-08-15 12:30";
+                            date.addEventListener("change", (e) => {
+                                console.log("change", e.target.value);
+                            });
+                            date.addEventListener("valuechange", (e) => {
+                                console.log("valuechange", e.target.value);
+                            });
+                        });
+                        const mountToPage = document.getElementById("mountToPage");
+                        mountToPage.addEventListener("click", (e) => {
+                            e.preventDefault();
+                            document.body.appendChild(date);
+                        });
+                    </script>
+                    <br>
+                    <br>
+                    <br>
+
+
+                    <!-- 文本标签 -->
+                    文本标签
+                    <hrs-mobile-input id="textInput" data-showname="文本"></hrs-mobile-input>
+                    <button id="changeTypeToText">修改类型为text</button>
+                    <button id="changeValToText">修改值为“aaa"</button>
+                    <br>
+                    <button id="changeTypeToEmail">修改类型为email</button>
+                    <button id="changeValToEmail">修改值为“1234567890@example.com"</button>
+                    <br>
+                    <button id="changeTypeToTel">修改类型为tel</button>
+                    <button id="changeValToTel">修改值为“023-12345678"</button>
+                    <br>
+                    <button id="changeTypeToPassword">修改类型为password</button>
+                    <button id="changeValToPassword">修改值为“123456"</button>
+                    <br>
+                    <button id="changeTypeToColor">修改类型为color</button>
+                    <button id="changeValToColor">修改值为“#ff0000"</button>
+                    <br>
+                    <button id="changeTypeToNumber">修改类型为数字</button>
+                    <button id="changeValToNumber">修改值为“123456"</button>
+                    <br>
+                    <button id="changeTypeToMobile">修改类型为手机号</button>
+                    <button id="changeValToMobile">修改值为“13800000000"</button>
+                    <br>
+                    <button id="setPlaceholderInput">设置提示字为“请输入文本"</button>
+                    <button id="setMaxlengthInput">设置最大长度为10</button>
+                    <br>
+                    <button id="changeTypeToDisabledInput">设置为禁用</button>
+                    <button id="changeTypeToEnabledInput">设置为启用</button>
+                    <br>
+                    <button id="changeTypeToRequiredInput">设置为必填</button>
+                    <button id="changeTypeToNotRequiredInput">设置为非必填</button>
+                    <button id="testRequiredInput">校验必填</button>
+                    <br>
+                    <button id="createInMemoryInput">创建在内存中</button>
+                    <button id="mountToPageInput">挂载到页面</button>
+                    <script>
+                        let textInput = document.getElementById("textInput");
+                        textInput.addEventListener("change", (e) => {
+                            console.log("change", e.target.value);
+                        });
+                        textInput.addEventListener("valuechange", (e) => {
+                            console.log("valuechange", e.target.value);
+                        });
+                        const changeTypeToText = document.getElementById("changeTypeToText");
+                        changeTypeToText.addEventListener("click", (e) => {
+                            e.preventDefault();
+                            textInput.type = "text";
+                        });
+                        const changeTypeToEmail = document.getElementById("changeTypeToEmail");
+                        changeTypeToEmail.addEventListener("click", (e) => {
+                            e.preventDefault();
+                            textInput.type = "email";
+                        });
+                        const changeTypeToTel = document.getElementById("changeTypeToTel");
+                        changeTypeToTel.addEventListener("click", (e) => {
+                            e.preventDefault();
+                            textInput.type = "tel";
+                            textInput.regexper = "\\d{3}-\\d{8}|\\d{4}-\\d{7}";
+                            textInput.regexperPrompt = "请输入正确的固话号";
+                        });
+                        const changeTypeToPassword = document.getElementById("changeTypeToPassword");
+                        changeTypeToPassword.addEventListener("click", (e) => {
+                            e.preventDefault();
+                            textInput.type = "password";
+                        });
+                        const changeTypeToColor = document.getElementById("changeTypeToColor");
+                        changeTypeToColor.addEventListener("click", (e) => {
+                            e.preventDefault();
+                            textInput.type = "color";
+                        });
+                        const changeValToText = document.getElementById("changeValToText");
+                        changeValToText.addEventListener("click", (e) => {
+                            e.preventDefault();
+                            textInput.value = "aaa";
+                        });
+                        const changeValToEmail = document.getElementById("changeValToEmail");
+                        changeValToEmail.addEventListener("click", (e) => {
+                            e.preventDefault();
+                            textInput.value = "1234567890@example.com";
+                        });
+                        const changeValToTel = document.getElementById("changeValToTel");
+                        changeValToTel.addEventListener("click", (e) => {
+                            e.preventDefault();
+                            textInput.value = "023-12345678";
+                        });
+                        const changeValToPassword = document.getElementById("changeValToPassword");
+                        changeValToPassword.addEventListener("click", (e) => {
+                            e.preventDefault();
+                            textInput.value = "123456";
+                        });
+                        const changeValToColor = document.getElementById("changeValToColor");
+                        changeValToColor.addEventListener("click", (e) => {
+                            e.preventDefault();
+                            textInput.value = "#ff0000";
+                        });
+                        const changeTypeToNumber = document.getElementById("changeTypeToNumber");
+                        changeTypeToNumber.addEventListener("click", (e) => {
+                            e.preventDefault();
+                            textInput.type = "number";
+                        });
+                        const changeValToNumber = document.getElementById("changeValToNumber");
+                        changeValToNumber.addEventListener("click", (e) => {
+                            e.preventDefault();
+                            textInput.value = "123456";
+                        });
+                        const changeTypeToMobile = document.getElementById("changeTypeToMobile");
+                        changeTypeToMobile.addEventListener("click", (e) => {
+                            e.preventDefault();
+                            textInput.type = "number";
+                            textInput.regexper = "^(13[0-9]|14[5|7]|15[0|1|2|3|5|6|7|8|9]|18[0|1|2|3|5|6|7|8|9])\\d{8}$";
+                            textInput.regexperPrompt = "请输入正确的手机号";
+                        });
+                        const changeValToMobile = document.getElementById("changeValToMobile");
+                        changeValToMobile.addEventListener("click", (e) => {
+                            e.preventDefault();
+                            textInput.value = "13800000000";
+                        });
+                        const setPlaceholderInput = document.getElementById("setPlaceholderInput");
+                        setPlaceholderInput.addEventListener("click", (e) => {
+                            e.preventDefault();
+                            textInput.placeholder = "请输入文本";
+                        });
+                        const setMaxlengthInput = document.getElementById("setMaxlengthInput");
+                        setMaxlengthInput.addEventListener("click", (e) => {
+                            e.preventDefault();
+                            textInput.maxlength = 10;
+                        });
+                        const changeTypeToDisabledInput = document.getElementById("changeTypeToDisabledInput");
+                        changeTypeToDisabledInput.addEventListener("click", (e) => {
+                            e.preventDefault();
+                            textInput.disabled = true;
+                        });
+                        const changeTypeToEnabledInput = document.getElementById("changeTypeToEnabledInput");
+                        changeTypeToEnabledInput.addEventListener("click", (e) => {
+                            e.preventDefault();
+                            textInput.disabled = false;
+                        });
+                        const changeTypeToRequiredInput = document.getElementById("changeTypeToRequiredInput");
+                        changeTypeToRequiredInput.addEventListener("click", (e) => {
+                            e.preventDefault();
+                            textInput.required = true;
+                        });
+                        const changeTypeToNotRequiredInput = document.getElementById("changeTypeToNotRequiredInput");
+                        changeTypeToNotRequiredInput.addEventListener("click", (e) => {
+                            e.preventDefault();
+                            textInput.required = false;
+                        });
+                        const testRequiredInput = document.getElementById("testRequiredInput");
+                        testRequiredInput.addEventListener("click", (e) => {
+                            e.preventDefault();
+                            console.log(textInput.reportValidity());
+                        });
+                        const createInMemoryInput = document.getElementById("createInMemoryInput");
+                        createInMemoryInput.addEventListener("click", (e) => {
+                            e.preventDefault();
+                            textInput = document.createElement("hrs-mobile-input");
+                        });
+                        const mountToPageInput = document.getElementById("mountToPageInput");
+                        mountToPageInput.addEventListener("click", (e) => {
+                            e.preventDefault();
+                            document.body.appendChild(textInput);
+                        });
+                    </script>
+                    <br>
+                    <br>
+                    <br>
+
+                    <!-- 多行文本框 -->
+                    多行文本框
+                    <br>
+                    <hrs-mobile-multilinetext id="multilinetext" value="这是多行文本框的值"
+                        data-showname="多行文本"></hrs-mobile-multilinetext>
+                    <button id="setMultilineText">设置多行文本框值</button>
+                    <br>
+                    <button id="setMultilineTextPlaceholder">设置提示字</button>
+                    <br>
+                    <button id="setMultilineTextMaxlength">设置最大长度</button>
+                    <br>
+                    <button id="setMultilineTextRows">设置行数</button>
+                    <br>
+                    <button id="setMultilineTextDisabled">设置为禁用</button>
+                    <button id="setMultilineTextEnabled">设置为启用</button>
+                    <br>
+                    <button id="setMultilineTextRequired">设置为必填</button>
+                    <button id="setMultilineTextNotRequired">设置为非必填</button>
+                    <button id="testMultilineTextRequired">校验必填</button>
+                    <br>
+                    <button id="createInMemoryMultilinetext">创建在内存中</button>
+                    <button id="mountToPageMultilinetext">挂载到页面</button>
+
+
+                    <script>
+                        let multilinetext = document.getElementById("multilinetext");
+                        const setMultilineText = document.getElementById("setMultilineText");
+                        setMultilineText.addEventListener("click", (e) => {
+                            e.preventDefault();
+                            multilinetext.value = "这是多行文本框的值";
+                        });
+                        const setMultilineTextPlaceholder = document.getElementById("setMultilineTextPlaceholder");
+                        setMultilineTextPlaceholder.addEventListener("click", (e) => {
+                            e.preventDefault();
+                            multilinetext.placeholder = "请输入多行文本";
+                        });
+                        const setMultilineTextMaxlength = document.getElementById("setMultilineTextMaxlength");
+                        setMultilineTextMaxlength.addEventListener("click", (e) => {
+                            e.preventDefault();
+                            multilinetext.maxLength = 10;
+                        });
+                        const setMultilineTextRows = document.getElementById("setMultilineTextRows");
+                        setMultilineTextRows.addEventListener("click", (e) => {
+                            e.preventDefault();
+                            multilinetext.rows = 30;
+                        });
+                        const setMultilineTextDisabled = document.getElementById("setMultilineTextDisabled");
+                        setMultilineTextDisabled.addEventListener("click", (e) => {
+                            e.preventDefault();
+                            multilinetext.disabled = true;
+                        });
+                        const setMultilineTextEnabled = document.getElementById("setMultilineTextEnabled");
+                        setMultilineTextEnabled.addEventListener("click", (e) => {
+                            e.preventDefault();
+                            multilinetext.disabled = false;
+                        });
+                        const setMultilineTextRequired = document.getElementById("setMultilineTextRequired");
+                        setMultilineTextRequired.addEventListener("click", (e) => {
+                            e.preventDefault();
+                            multilinetext.required = true;
+                        });
+                        const setMultilineTextNotRequired = document.getElementById("setMultilineTextNotRequired");
+                        setMultilineTextNotRequired.addEventListener("click", (e) => {
+                            e.preventDefault();
+                            multilinetext.required = false;
+                        });
+                        const testMultilineTextRequired = document.getElementById("testMultilineTextRequired");
+                        testMultilineTextRequired.addEventListener("click", (e) => {
+                            e.preventDefault();
+                            console.log(multilinetext.reportValidity());
+                        });
+                        const createInMemoryMultilinetext = document.getElementById("createInMemoryMultilinetext");
+                        createInMemoryMultilinetext.addEventListener("click", (e) => {
+                            e.preventDefault();
+                            multilinetext = document.createElement("hrs-mobile-multilinetext");
+                        });
+                        const mountToPageMultilinetext = document.getElementById("mountToPageMultilinetext");
+                        mountToPageMultilinetext.addEventListener("click", (e) => {
+                            e.preventDefault();
+                            document.body.appendChild(multilinetext);
+                        });
+                    </script>
+                    <br>
+                    <br>
+                    <br>
+                    条码
+                    <br>
+                    <hrs-mobile-barcode id="barcode" data-showname="条码"></hrs-mobile-barcode>
+                    <br>
+                    <button id="setBarcodeValue">设置条码值</button>
+                    <button id="setBarcodePlaceholder">设置提示字</button>
+                    <button id="setBarcodeWidth">设置长度</button>
+                    <button id="setBarcodeDisabled">设置禁用</button>
+                    <button id="setBarcodeEnabled">设置启用</button>
+                    <button id="setBarcodeRequired">设置为必填</button>
+                    <button id="setBarcodeNotRequired">设置为非必填</button>
+                    <button id="testBarcodeRequired">校验必填</button>
+                    <button id="showBarcodeText">显示条码文本</button>
+                    <br>
+                    <button id="createInMemoryBarcode">创建在内存中</button>
+                    <button id="mountToPageBarcode">挂载到页面</button>
+                    <script>
+                        let barcode = document.getElementById("barcode");
+                        const setBarcodeValue = document.getElementById("setBarcodeValue");
+                        setBarcodeValue.addEventListener("click", (e) => {
+                            e.preventDefault();
+                            barcode.value = "1234567890123";
+                        });
+                        const setBarcodePlaceholder = document.getElementById("setBarcodePlaceholder");
+                        setBarcodePlaceholder.addEventListener("click", (e) => {
+                            e.preventDefault();
+                            barcode.placeholder = "请输入条码";
+                        });
+                        const setBarcodeWidth = document.getElementById("setBarcodeWidth");
+                        setBarcodeWidth.addEventListener("click", (e) => {
+                            e.preventDefault();
+                            barcode.maxLength = 2;
+                        });
+                        const setBarcodeDisabled = document.getElementById("setBarcodeDisabled");
+                        setBarcodeDisabled.addEventListener("click", (e) => {
+                            e.preventDefault();
+                            barcode.disabled = true;
+                        });
+                        const setBarcodeEnabled = document.getElementById("setBarcodeEnabled");
+                        setBarcodeEnabled.addEventListener("click", (e) => {
+                            e.preventDefault();
+                            barcode.disabled = false;
+                        });
+                        const setBarcodeRequired = document.getElementById("setBarcodeRequired");
+                        setBarcodeRequired.addEventListener("click", (e) => {
+                            e.preventDefault();
+                            barcode.required = true;
+                        });
+                        const setBarcodeNotRequired = document.getElementById("setBarcodeNotRequired");
+                        setBarcodeNotRequired.addEventListener("click", (e) => {
+                            e.preventDefault();
+                            barcode.required = false;
+                        });
+                        const testBarcodeRequired = document.getElementById("testBarcodeRequired");
+                        testBarcodeRequired.addEventListener("click", (e) => {
+                            e.preventDefault();
+                            console.log(barcode.reportValidity());
+                        });
+                        const showBarcodeText = document.getElementById("showBarcodeText");
+                        showBarcodeText.addEventListener("click", (e) => {
+                            e.preventDefault();
+                            barcode.displayValue = true;
+                        });
+                        const createInMemoryBarcode = document.getElementById("createInMemoryBarcode");
+                        createInMemoryBarcode.addEventListener("click", (e) => {
+                            e.preventDefault();
+                            barcode = document.createElement("hrs-mobile-barcode");
+                        });
+                        const mountToPageBarcode = document.getElementById("mountToPageBarcode");
+                        mountToPageBarcode.addEventListener("click", (e) => {
+                            e.preventDefault();
+                            document.body.appendChild(barcode);
+                        });
+
+                        barcode.addEventListener("change", (e) => {
+                            e.preventDefault();
+                            console.log(barcode.value);
+                        });
+                        barcode.addEventListener("valuechange", (e) => {
+                            e.preventDefault();
+                            console.log(barcode.value);
+                        });
+                    </script>
+                    <br>
+                    <br>
+                    <br>
+                    选择器
+                    <br>
+                    <hrs-mobile-select id="select" data-showname="选择器" data-option-code-list="选项 1,选项2"
+                        required></hrs-mobile-select>
+                    <br>
+                    <button id="setSelectOptions">设置选项</button>
+                    <button id="setSelectValue">设置值</button>
+                    <button id="setSelectPlaceholder">设置提示字</button>
+                    <button id="setSelectMultipleVertical">设置为平铺</button>
+                    <button id="setSelectMultiple">设置为多选</button>
+                    <button id="setSelectMultipleValue">设置平铺多选的值</button>
+                    <button id="setSelectSingleValue">设置平铺单选的值</button>
+                    <button id="setSelectDisabled">设置禁用</button>
+                    <button id="setSelectEnabled">设置启用</button>
+                    <button id="setSelectRequired">设置为必填</button>
+                    <button id="setSelectNotRequired">设置为非必填</button>
+                    <button id="testSelectRequired">校验必填</button>
+                    <br>
+                    <button id="createInMemorySelect">创建在内存中</button>
+                    <button id="mountToPageSelect">挂载到页面</button>
+                    <script>
+                        let select = document.getElementById("select");
+                        const setSelectOptions = document.getElementById("setSelectOptions");
+                        setSelectOptions.addEventListener("click", (e) => {
+                            e.preventDefault();
+                            select.options([
+                                {
+                                    text: "选项1",
+                                    value: "1"
+                                },
+                                {
+                                    text: "选项2",
+                                    value: "2"
+                                },
+                                {
+                                    text: "选项3",
+                                    value: "3"
+                                }
+                            ])
+                        });
+                        const setSelectValue = document.getElementById("setSelectValue");
+                        setSelectValue.addEventListener("click", (e) => {
+                            e.preventDefault();
+                            select.value = "2";
+                        });
+                        const setSelectPlaceholder = document.getElementById("setSelectPlaceholder");
+                        setSelectPlaceholder.addEventListener("click", (e) => {
+                            e.preventDefault();
+                            select.placeholder = "请选择";
+                        });
+                        const setSelectMultipleVertical = document.getElementById("setSelectMultipleVertical");
+                        setSelectMultipleVertical.addEventListener("click", (e) => {
+                            e.preventDefault();
+                            select.optionVertical = true;
+                        });
+                        const setSelectMultiple = document.getElementById("setSelectMultiple");
+                        setSelectMultiple.addEventListener("click", (e) => {
+                            e.preventDefault();
+                            select.multiple = true;
+                        });
+                        const setSelectMultipleValue = document.getElementById("setSelectMultipleValue");
+                        setSelectMultipleValue.addEventListener("click", (e) => {
+                            e.preventDefault();
+                            select.value = ["1", "3"];
+                        });
+                        const setSelectSingleValue = document.getElementById("setSelectSingleValue");
+                        setSelectSingleValue.addEventListener("click", (e) => {
+                            e.preventDefault();
+                            select.value = "2";
+                        });
+                        const setSelectDisabled = document.getElementById("setSelectDisabled");
+                        setSelectDisabled.addEventListener("click", (e) => {
+                            e.preventDefault();
+                            select.disabled = true;
+                        });
+                        const setSelectEnabled = document.getElementById("setSelectEnabled");
+                        setSelectEnabled.addEventListener("click", (e) => {
+                            e.preventDefault();
+                            select.disabled = false;
+                        });
+                        const setSelectRequired = document.getElementById("setSelectRequired");
+                        setSelectRequired.addEventListener("click", (e) => {
+                            e.preventDefault();
+                            select.required = true;
+                        });
+                        const setSelectNotRequired = document.getElementById("setSelectNotRequired");
+                        setSelectNotRequired.addEventListener("click", (e) => {
+                            e.preventDefault();
+                            select.required = false;
+                        });
+                        const testSelectRequired = document.getElementById("testSelectRequired");
+                        testSelectRequired.addEventListener("click", (e) => {
+                            e.preventDefault();
+                            console.log(select.reportValidity());
+                        });
+                        const createInMemorySelect = document.getElementById("createInMemorySelect");
+                        createInMemorySelect.addEventListener("click", (e) => {
+                            e.preventDefault();
+                            select = document.createElement("hrs-mobile-select");
+                        });
+                        const mountToPageSelect = document.getElementById("mountToPageSelect");
+                        mountToPageSelect.addEventListener("click", (e) => {
+                            e.preventDefault();
+                            document.body.appendChild(select);
+                        });
+                        select.addEventListener("change", (e) => {
+                            e.preventDefault();
+                            console.log(select.value);
+                        });
+                        select.addEventListener("valuechange", (e) => {
+                            e.preventDefault();
+                            console.log(select.value);
+                        });
+                    </script>
+
+
+
+                </div>
+                <div id="tab-content-item-2" class="tab-content-item tab-content-item-active">
+                    <div class="weui-cells__title">==========日期========</div>
+                    <label for="js_input1" class="weui-cell weui-cell_active" id="js_cell">
+                        <div class="weui-cell__hd"><span class="weui-label">默认状态</span></div>
+                        <div class="weui-cell__bd weui-flex">
+                            <hrs-mobile-date data-showname="日期" type="date" class="zl-weui-div"
+                                value="2023-08-25"></hrs-mobile-date>
+                        </div>
+                    </label>
+
+                    <label for="js_input1" class="weui-cell weui-cell_active weui-cell_disabled" id="js_cell">
+                        <div class="weui-cell__hd"><span class="weui-label">只读</span></div>
+                        <div class="weui-cell__bd weui-flex">
+                            <hrs-mobile-date data-showname="日期" type="date" class="zl-weui-div" disabled="true"
+                                value="2023-08-25"></hrs-mobile-date>
+                        </div>
+                    </label>
+
+                    <label for="js_input1" class="weui-cell weui-cell_active" id="js_cell">
+                        <div class="weui-cell__hd"><span class="weui-label">必填</span></div>
+                        <div class="weui-cell__bd weui-flex">
+                            <hrs-mobile-date data-showname="日期" type="date" class="zl-weui-div"
+                                required></hrs-mobile-date>
+                        </div>
+                    </label>
+
+                    <label for="js_input1" class="weui-cell weui-cell_active" id="js_cell">
+                        <div class="weui-cell__hd"><span class="weui-label">月</span></div>
+                        <div class="weui-cell__bd weui-flex">
+                            <hrs-mobile-date data-showname="日期" type="month" class="zl-weui-div"
+                                value="2023-08"></hrs-mobile-date>
+                        </div>
+                    </label>
+
+                    <label for="js_input1" class="weui-cell weui-cell_active" id="js_cell">
+                        <div class="weui-cell__hd"><span class="weui-label">周</span></div>
+                        <div class="weui-cell__bd weui-flex">
+                            <hrs-mobile-date data-showname="日期" type="week" class="zl-weui-div"
+                                value="2023-W35"></hrs-mobile-date>
+                        </div>
+                    </label>
+
+                    <label for="js_input1" class="weui-cell weui-cell_active" id="js_cell">
+                        <div class="weui-cell__hd"><span class="weui-label">日期时间</span></div>
+                        <div class="weui-cell__bd weui-flex">
+                            <hrs-mobile-date data-showname="日期" type="datetime-local" class="zl-weui-div"
+                                value="2023-08-25 12:34:56"></hrs-mobile-date>
+                        </div>
+                    </label>
+
+                    <label for="js_input1" class="weui-cell weui-cell_active" id="js_cell">
+                        <div class="weui-cell__hd"><span class="weui-label">时间</span></div>
+                        <div class="weui-cell__bd weui-flex">
+                            <hrs-mobile-date data-showname="日期" type="time" class="zl-weui-div"
+                                value="12:34"></hrs-mobile-date>
+                        </div>
+                    </label>
+
+                    <div class="weui-cells__title">==========文本========</div>
+                    <label for="js_input1" class="weui-cell weui-cell_active" id="js_cell">
+                        <div class="weui-cell__hd"><span class="weui-label">默认状态</span></div>
+                        <div class="weui-cell__bd weui-flex">
+                            <hrs-mobile-input data-showname="文本" type="text" class="zl-weui-div"
+                                value="这是一段文本内容"></hrs-mobile-input>
+                        </div>
+                    </label>
+
+                    <label for="js_input1" class="weui-cell weui-cell_active" id="js_cell">
+                        <div class="weui-cell__hd"><span class="weui-label">空文本提示字</span></div>
+                        <div class="weui-cell__bd weui-flex">
+                            <hrs-mobile-input data-showname="文本" class="zl-weui-div"
+                                placeholder="请输入文本"></hrs-mobile-input>
+                        </div>
+                    </label>
+
+                    <label for="js_input1" class="weui-cell weui-cell_active weui-cell_disabled" id="js_cell">
+                        <div class="weui-cell__hd"><span class="weui-label">只读</span></div>
+                        <div class="weui-cell__bd weui-flex">
+                            <hrs-mobile-input data-showname="文本" class="zl-weui-div" type="text" value="这是一段文本内容"
+                                disabled=></hrs-mobile-input>
+                        </div>
+                    </label>
+
+                    <label for="js_input1" class="weui-cell weui-cell_active" id="js_cell">
+                        <div class="weui-cell__hd"><span class="weui-label">必填</span></div>
+                        <div class="weui-cell__bd weui-flex">
+                            <hrs-mobile-input data-showname="文本" type="text" class="zl-weui-div"
+                                required></hrs-mobile-input>
+                        </div>
+                    </label>
+
+                    <label for="js_input1" class="weui-cell weui-cell_active" id="js_cell">
+                        <div class="weui-cell__hd"><span class="weui-label">邮箱</span></div>
+                        <div class="weui-cell__bd weui-flex">
+                            <hrs-mobile-input data-showname="文本" type="email" class="zl-weui-div"
+                                data-regexper="\d{3}-\d{8}|\d{4}-\d{7}" value="123@example.com"></hrs-mobile-input>
+                        </div>
+                    </label>
+
+                    <label for="js_input1" class="weui-cell weui-cell_active" id="js_cell">
+                        <div class="weui-cell__hd"><span class="weui-label">固定电话</span></div>
+                        <div class="weui-cell__bd weui-flex">
+                            <hrs-mobile-input data-showname="文本" type="tel" class="zl-weui-div"
+                                value="010-12345678"></hrs-mobile-input>
+                        </div>
+                    </label>
+
+                    <label for="js_input1" class="weui-cell weui-cell_active" id="js_cell">
+                        <div class="weui-cell__hd"><span class="weui-label">密码</span></div>
+                        <div class="weui-cell__bd weui-flex">
+                            <hrs-mobile-input data-showname="文本" type="password" class="zl-weui-div"
+                                value="123456"></hrs-mobile-input>
+                        </div>
+                    </label>
+
+                    <!--<label for="js_input1" class="weui-cell weui-cell_active" id="js_cell">
+                        <div class="weui-cell__hd"><span class="weui-label">颜色</span></div>
+                        <div class="weui-cell__bd weui-flex">
+                            <hrs-mobile-input data-showname="文本" type="color" class="zl-weui-div"
+                                value="#ff0000"></hrs-mobile-input>
+                        </div>
+                    </label>-->
+
+                    <label for="js_input1" class="weui-cell weui-cell_active" id="js_cell">
+                        <div class="weui-cell__hd"><span class="weui-label">数字</span></div>
+                        <div class="weui-cell__bd weui-flex">
+                            <hrs-mobile-input data-showname="文本" type="number" class="zl-weui-div"
+                                value="123456"></hrs-mobile-input>
+                        </div>
+                    </label>
+
+                    <label for="js_input1" class="weui-cell weui-cell_active" id="js_cell">
+                        <div class="weui-cell__hd"><span class="weui-label">手机号</span></div>
+                        <div class="weui-cell__bd weui-flex">
+                            <hrs-mobile-input data-showname="文本" type="number" class="zl-weui-div"
+                                data-regexper="^(13[0-9]|14[5|7]|15[0|1|2|3|5|6|7|8|9]|18[0|1|2|3|5|6|7|8|9])\d{8}$"
+                                value="13800000000"></hrs-mobile-input>
+                        </div>
+                    </label>
+
+                    <div class="weui-cells__title">==========多行文本========</div>
+                    <label for="js_input1" class="weui-cell weui-cell_active" id="js_cell">
+                        <div class="weui-cell__hd"><span class="weui-label">默认状态</span></div>
+                        <div class="weui-cell__bd weui-flex">
+                            <hrs-mobile-multilinetext data-showname="多行文本" class="zl-weui-div"
+                                value="这是一段多行文本内容这是一段多行文本内容"></hrs-mobile-multilinetext>
+                        </div>
+                    </label>
+
+                    <label for="js_input1" class="weui-cell weui-cell_active" id="js_cell">
+                        <div class="weui-cell__hd"><span class="weui-label">提示字</span></div>
+                        <div class="weui-cell__bd weui-flex">
+                            <hrs-mobile-multilinetext data-showname="多行文本" class="zl-weui-div"
+                                placeholder="请输入多行文本"></hrs-mobile-multilinetext>
+                        </div>
+                    </label>
+
+                    <label for="js_input1" class="weui-cell weui-cell_active weui-cell_disabled" id="js_cell">
+                        <div class="weui-cell__hd"><span class="weui-label">只读</span></div>
+                        <div class="weui-cell__bd weui-flex">
+                            <hrs-mobile-multilinetext data-showname="多行文本" class="zl-weui-div"
+                                value="这是一段多行文本内容这是一段多行文本内容" disabled></hrs-mobile-multilinetext>
+                        </div>
+                    </label>
+
+                    <label for="js_input1" class="weui-cell weui-cell_active" id="js_cell">
+                        <div class="weui-cell__hd"><span class="weui-label">必填</span></div>
+                        <div class="weui-cell__bd weui-flex">
+                            <hrs-mobile-multilinetext data-showname="多行文本" class="zl-weui-div"
+                                required></hrs-mobile-multilinetext>
+                        </div>
+                    </label>
+
+                    <div class="weui-cells__title">==========条码========</div>
+                    <label for="js_input1" class="weui-cell weui-cell_active" id="js_cell">
+                        <div class="weui-cell__hd"><span class="weui-label">条码</span></div>
+                        <div class="weui-cell__bd weui-flex">
+                            <hrs-mobile-barcode data-showname="条码" class="zl-weui-div"
+                                value="123456789012345"></hrs-mobile-barcode>
+                        </div>
+                    </label>
+
+                    <label for="js_input1" class="weui-cell weui-cell_active" id="js_cell">
+                        <div class="weui-cell__hd"><span class="weui-label">提示字</span></div>
+                        <div class="weui-cell__bd weui-flex">
+                            <hrs-mobile-barcode data-showname="条码" class="zl-weui-div"
+                                placeholder="请输入条码"></hrs-mobile-barcode>
+                        </div>
+                    </label>
+
+                    <label for="js_input1" class="weui-cell weui-cell_active" id="js_cell">
+                        <div class="weui-cell__hd"><span class="weui-label">必填</span></div>
+                        <div class="weui-cell__bd weui-flex">
+                            <hrs-mobile-barcode data-showname="条码" class="zl-weui-div" required></hrs-mobile-barcode>
+                        </div>
+                    </label>
+
+                    <label for="js_input1" class="weui-cell weui-cell_active weui-cell_disabled" id="js_cell">
+                        <div class="weui-cell__hd"><span class="weui-label">只读</span></div>
+                        <div class="weui-cell__bd weui-flex">
+                            <hrs-mobile-barcode data-showname="条码" class="zl-weui-div" value="123456789012345"
+                                disabled></hrs-mobile-barcode>
+                        </div>
+                    </label>
+
+                    <label for="js_input1" class="weui-cell weui-cell_active" id="js_cell">
+                        <div class="weui-cell__hd"><span class="weui-label">显示条码文本</span></div>
+                        <div class="weui-cell__bd weui-flex">
+                            <hrs-mobile-barcode data-showname="条码" class="zl-weui-div" value="123456789012345" disabled
+                                data-displayvalue="true"></hrs-mobile-barcode>
+                        </div>
+                    </label>
+
+                    <div class="weui-cells__title">==========选项========</div>
+                    <label for="js_input1" class="weui-cell weui-cell_active" id="js_cell">
+                        <div class="weui-cell__hd"><span class="weui-label">默认状态</span></div>
+                        <div class="weui-cell__bd weui-flex">
+                            <hrs-mobile-select data-showname="选项" class="zl-weui-div"
+                                data-option-code-list="选项 1,选项2"></hrs-mobile-select>
+                        </div>
+                    </label>
+
+                    <label for="js_input1" class="weui-cell weui-cell_active weui-cell_disabled" id="js_cell">
+                        <div class="weui-cell__hd"><span class="weui-label">只读</span></div>
+                        <div class="weui-cell__bd weui-flex">
+                            <hrs-mobile-select data-showname="选项" class="zl-weui-div" data-option-code-list="选项 1,选项2"
+                                value="选项 1" disabled></hrs-mobile-select>
+                        </div>
+                    </label>
+
+                    <label for="js_input1" class="weui-cell weui-cell_active" id="js_cell">
+                        <div class="weui-cell__hd"><span class="weui-label">必填</span></div>
+                        <div class="weui-cell__bd weui-flex">
+                            <hrs-mobile-select data-showname="选项" class="zl-weui-div" data-option-code-list="选项 1,选项2"
+                                required></hrs-mobile-select>
+                        </div>
+                    </label>
+
+                    <label for="js_input1" class="weui-cell weui-cell_active" id="js_cell">
+                        <div class="weui-cell__hd"><span class="weui-label">提示字</span></div>
+                        <div class="weui-cell__bd weui-flex">
+                            <hrs-mobile-select data-showname="选项" class="zl-weui-div" data-option-code-list="选项 1,选项2"
+                                placeholder="请选择选项"></hrs-mobile-select>
+                        </div>
+                    </label>
+
+                    <label for="js_input1" class="weui-cell weui-cell_active" id="js_cell">
+                        <div class="weui-cell__hd"><span class="weui-label">平铺单选</span></div>
+                        <div class="weui-cell__bd weui-flex">
+                            <hrs-mobile-select data-showname="选项" class="zl-weui-div" data-option-code-list="选项 1,选项2" value="选项 1"
+                                option-vertical="true"></hrs-mobile-select>
+                        </div>
+                    </label>
+
+                    <label for="js_input1" class="weui-cell weui-cell_active" id="js_cell">
+                        <div class="weui-cell__hd"><span class="weui-label">平铺多选</span></div>
+                        <div class="weui-cell__bd weui-flex">
+                            <hrs-mobile-select data-showname="选项" class="zl-weui-div" data-option-code-list="选项 1,选项2" value="选项 1"
+                                option-vertical="true" multiple></hrs-mobile-select>
+                        </div>
+                    </label>
+
+
+                    <label for="js_input1" class="weui-cell weui-cell_active" id="js_cell">
+                        <div class="weui-cell__hd"><span class="weui-label">是否</span></div>
+                        <div class="weui-cell__bd weui-flex">
+                            <hrs-mobile-boolsingle data-text="我同意条款" data-showname="是否" class="zl-weui-div"
+                                value="True"></hrs-mobile-boolsingle>
+                        </div>
+                    </label>
+
+
+                    <label for="js_input1" class="weui-cell weui-cell_active" id="js_cell">
+                        <div class="weui-cell__hd"><span class="weui-label">是否不带文本</span></div>
+                        <div class="weui-cell__bd weui-flex">
+                            <hrs-mobile-boolsingle data-text="隐藏文本示例" data-showname="是否" class="zl-weui-div"
+                                data-showtext="false" value="True"></hrs-mobile-boolsingle>
+                        </div>
+                    </label>
+
+                    <label for="js_input1" class="weui-cell weui-cell_active" id="js_cell">
+                        <div class="weui-cell__hd"><span class="weui-label">开关</span></div>
+                        <div class="weui-cell__bd weui-flex">
+                            <hrs-mobile-boolswitch data-truevalue="是" data-falsevalue="否" data-showname="开关"
+                                class="zl-weui-div" disabled="false" value="是"></hrs-mobile-boolswitch>
+                        </div>
+                    </label>
+
+
+                    <label for="js_input1" class="weui-cell weui-cell_active" id="js_cell">
+                        <div class="weui-cell__hd"><span class="weui-label">滑块</span></div>
+                        <div class="weui-cell__bd weui-flex">
+                            <hrs-mobile-rangenumber min="50" max="150" value="75.8" data-showname="滑块" step="1"
+                                data-precision="3" class="zl-weui-div"></hrs-mobile-rangenumber>
+                        </div>
+                    </label>
+
+                    <label for="js_input1" class="weui-cell weui-cell_active" id="js_cell">
+                        <div class="weui-cell__hd"><span class="weui-label">体温</span></div>
+                        <div class="weui-cell__bd weui-flex">
+                            <hrs-mobile-temperaturenumber min="35" max="42" value="36.5" data-showname="体温"
+                                class="zl-weui-div"></hrs-mobile-temperaturenumber>
+                        </div>
+                    </label>
+
+                    <label for="js_input1" class="weui-cell weui-cell_active weui-cell_disabled" id="js_cell">
+                        <div class="weui-cell__hd"><span class="weui-label">体温只读</span></div>
+                        <div class="weui-cell__bd weui-flex">
+                            <hrs-mobile-temperaturenumber min="35" max="42" value="37.2" data-showname="体温只读"
+                                class="zl-weui-div" disabled="true"></hrs-mobile-temperaturenumber>
+                        </div>
+                    </label>
+                    <!-- 其他标签 -->
+
+                    <script>
+                        document.querySelectorAll("hrs-mobile-boolsingle,hrs-mobile-boolswitch").forEach(el => {
+                            el.addEventListener("valuechange", (e) => {
+                                console.log(`${el.tagName} 值变更为：${el.value}`);
+                            });
+                            el.addEventListener("change", (e) => {
+                                console.log(`${el.tagName} 值主动变更为：${el.value}`);
+                            });
+                        });
+                    </script>
+                </div>
+            </div>
+        </div>
+
+        <script>
+            const tabItems = document.querySelectorAll('.tab-item');
+            const tabContentItems = document.querySelectorAll('.tab-content-item');
+            tabItems.forEach((item, index) => {
+                item.addEventListener('click', () => {
+                    tabItems.forEach((tabItem) => tabItem.classList.remove('active'));
+                    item.classList.add('active');
+
+                    tabContentItems.forEach((tabContentItem) => tabContentItem.classList.remove('tab-content-item-active'));
+                    tabContentItems[index].classList.add('tab-content-item-active');
+                });
+            });
+        </script>
+
+
+</body>
+
+</html>

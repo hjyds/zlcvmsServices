@@ -1,0 +1,26 @@
+﻿html：
+#TMP_PAGE_ID__：页面ID    id属性
+#TMP_IS_MOBILE__：是否移动端
+#TMP_PAGE_NAME__：页面名称    detail_name属性
+
+#TMP_VIEW_BAG__:圈相关信息
+
+#TMP_LAYOUT_TYPE__：布局器类型    layoutType属性
+#TMP_LAYOUT__:布局内容    layout属性
+
+#TMP_COMPONENT_DEFINE__：组件定义信息    遍历组件名称配置，如 let _表格列表=null; let _科室卡片=null;
+#TMP_COMPONENT_SET__：组件变量设置信息    遍历组件配置，如 _表格列表=page.pageContent.ComponentList.get("组件ID");_科室卡片=page.pageContent.ComponentList.get("组件ID");
+#TMP_SCRIPT_CODE__：页面脚本代码    code属性
+
+#TMP_LINKAGE__：联动信息    linkage属性
+#TMP_URL_PARAMETER__：url参数信息    urlParameters属性
+#TMP_EXTERNAL_DATASOURCE__:是否扩展数据源   allowExternalDataSource属性 
+
+#TMP_NAVSTRUCTOR__：导航结构信息    仅包含页面的属性结构信息
+
+
+#TMP_COMPONENT_CONFIG__：对组件进行定义 ， 如每个组件对应产生const com_4yrv046amq4_container=document.querySelector(`.lay_editable-component[data-id="com_4yrv046amq4"]`); \r\n const com_4yrv046amq4 = {id:"com_4yrv046amq4", eleContainer:com_4yrv046amq4_container,properties:null,depth:null,componentLabel:null,columns:null,shows:null, ...},     \r\n             const com_1lcyhrdihjcj={} ......
+#TMP_COMPONENT_DEPENDENCY__：组件依赖处理，如每个组件对应产生await elePageContent.LoadComponentDependency(com_4yrv046amq4);  \r\n ......
+#TMP_COMPONENT_INSTANCE__：组件实例化处理， 如每个组件对应产生await elePageContent.BindComponentInstance(com_4yrv046amq4);   \r\n ......
+#TMP_COMPONENT_LOADFACE__：组件界面加载， 如每个组件对应产生if (com_4yrv046amq4_container.Instance.Visibility){ if (com_4yrv046amq4_container.Instance.LoadFace){ com_4yrv046amq4_container.Instance.LoadFace();}else{ com_4yrv046amq4_container.Instance.Render();}  }  \r\n ....
+#TMP_COMPONENT_LOADDATA__：组件数据加载，需要先根据组件的depth排序，然后使用根级组件和没有配置联动的组件产生if (com_4yrv046amq4_container.Instance.PrepareData) com_4yrv046amq4_container.Instance.PrepareData(); \r\n com_4yrv046amq4_container.Instance.DataRender();

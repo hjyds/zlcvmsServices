@@ -1,0 +1,72 @@
+﻿.code-main-content {
+    height: 100%;
+    width: 100%;
+}
+
+    .code-main-content > iframe {
+        height: 100%;
+        width: 100%;
+        border: none;
+    }
+
+
+/*.code-bottom-content {
+    height: 100%;
+    width: 100%;
+}
+
+    .code-bottom-content > iframe {
+        height: 100%;
+        width: 100%;
+        border: none;
+    }*/
+
+.zl-code-server-save {
+    position: absolute;
+    right: 8px;
+    top: 5px;
+    z-index: 6;
+    width: 120px;
+    height: 34px;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    padding: 0 11px;
+}
+
+zl-codeserver {
+    position: relative;
+}
+
+.zl-code-server-save-btn {
+    cursor: pointer;
+    width: 32px;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 4px;
+    color: var(--ContentAccent1);
+}
+
+    .zl-code-server-save-btn:hover {
+        background-color: var(--NavigationHover);
+        color: var(--BodyText);
+    }
+
+.zl-code-server-save-time {
+    cursor: pointer;
+    width: 32px;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 4px;
+    color: var(--ContentAccent1);
+    margin-right: 4px;
+}
+
+    .zl-code-server-save-time:hover {
+        background-color: var(--NavigationHover);
+        color: var(--BodyText);
+    }

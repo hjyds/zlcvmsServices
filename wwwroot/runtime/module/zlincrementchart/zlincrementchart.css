@@ -1,0 +1,235 @@
+.zl-incrementchart-name-container {
+    padding: 0 30px 0 0;
+    height: 44px;
+    line-height: 44px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    font-family: "Segoe UI Light WestEuropean", "Segoe UI Light", "Segoe UI", Tahoma, Arial, sans-serif;
+    font-size: 25px;
+    font-weight: 400;
+    position: relative;
+    display: flex;
+    flex-wrap: nowrap
+}
+
+.zl-incrementchart-name-text {
+    max-width: 100%;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+.zl-incrementchart-name-container .header-tools-message-btn {
+    opacity: 0;
+    width: 30px;
+}
+
+.zl-incrementchart-chart-container {
+    width: calc(100% - 10px);
+    height: calc(100% - 76px);
+    display: flex;
+    flex-wrap: wrap;
+}
+
+.zl-incrementchart-show-info {
+    width: 100%;
+    height: 100%;
+    padding: 8px;
+}
+
+zl-incrementchart {
+    width: 100%;
+    height: 100%;
+    padding-right: 8px;
+}
+
+.zl-incrementchart-uds-select {
+    flex: 0 0 calc(100% - 80px);
+    height: 32px;
+    border: none;
+    border-bottom: 1px solid var(--DisabledLines);
+    background-color: transparent;
+    color: var(--BodyText);
+}
+
+.zl-incrementchart-uds-text {
+    padding-left: 4px;
+}
+
+.zl-incrementchart-chart {
+    width: 100%;
+    height: 100%
+}
+
+.zl-incrementchart-uds-select:focus {
+    outline: none;
+}
+
+.zl-incrementchart-uds-select option {
+    background-color: var(--PageBackground);
+    color: var(--BodyText);
+}
+
+.zl-incrementchart-chart-top {
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: center;
+    position: absolute;
+    right: 0;
+    top: 0;
+    z-index: 3;
+}
+
+.zl-incrementchart-chart-content {
+    width: 100%;
+    height: 100%;
+    padding: 8px 2px;
+}
+
+.zl-incrementchart-btn-show-info {
+    border: none;
+    background-color: transparent;
+    color: var(--ContentAccent1);
+    text-align: right;
+    position: absolute;
+    left: 0;
+    opacity: 0;
+    width: 100%;
+    z-index: 4;
+}
+
+.zl-incrementchart-chart-top:hover .zl-incrementchart-chart-name {
+    opacity: 0;
+}
+
+.zl-incrementchart-chart-top:hover .zl-incrementchart-btn-show-info {
+    opacity: 1;
+}
+
+.zl-incrementchart-uds-container {
+    min-width: 300px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    position: relative;
+    top: -4px;
+}
+
+.zl-incrementchart-chart-name {
+    font-size: 15px;
+    position: relative;
+    top: 2px;
+    color: var(--StrongBodyText);
+    font-weight: 600;
+}
+
+.zl-incrementchart-chart {
+    position: relative;
+    flex: 0 0 25%;
+    max-width: 25%;
+    height: 25%;
+}
+
+.zl-incrementchart-chart-list-1 > .zl-incrementchart-chart {
+    flex: 0 0 100%;
+    max-width: 100%;
+    height: 100%;
+}
+
+.zl-incrementchart-chart-list-2 > .zl-incrementchart-chart {
+    flex: 0 0 50%;
+    max-width: 50%;
+    height: 100%;
+}
+
+.zl-incrementchart-chart-list-3 > .zl-incrementchart-chart {
+    flex: 0 0 50%;
+    max-width: 50%;
+    height: 50%;
+}
+
+.zl-incrementchart-chart-list-4 > .zl-incrementchart-chart {
+    flex: 0 0 50%;
+    max-width: 50%;
+    height: 50%;
+}
+
+.zl-incrementchart-chart-list-5 > .zl-incrementchart-chart {
+    flex: 0 0 33.3333%;
+    max-width: 33.3333%;
+    height: 50%;
+}
+
+.zl-incrementchart-chart-list-6 > .zl-incrementchart-chart {
+    flex: 0 0 33.3333%;
+    max-width: 33.3333%;
+    height: 50%;
+}
+
+.zl-incrementchart-chart-list-7 > .zl-incrementchart-chart {
+    flex: 0 0 33.3333%;
+    max-width: 33.3333%;
+    height: 33.3333%;
+}
+
+.zl-incrementchart-chart-list-8 > .zl-incrementchart-chart {
+    flex: 0 0 33.3333%;
+    max-width: 33.3333%;
+    height: 33.3333%;
+}
+
+.zl-incrementchart-chart-list-9 > .zl-incrementchart-chart {
+    flex: 0 0 33.3333%;
+    max-width: 33.3333%;
+    height: 33.3333%;
+}
+
+.zl-incrementchart-chart-list-10 > .zl-incrementchart-chart {
+    flex: 0 0 25%;
+    max-width: 25%;
+    height: 33.3333%;
+}
+
+.zl-incrementchart-chart-list-11 > .zl-incrementchart-chart {
+    flex: 0 0 25%;
+    max-width: 25%;
+    height: 33.3333%;
+}
+
+.zl-incrementchart-chart-list-12 > .zl-incrementchart-chart {
+    flex: 0 0 25%;
+    max-width: 25%;
+    height: 33.3333%;
+}
+
+.zl-incrementchart-chart-list-13 > .zl-incrementchart-chart {
+    flex: 0 0 25%;
+    max-width: 25%;
+    height: 25%;
+}
+
+.zl-incrementchart-chart-list-14 > .zl-incrementchart-chart {
+    flex: 0 0 25%;
+    max-width: 25%;
+    height: 25%;
+}
+
+.zl-incrementchart-chart-list-15 > .zl-incrementchart-chart {
+    flex: 0 0 25%;
+    max-width: 25%;
+    height: 25%;
+}
+
+.zl-incrementchart-chart-list-16 > .zl-incrementchart-chart {
+    flex: 0 0 25%;
+    max-width: 25%;
+    height: 25%;
+}
+
+.header-tools-message-btn:hover {
+    opacity: 1;
+}
+
+.zl-incrementchart-uds-text:after {
+}

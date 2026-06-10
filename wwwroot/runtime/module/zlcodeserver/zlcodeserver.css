@@ -1,0 +1,27 @@
+﻿.zl-code-server-save {
+    position: absolute;
+    right: 0;
+    z-index: 6;
+    width: 120px;
+    height: 34px;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    padding: 0 11px;
+}
+
+zl-codeserver {
+    position: relative;
+}
+
+.zl-code-server-save-btn {
+    cursor: pointer;
+    width: 28px;
+    height: 28px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 4px;
+    margin-top: 2px;
+}
+

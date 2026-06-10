@@ -1,0 +1,13 @@
+.zl-mobilesteps-container {
+    overflow: auto;
+    height: 100%;
+}
+
+.zl-mobilesteps-ul{
+    margin: 2rem;
+}
+
+.weui-steps {
+    list-style-type: none;
+    padding-left: 0;
+}

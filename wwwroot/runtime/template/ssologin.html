@@ -1,0 +1,95 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <title>ZLHRS</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="/lib/jquery-3.5.1/jquery.min.js"></script>
+    <script src="/lib/layer-3.1.1/layer.js"></script>
+</head>
+
+<body style="overflow:hidden;margin:initial">
+    <iframe id="logInContent" src="" style="height:100vh;width:100%;border:none"
+            sandbox="allow-modals allow-scripts allow-top-navigation allow-same-origin" allow="publickey-credentials-get *"></iframe>
+    <script>
+        const item = document.getElementById('logInContent');
+
+        async function isMobileViewAuthAvailable() {
+            const mobileView = window.zl_mobile_view;
+            if (!mobileView || typeof mobileView.checkAvailable !== 'function') {
+                return false;
+            }
+
+            try {
+                const result = await mobileView.checkAvailable();
+                return !!(result && result.success === true && Array.isArray(result.authTypes) && result.authTypes.length > 0);
+            } catch (error) {
+                return false;
+            }
+        }
+
+        async function initLoginPage() {
+            var serverIp = window.location.origin;
+            //统一认证系统码
+            let bscode = "#TMP_SSO_SYSTEM_CODE__";
+            const loginTitle = #TMP_SSO_TITLE__;
+            const loginVersion = #TMP_SSO_VERSION__;
+            //访问地址
+            const urlParams = new URLSearchParams(window.location.search);
+            const isUnauthorized = urlParams.get('unauthorized') === '1';
+
+            let returnurl;
+
+            // 只有当 unauthorized=1 时，才尝试从 sessionStorage 获取 lastUrl
+            if (isUnauthorized) {
+                returnurl = sessionStorage.getItem("lastUrl");
+            }
+
+            // 如果不是 unauthorized 情况，或者 sessionStorage 里没有 lastUrl，则使用默认地址
+            if (!returnurl) {
+                returnurl = serverIp + "#TMP_SSO_HOME_PAGE__";
+            }
+
+            //构造统一认证地址
+            let ssoUrl = '#TMP_SSO_URL__';
+            if (!ssoUrl) {
+                layer.alert("统一登录配置地址错误，请联系管理员检查服务端配置!");
+            }
+            else {
+                // 构造回调落地页地址（带上真实目标地址）
+                // 格式：/{系统}/ssocallback?targetUrl={url}
+                // 从当前路径提取系统名称，例如 /newqm/ssologin => newqm
+                let pathParts = window.location.pathname.split('/').filter(p => p);
+                let sysName = pathParts[0] || 'user';  // 默认使用 user
+                let callbackUrl = `${serverIp}/${sysName}/ssocallback?targetUrl=${encodeURIComponent(returnurl)}`;
+
+                let sSoPageId = "df65e671-bf02-46b9-ae8f-b42cffb85355";
+                //AIO程序，使用另一个登录页面
+                if (await isMobileViewAuthAvailable()) {
+                    sSoPageId = "c7e4f9a1-a318-47f0-a3e7-a46c81147560";
+                }
+
+                // denuger模式-使用本地拼接的地址跳转
+                callbackUrl = `${serverIp}/User/LoginBack?returnurl=${callbackUrl}`;
+                var src = `${ssoUrl}/unisource/pageviewbyid/${sSoPageId}?title=${encodeURIComponent(loginTitle)}&ver=${encodeURIComponent(loginVersion)}&bscode=${bscode}&backurl=${encodeURIComponent(callbackUrl)}`;
+                //业务模式-sso定义好的地址直接使用
+                //var src = `${ssoUrl}/unisource/pageviewbyid/${sSoPageId}?title=${encodeURIComponent(loginTitle)}&ver=${encodeURIComponent(loginVersion)}&bscode=${bscode}&returnurl=${encodeURIComponent(callbackUrl)}`;
+                item.src = src;
+            }
+        }
+
+        initLoginPage();
+
+
+        //iframe加载完成事件：成功或失败(不同域)皆会进入
+        item.onload = function () {
+            //加载失败，跳转至系统本身登录页面
+            if (item && item.contentDocument != null) {
+                window.location.href = "/user/login";
+            }
+        }
+    </script>
+</body>
+
+</html>

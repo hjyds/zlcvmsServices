@@ -1,0 +1,242 @@
+zl-pivotlist {
+    display: block;
+    height: 100%;
+}
+
+.zl-pivotlist-container {
+    height: 100%;
+    overflow: auto;
+}
+
+.zl-pivotlist-name-container {
+    padding: 0 30px 0 0;
+    height: 44px;
+    line-height: 44px;
+    width: 100%;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    font-family: "Segoe UI Light WestEuropean", "Segoe UI Light", "Segoe UI", Tahoma, Arial, sans-serif;
+    font-size: 25px;
+    font-weight: 400;
+    position: relative;
+    display: inline-flex;
+    flex-wrap: nowrap;
+    vertical-align: top;
+}
+
+.zl-pivotlist-filter-container {
+    display: flex;
+    position: relative;
+    top: 0;
+    width: 100%;
+    height: 41px;
+    overflow: auto;
+    justify-content: left;
+    flex-wrap: wrap;
+}
+
+.zl-data-service-filter-container {
+    display: flex;
+    flex-wrap: nowrap;
+    /*flex: 1 1 calc(100% - 84px);*/
+    max-width: calc(100% - 84px);
+    margin-right: 4px;
+    overflow: auto;
+    height: 40px;
+}
+
+.zl-data-local-filter-container {
+    display: flex;
+    flex-wrap: nowrap;
+    width: 100%;
+    flex: 0 0 100%;
+    max-width: 100%;
+}
+
+
+.zl-filter-group {
+    display: flex;
+    flex-wrap: nowrap;
+    padding: 0 8px;
+    flex: none;
+    align-items: center;
+}
+
+.zl-filter-name {
+    white-space: nowrap;
+    overflow: hidden;
+    padding: 4px 0;
+    flex: none;
+}
+
+.zl-filter-name:after {
+    content: ':';
+    font-weight: bold;
+    margin-left: 4px;
+}
+
+.zl-filter-item {
+    margin: 0 12px;
+    display: flex;
+    align-items: center;
+}
+
+.Data.zl-filter-item.zl-filter-item-number {
+    width: 64px;
+}
+
+input.Data.zl-filter-item {
+    margin: 0 2px 0 4px;
+}
+
+span.zl-filter-name+input.Data.zl-filter-item {
+    border: none;
+    border-bottom: 1px solid var(--DisabledLines);
+    color: var(--BodyText);
+    background-color: transparent;
+}
+
+span.zl-filter-name+input.Data.zl-filter-item:focus {
+    border-color: var(--ContentAccent1);
+}
+
+.dx-pivotgrid-container {
+    height: 100%;
+}
+
+.zl-pivotlist-content {
+    position: relative;
+    height: 100%;
+    overflow: auto;
+    flex: 0 0 100%;
+    max-width: 100%;
+}
+
+.zl-pivotlist-filter-container:has(> .zl-data-service-filter-container ~ .zl-data-local-filter-container) {
+    height: 88px;
+}
+
+.zl-pivotlist-name-container~.zl-pivotlist-content,
+.zl-pivotlist-filter-container~.zl-pivotlist-content {
+    height: calc(100% - 44px);
+}
+
+.zl-pivotlist-name-container~.zl-pivotlist-filter-container~.zl-pivotlist-table-container {
+    height: calc(100% - var(--chartHeight, 0px) - 88px);
+}
+
+.zl-pivotlist-name-container~.zl-pivotlist-filter-container:has(> .zl-data-service-filter-container ~ .zl-data-local-filter-container)~.zl-pivotlist-table-container {
+    height: calc(100% - var(--chartHeight, 0px) - 132px);
+}
+
+.zl-pivotlist-table-container-hidden {
+    position: fixed;
+    left: 9999px;
+    top: 9999px;
+}
+
+.zl-pivotlist-name-container~.zl-pivotlist-filter-container~.zl-pivotlist-chart-container-table-hidden {
+    height: calc(100% - 88px) !important;
+}
+
+.zl-pivotlist-name-container~.zl-pivotlist-filter-container:has(> .zl-data-service-filter-container ~ .zl-data-local-filter-container)~.zl-pivotlist-chart-container-table-hidden {
+    height: calc(100% - 132px) !important;
+}
+
+.zl-pivotlist-filter-container {
+    display: inline-flex;
+    flex-wrap: wrap;
+    width: 100%;
+    height: 44px;
+    overflow: auto;
+}
+
+.zl-pivotlist-filter-name {
+    white-space: nowrap;
+    overflow: hidden;
+    padding: 4px 0;
+    flex: none;
+}
+
+.zl-pivotlist-filter-name:after {
+    content: ':';
+    font-weight: bold;
+    margin-left: 4px;
+}
+
+hrs-input.zl-pivotlist-filter-item {
+    width: 134px;
+    margin: 0 12px;
+    display: flex;
+    align-items: center;
+}
+
+hrs-input.Data.zl-pivotlist-filter-item.zl-pivotlist-filter-item-number {
+    width: 64px;
+}
+
+button.zl-pivotlist-filter-btn {
+    box-sizing: border-box;
+    box-shadow: none;
+    font-family: inherit;
+    font-size: 14px;
+    background-color: var(--EmphasisBackground);
+    color: var(--StrongBodyText);
+    border: 1px solid transparent;
+    cursor: pointer;
+    display: inline-block;
+    height: 32px;
+    min-width: 64px;
+    padding: 4px 0 6px;
+    font-weight: 600;
+    border-radius: 0;
+    margin-left: 8px;
+}
+
+button.zl-pivotlist-filter-btn:hover {
+    background-color: var(--HeaderSubtleText);
+}
+
+span.zl-pivotlist-filter-item {
+    display: flex;
+    align-items: center;
+    width: 52px;
+    padding-left: 8px;
+}
+
+.zl-pivotlist-filter-group {
+    display: flex;
+    flex-wrap: nowrap;
+    padding: 2px 8px;
+    flex: none;
+    align-items: center;
+}
+
+.zl-pivotlist-filter-item>span {
+    margin-left: 4px;
+}
+
+
+zl-pivotlist .dx-buttongroup-item.dx-button.dx-button-mode-text.dx-state-hover {
+    background-color: transparent;
+    border-color: transparent;
+}
+
+zl-pivotlist .dx-dropdownbutton-action.dx-buttongroup-last-item.dx-button .dx-button-content {
+    padding: 4px;
+}
+
+
+/* .dx-grid-td-selected {
+    position: relative;
+}
+.dx-grid-td-selected:after {
+    border: 1px solid var(--ContentAccent1);
+    content: '';
+    width: 100%;
+    height: 100%;
+    position: absolute;
+    top: 0;
+    left: 0;
+} */

@@ -1,0 +1,78 @@
+﻿.switch-control {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    border-bottom: none;
+    min-height: 70px !important;
+}
+
+.switch-control > .tab-content {
+    flex: 1;
+    max-height: calc(100% - 40px);
+    pointer-events: all !important;
+}
+
+.switch-control > .tab-content > div.tab-pane {
+    height: 100%;
+    padding: 4px 6px;
+}
+
+.switch-control > .tab-content > div.tab-pane > .row {
+    height: 100% !important;
+    margin: 0px;
+}
+
+.switch-control .tab-content-row {
+    height: 100%;
+}
+
+.switch-control ul.nav.nav-tabs.switch_card.ui-sortable {
+    flex-wrap: nowrap;
+    flex: 0 0 33px;
+    overflow-y: hidden;
+}
+
+.switch-control a.nav-link {
+    white-space: nowrap;
+}
+
+.fix-row {
+    padding: 0px !important;
+}
+
+.switch-control ul.nav.nav-tabs.switch_card.nav-fill {
+    flex-wrap: nowrap;
+    width: 100%;
+    overflow-y: hidden;
+    border-bottom: none;
+}
+
+.switch-control .nav-tabs .nav-link.active,
+.switch-control .nav-tabs .nav-item.show .nav-link {
+    color: var(--ContentAccent1);
+    background-color: transparent;
+    border-bottom: 2px solid var(--ContentAccent1);
+}
+
+.switch-control .nav-tabs .nav-link {
+    color: var(--BodyText);
+    border: none;
+    padding: 6px 8px;
+    margin: 2px 4px;
+    border-bottom: 2px solid transparent;
+    display: flex;
+    flex: none;
+}
+
+    .switch-control .nav-tabs .nav-link:hover,
+    .switch-control .nav-tabs .nav-link:focus {
+        color: var(--ContentAccent1);
+        border-bottom: 2px solid var(--ContentAccent1);
+    }
+
+
+.switch-control .nav-dragging {
+    opacity: 1;
+    max-width: 60px;
+    background-color: gray;
+}

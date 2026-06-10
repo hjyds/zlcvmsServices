@@ -1,0 +1,354 @@
+﻿zl-calendar {
+    padding: 4px 8px;
+    display: block;
+    height: 100%;
+    width: 100%;
+}
+
+.zl-calendar-name {
+    padding: 0 30px 0 0;
+    height: 44px;
+    line-height: 44px;
+    flex: 0 1 auto;
+    max-width: 260px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    font-family: "Segoe UI Light WestEuropean", "Segoe UI Light", "Segoe UI", Tahoma, Arial, sans-serif;
+    font-size: 25px;
+    font-weight: 400;
+    position: relative;
+}
+
+.zl-calendar-container {
+    position: relative;
+    height: 100%;
+    display: flex;
+    flex-wrap: wrap;
+}
+
+.zl-calendar-toolbar-right-btn-container {
+    flex: 1 1 calc(100% - 260px);
+    height: 44px;
+    overflow: auto;
+}
+
+.zl-calendar-toolbar-right-btn-content {
+    text-align: right;
+}
+
+.zl-calendar-content {
+    height: calc(100% - 40px - var(--tableheight, 0px));
+    overflow: auto;
+    padding: 0 1px;
+    flex: 0 0 100%;
+    max-width: 100%;
+}
+
+.zl-calendar-name~.zl-calendar-content,
+.zl-calendar-toolbar-right-btn-container~.zl-calendar-content {
+    height: calc(100% - 84px - var(--tableheight, 0px));
+}
+
+.zl-calendar-toolbar {
+    display: flex;
+    align-items: center;
+    padding: 4px 0;
+    font-size: 16px;
+    width: 100%;
+    flex: 0 0 100%;
+    max-width: 100%;
+}
+
+.zl-calendar-toolbar-button {
+    margin: 0 5px;
+}
+
+.zl-calendar-toolbar-button-week {
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+}
+
+.zl-calendar-toolbar-input-week {
+    width: 26px;
+    height: 24px;
+    padding-right: 8px;
+    position: relative;
+    top: 0;
+    border: none;
+    background-color: transparent;
+}
+
+.zl-calendar-toolbar-date-range {
+    display: flex;
+    align-items: center;
+}
+
+.zl-calendar-toolbar-switch-display-btn-container {
+    position: absolute;
+    right: 0px;
+}
+
+.zl-calendar-week {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    flex: 1 1 100%;
+}
+
+.zl-calendar-week-day {
+    flex: 1 1 0;
+}
+
+.zl-calendar-table {
+    width: 100%;
+    height: 100%;
+    border-collapse: collapse;
+    table-layout: fixed;
+}
+
+.zl-calendar-today {
+    position: relative;
+}
+
+.zl-calendar-now {
+    position: relative;
+}
+
+.zl-calendar-table td.zl-calendar-today:after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    border-top: 4px solid var(--ContentAccent1);
+}
+
+.zl-calendar-table td.zl-calendar-now:after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    border-top: 4px solid var(--ContentAccent1);
+}
+
+.zl-calendar-table tbody td {
+    /* border: 1px solid var(--DisabledLines); */
+    text-align: left;
+    vertical-align: top;
+    cursor: pointer;
+    position: relative;
+    background-color: var(--HeaderDisabledBackground);
+    position: relative;
+    padding: 3px 6px;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+/*.zl-calendar-table tbody td:hover {
+    background-color: var(--TopBarBackground);
+}
+*/
+.zl-calendar-table tbody td:hover .zl-calendar-table-td-button {
+    display: block;
+}
+
+.zl-calendar-table tbody td.zl-calendar-today:after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    border-top: 4px solid var(--ContentAccent1);
+}
+
+.zl-calendar-table tbody td.zl-calendar-active:after {
+    border: 1px solid var(--ContentAccent1);
+    z-index: 1;
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+}
+
+.zl-calendar-table-td-data {
+    padding: 3px;
+    min-height: 60px;
+    position: relative;
+    z-index: 6;
+}
+
+.zl-calendar-table-td-data-item {
+    margin: 3px 0;
+    background-color: var(--NavigationHoverBackground);
+    border-color: transparent;
+    color: var(--ContentAccent1);
+    font-weight: 600;
+    font-size: 12px;
+    width: 100%;
+    min-height: 23px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.zl-calendar-table-td-data-item-active {
+    background-color: var(--ContentAccent1);
+    color: var(--TileText);
+}
+
+.zl-calendar-toolbar-button {
+    background-color: transparent;
+    border: none;
+    border-radius: 4px;
+    padding: 0 8px;
+    min-width: 32px;
+    height: 32px;
+    color: var(--BodyText);
+    font-size: 14px;
+}
+
+.zl-calendar-toolbar-button:hover {
+    background-color: var(--HeaderSubtleText);
+}
+
+.zl-calendar-toolbar-input-year .dx-texteditor-input {
+    width: 50px;
+    font-size: 16px;
+}
+
+.zl-calendar-table td {
+    padding: 3px 6px;
+    width: 14.2857%;
+}
+
+.zl-calendar-toolbar-week-range {
+    font-weight: 500;
+    margin-right: 2px;
+}
+
+::-webkit-calendar-picker-indicator {
+    cursor: pointer;
+    position: relative;
+    left: 0;
+    color: red !important;
+}
+
+thead.zl-calendar-table-week-head {
+    position: sticky;
+    top: 0px;
+    z-index: 8;
+}
+
+thead.zl-calendar-table-week-head td {
+    background-color: var(--PageBackground);
+}
+
+.zl-calendar-table tbody td:before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    border-right: 1px solid var(--DisabledLines);
+    border-bottom: 1px solid var(--DisabledLines);
+}
+
+.zl-calendar-table tbody tr[data-minute="00"] td:before {
+    border-bottom: 1px dashed var(--DisabledLines);
+}
+
+.zl-calendar-table tbody td:first-child:before {
+    border-left: 1px solid var(--DisabledLines);
+}
+
+.zl-calendar-table tbody tr:first-child td:before {
+    border-top: 1px solid var(--DisabledLines);
+}
+
+.zl-calendar-table-time {
+    width: 50px !important;
+}
+
+.zl-calendar-table-no-time-hidden {
+    display: none;
+}
+
+.zl-calendar-table-no-time {
+    position: sticky;
+    top: 27px;
+    z-index: 8
+}
+
+.zl-calendar-content-show-detail {
+    display: flex;
+}
+
+.zl-calendar-detail-sidebar {
+    width: 300px;
+    height: 100%;
+    background-color: var(--PageBackground);
+    border-left: 1px solid var(--DisabledLines);
+    z-index: 10;
+    overflow: auto;
+    padding: 5px;
+}
+
+select.zl-calendar-switch-display-btn {
+    border: none;
+    background-color: transparent;
+    color: var(--BodyText);
+    font-size: 14px;
+}
+
+select.zl-calendar-switch-display-btn:focus {
+    outline: none;
+}
+
+select.zl-calendar-switch-display-btn option {
+    background-color: var(--PageBackground);
+}
+
+div.dx-texteditor.dx-editor-outlined.zl-calendar-toolbar-button {
+    border-bottom: none !important;
+}
+
+body td .zl-calendar-table-td-data-item-active div {
+    color: var(--TileText) !important;
+}
+
+.zl-calendar-table-td-data-item.zl-calendar-table-td-data-item-active:hover div {
+    color: var(--BodyText);
+}
+
+.zl-calendar-table-td-data .td-word {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.zl-calendar-table-td-data div {
+    height: auto !important;
+    color: var(--ContentAccent1) !important;
+}
+
+.zl-calendar-table-td-data-item:hover {
+    background-color: var(--ContentAccent1);
+}
+
+.zl-calendar-table-td-data-item:hover div {
+    color: var(--TileText) !important;
+}
+
+.zl-calendar-toolbar-bg div.dx-widget {
+    background-color: var(--ContentAccent1);
+    color: var(--TileText);
+}
