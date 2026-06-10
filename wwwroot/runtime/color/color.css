@@ -111,6 +111,16 @@ svg.icon.lastimg:hover, svg.icon.nextimg:hover {
     opacity: 1;
 }
 
+:is(.carousel-svg[title="向左旋转"],.carousel-svg[title="向右旋转"]) svg path {
+    fill: var(--BodyText);
+}
+
+:is(.carousel-svg[title="向左旋转"],.carousel-svg[title="向右旋转"]) svg {
+    width: 24px;
+    height: 24px;
+    margin-top: 4px;
+}
+
 
 /*SVG文本*/
 hrs-svg {

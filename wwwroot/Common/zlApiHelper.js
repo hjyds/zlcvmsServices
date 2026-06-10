@@ -37,7 +37,7 @@ export class HrsSecurity {
         let u = sessionStorage.getItem("UserLoginInfo");
         if (!u) {
             u = localStorage.getItem("UserLoginInfo");
-            sessionStorage.setItem("UserLoginInfo", u);
+            if (u) sessionStorage.setItem("UserLoginInfo", u);
         }
 
         return u;
@@ -91,7 +91,8 @@ export class HrsApiHelper {
         const urlObj = new URL(location.href);
         if (urlObj) {
             let token = urlObj.searchParams.get('token');
-            if (!token) urlObj.searchParams.get('Token');
+            if (!token) token = urlObj.searchParams.get('Token');
+
             if (token) {
                 HrsSecurity.SetSecurity(token, {
                     staff_id: '',

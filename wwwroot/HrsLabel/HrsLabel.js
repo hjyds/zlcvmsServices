@@ -8627,8 +8627,8 @@ class HrsImagefile extends ZLElement {
                 shadeClose: true,
                 area: ['90%', '90%'], // 弹窗尺寸
                 content: `
-            <div style="width: 100%; height: 100%; overflow: auto;">
-                <img src="${imgSrc}" style="width: 100%; height: 100%; object-fit: contain;" tabindex="0" data-fileid="${fileId}">
+            <div class="imgDiv" style="width: 100%; height: 100%; overflow: auto;display: flex;justify-content: center;align-items: center;">
+                    <img src="${imgSrc}" style="width: 100%; height: 100%;object-fit: contain;" tabindex="0" data-fileid="${fileId}" data-rotation="1">
             </div>
             <svg style="position: absolute; right: 10px; top: 10px; cursor: pointer;" t="1742018540482" class="icon close" viewBox="0 0 1024 1024" version="1.1" xmlns="http://www.w3.org/2000/svg" p-id="18457" xmlns:xlink="http://www.w3.org/1999/xlink" width="32" height="32">
                     <path d="M512 883.2A371.2 371.2 0 1 0 140.8 512 371.2 371.2 0 0 0 512 883.2z m0 64a435.2 435.2 0 1 1 435.2-435.2 435.2 435.2 0 0 1-435.2 435.2z" fill="#5A5A68" p-id="18458"></path>
@@ -8636,26 +8636,38 @@ class HrsImagefile extends ZLElement {
                 </svg>
                 <button class="btn carousel-btn" >查看原图</button>
                 ${(this.#value.length > 1 ? `<div class="carousel-svg" title="上一张"><svg style="left: 10px; top: 50%;position: absolute;" t="1780110721985" class="icon lastimg" viewBox="0 0 1024 1024" version="1.1" xmlns="http://www.w3.org/2000/svg" p-id="6216" xmlns:xlink="http://www.w3.org/1999/xlink" width="80" height="80"><path d="M553.38 726.62L372.69 545.94c-18.72-18.72-18.72-49.16 0-67.88l180.69-180.69c12.5-12.5 32.75-12.5 45.25 0s12.5 32.75 0 45.25L429.25 512l169.38 169.38c12.5 12.5 12.5 32.75 0 45.25-6.25 6.25-14.44 9.38-22.62 9.38s-16.39-3.13-22.63-9.39zM417.62 523.31h0.31-0.31z" fill="currentColor" p-id="6217"></path><path d="M512 128c211.74 0 384 172.26 384 384S723.74 896 512 896 128 723.74 128 512s172.26-384 384-384m0-64C264.58 64 64 264.58 64 512s200.58 448 448 448 448-200.58 448-448S759.42 64 512 64z" fill="currentColor" p-id="6218"></path></svg></div>
-                <div class="carousel-svg" title="下一张"><svg style="right: 10px; top: 50%;position: absolute;" t="1780110645239" class="icon nextimg" viewBox="0 0 1024 1024" version="1.1" xmlns="http://www.w3.org/2000/svg" p-id="4391" xmlns:xlink="http://www.w3.org/1999/xlink" width="80" height="80"><path d="M448 736c-8.19 0-16.38-3.12-22.62-9.38-12.5-12.5-12.5-32.75 0-45.25L594.75 512 425.38 342.62c-12.5-12.5-12.5-32.75 0-45.25s32.75-12.5 45.25 0l180.69 180.69c18.72 18.72 18.72 49.16 0 67.88l-180.7 180.68c-6.24 6.26-14.43 9.38-22.62 9.38z m158.06-212.69h0.31-0.31z" fill="currentColor" p-id="4392"></path><path d="M512 128c211.74 0 384 172.26 384 384S723.74 896 512 896 128 723.74 128 512s172.26-384 384-384m0-64C264.58 64 64 264.58 64 512s200.58 448 448 448 448-200.58 448-448S759.42 64 512 64z" fill="currentColor" p-id="4393"></path></svg></div>` : '')}
+                <div class="carousel-svg" title="下一张"><svg style="right: 10px; top: 50%;position: absolute;cursor: pointer;" t="1780110645239" class="icon nextimg" viewBox="0 0 1024 1024" version="1.1" xmlns="http://www.w3.org/2000/svg" p-id="4391" xmlns:xlink="http://www.w3.org/1999/xlink" width="80" height="80"><path d="M448 736c-8.19 0-16.38-3.12-22.62-9.38-12.5-12.5-12.5-32.75 0-45.25L594.75 512 425.38 342.62c-12.5-12.5-12.5-32.75 0-45.25s32.75-12.5 45.25 0l180.69 180.69c18.72 18.72 18.72 49.16 0 67.88l-180.7 180.68c-6.24 6.26-14.43 9.38-22.62 9.38z m158.06-212.69h0.31-0.31z" fill="currentColor" p-id="4392"></path><path d="M512 128c211.74 0 384 172.26 384 384S723.74 896 512 896 128 723.74 128 512s172.26-384 384-384m0-64C264.58 64 64 264.58 64 512s200.58 448 448 448 448-200.58 448-448S759.42 64 512 64z" fill="currentColor" p-id="4393"></path></svg></div>` : '')}
+                <div class="carousel-svg" title="向左旋转"><svg style="right: 200px; top: 10px;position: absolute;cursor: pointer;" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" t="1780711393429" class="icon left_rotation" viewBox="0 0 1102 1024" version="1.1" p-id="2770" width="32" height="32"><path d="M1091.35696766 440.62153453a517.09902792 517.09902792 0 0 0-51.91150093-184.26838205 486.70424283 486.70424283 0 0 0-113.78659851-149.18256478A456.77468517 456.77468517 0 0 0 759.92200114 13.27241292a449.67998348 449.67998348 0 0 0-285.33879478 4.53595668A478.02001866 478.02001866 0 0 0 340.63680177 90.46120992c-41.40514055 31.79046347-77.57648522 70.05532669-107.54481249 113.63152204a534.23486353 534.23486353 0 0 0-92.58003267 293.63533074L71.54215831 426.47090174a37.45071717 37.45071717 0 0 0-27.06066267-11.63065739 35.66734959 35.66734959 0 0 0-25.85882841 10.97158683c-14.42201512 14.88724158-14.11186416 39.38915925 0.65907057 54.66409003l136.46637998 141.00233667c7.24977619 7.52115853 16.86445327 11.63065739 27.06066267 11.6306574 9.80852119 0 18.99674044-3.87688612 25.82005978-10.97158683a37.21810345 37.21810345 0 0 0 7.21100757-10.58389861l124.29295889-128.40245775c14.3832465-14.88724158 14.11186416-39.42792886-0.65907056-54.66409003a37.45071717 37.45071717 0 0 0-27.06066366-11.66942602 35.66734959 35.66734959 0 0 0-25.85882742 10.97158683l-70.2491708 72.57530208A450.92058736 450.92058736 0 0 1 294.50186042 250.18890468 422.07655711 422.07655711 0 0 1 385.06591278 154.31351821a402.38197748 402.38197748 0 0 1 112.70107013-61.17725742 377.22098827 377.22098827 0 0 1 239.63031126-3.87688612 383.26893019 383.26893019 0 0 1 139.18020047 78.89462634 409.28283408 409.28283408 0 0 1 95.68154138 125.53356178c24.0366922 48.46107262 38.7688583 100.68272452 43.65373359 155.23050769a447.93538552 447.93538552 0 0 1-16.82568366 167.98546209 442.89543375 442.89543375 0 0 1-59.51019768 125.3784863 422.07655711 422.07655711 0 0 1-90.60282099 95.83661686 402.38197748 402.38197748 0 0 1-112.73983875 61.1772584 377.22098827 377.22098827 0 0 1-239.63031126 3.87688515 383.42400567 383.42400567 0 0 1-163.41073679-102.19470975 36.48149564 36.48149564 0 0 0-26.59543621-11.51435054 37.1405662 37.1405662 0 0 0-27.06066268 11.8245015 41.09498958 41.09498958 0 0 0-0.19384411 56.05976939 463.28785256 463.28785256 0 0 0 194.77474243 121.85051977 449.67998348 449.67998348 0 0 0 285.33879478-4.5359557 478.05878827 478.05878827 0 0 0 133.90763498-72.65284032c41.40514055-31.79046347 77.53771561-70.05532669 107.54481249-113.63152303a524.46511097 524.46511097 0 0 0 70.55932176-148.60103245c19.26812278-65.13168178 25.97513527-132.20180564 19.88842374-199.19439225z" p-id="2771"></path></svg></div>
+                <div class="carousel-svg" title="向右旋转"><svg style="right: 150px; top: 10px;position: absolute;cursor: pointer;" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" t="1780711445534" class="icon right_rotation" viewBox="0 0 1102 1024" version="1.1" p-id="4586" width="32" height="32"><path d="M2.205517 455.488543c5.907636-65.771675 23.669926-128.74707 52.735493-187.193277A494.429707 494.429707 0 0 1 170.533745 116.744724 464.025077 464.025077 0 0 1 338.901357 21.356102a456.817761 456.817761 0 0 1 289.867982 4.607956 485.607638 485.607638 0 0 1 136.033153 73.80606c42.062365 32.295074 78.807858 71.167316 109.251873 115.435197a542.714782 542.714782 0 0 1 94.049557 298.296209l70.103941-72.427611a38.045173 38.045173 0 0 1 27.490198-11.815271c9.964212 0 19.298276 3.938424 26.269285 11.145739 14.650936 15.123547 14.335862 40.014384-0.669532 55.531773l-138.632513 143.240469a38.045173 38.045173 0 0 1-27.490197 11.815271 36.233498 36.233498 0 0 1-26.229902-11.145739 37.808867 37.808867 0 0 1-7.325468-10.751896l-126.265862-130.440592c-14.611552-15.123547-14.335862-40.053769 0.669532-55.531774a38.045173 38.045173 0 0 1 27.490197-11.854655c9.964212 0 19.298276 3.938424 26.269286 11.145739l71.364237 73.727291a458.078057 458.078057 0 0 0-79.398622-254.107095 428.776185 428.776185 0 0 0-92.040961-97.357833 408.768993 408.768993 0 0 0-114.489976-62.148326 383.208623 383.208623 0 0 0-243.433967-3.938424 389.352564 389.352564 0 0 0-141.389409 80.146922 415.779387 415.779387 0 0 0-97.200297 127.526159c-24.418227 49.230296-39.384237 102.280863-44.34665 157.694483a455.045471 455.045471 0 0 0 17.092759 170.651898 449.92552 449.92552 0 0 0 60.454803 127.368621c25.639138 37.336256 56.634532 70.103941 92.040961 97.357833 35.051971 26.938818 73.569754 47.851848 114.52936 62.148326a383.208623 383.208623 0 0 0 243.433967 3.938424 389.510101 389.510101 0 0 0 166.004558-103.816848 37.060567 37.060567 0 0 1 27.017586-11.697119c10.358054 0 20.125345 4.253498 27.490198 12.012193 15.005394 15.753695 15.084163 41.353449 0.196921 56.949606a470.641628 470.641628 0 0 1-197.866405 123.784656 456.817761 456.817761 0 0 1-289.867982-4.607956 485.647023 485.647023 0 0 1-136.033154-73.80606c-42.062365-32.295074-78.768473-71.167316-109.251873-115.435197a532.789954 532.789954 0 0 1-71.67931-150.95978c-19.573966-66.165518-26.387439-134.300247-20.204114-202.356208z" fill="#222222" p-id="4587"></path></svg></div>
         `,
                 success: function (layero, index) {
                     const svgElement = layero.find(".close")[0];
                     svgElement.addEventListener("click", () => {
                         layer.close(index);
                     });
+                    const imgDivElement = layero.find(".imgDiv")[0];
                     const imgElement = layero.find("img")[0];
                     const btnElement = layero.find("button")[0];
                     const imgNextElement = layero.find(".nextimg")[0];
                     const imgLastElement = layero.find(".lastimg")[0];
+                    const leftRotationElement = layero.find(".left_rotation")[0];
+                    const rightRotationElement = layero.find(".right_rotation")[0];
+                    const divHeight = layero.height();
+                    let imgBigWidthHeight = null; // 用于存储原图的宽高信息
                     btnElement.addEventListener("click", () => {
                         if (imgElement.classList.contains("original")) {
-                            imgElement.style.width = "100%";
                             imgElement.style.height = "100%";
+                            imgElement.style.width = "100%";
                             imgElement.style.maxWidth = "";
                             imgElement.style.maxHeight = "";
                             imgElement.style.objectFit = "contain";
                             btnElement.textContent = "查看原图";
+                            imgBigWidthHeight = null; // 清除原图的宽高信息
                             imgElement.classList.remove("original");
+                            imgDivElement.style.display = "flex";
+                            SetImgheight();
+                            leftRotationElement.style.display = "";
+                            rightRotationElement.style.display = "";
                         } else {
                             imgElement.style.width = "auto";
                             imgElement.style.height = "auto";
@@ -8663,7 +8675,13 @@ class HrsImagefile extends ZLElement {
                             imgElement.style.maxWidth = "none";
                             imgElement.style.maxHeight = "none";
                             btnElement.textContent = "查看缩略图";
+                            imgBigWidthHeight = { width: imgElement.width, height: imgElement.height }; // 获取原图的宽高}
                             imgElement.classList.add("original");
+                            imgDivElement.style.display = "";
+                            SetImgheight();
+                            imgElement.setAttribute("data-rotation", 1);
+                            leftRotationElement.style.display = "none";
+                            rightRotationElement.style.display = "none";
                         }
                     });
                     document.addEventListener("keydown", function escListener(e) {
@@ -8689,6 +8707,57 @@ class HrsImagefile extends ZLElement {
                             imgElement.setAttribute("data-fileid", self.#value[prevIndex].id || self.#value[prevIndex].new_id);
                         });
                     }
+                    leftRotationElement.addEventListener("click", () => {
+                        let rotationType = Number(imgElement.getAttribute("data-rotation")) - 1;
+                        if (rotationType < 1) rotationType = 4;
+                        imgElement.setAttribute("data-rotation", rotationType);
+                        if (rotationType == 1) {
+                            imgElement.style.transform = "rotate(0deg)";
+                        }
+                        else if (rotationType == 2) {
+                            imgElement.style.transform = "rotate(90deg)";
+                        }
+                        else if (rotationType == 3) {
+                            imgElement.style.transform = "rotate(180deg)";
+                        }
+                        else if (rotationType == 4) {
+                            imgElement.style.transform = "rotate(270deg)";
+                        }
+                        SetImgheight();
+                    });
+                    rightRotationElement.addEventListener("click", () => {
+                        let rotationType = Number(imgElement.getAttribute("data-rotation")) + 1;
+                        if (rotationType > 4) rotationType = 1;
+                        imgElement.setAttribute("data-rotation", rotationType);
+                        if (rotationType == 1) {
+                            imgElement.style.transform = "rotate(0deg)";
+                        }
+                        else if (rotationType == 2) {
+                            imgElement.style.transform = "rotate(90deg)";
+                        }
+                        else if (rotationType == 3) {
+                            imgElement.style.transform = "rotate(180deg)";
+                        }
+                        else if (rotationType == 4) {
+                            imgElement.style.transform = "rotate(270deg)";
+                        }
+                        SetImgheight();
+                    });
+                    function SetImgheight() {
+                        const rotationType = imgElement.getAttribute("data-rotation");
+                        let isbig = imgElement.classList.contains("original");
+                        if (isbig) {
+                            imgElement.style.width = "auto";
+                            imgElement.style.height = "auto";
+                            imgElement.style.transform = "rotate(0deg)";
+                        } else {
+                            if (rotationType == "1" || rotationType == "3") {
+                                imgElement.style.width = "100%";
+                            } else {
+                                imgElement.style.width = divHeight + "px";
+                            }
+                        }
+                    };
                 }
             });
         });

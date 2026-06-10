@@ -256,20 +256,24 @@ span.zl-resource-tip-span {
     flex-wrap: wrap;
 }
 
-    .view-table-filter-container:has(~ .view-table-data-container .dx-datagrid-header-panel) {
-        position: absolute;
-        top: 44px;
-        z-index: 1;
-        width: calc(100% - 184px);
-        flex: 1 1 calc(100% - 184px);
-    }
+.view-table-filter-container:has(~ .view-table-data-container .dx-datagrid-header-panel) {
+    position: absolute;
+    top: 0;
+    z-index: 1;
+    width: calc(100% - 184px);
+    flex: 1 1 calc(100% - 184px);
+}
+
+:is(.view-table-table-name,.view-table-toolbar-container:not(.view-table-toolbar-hide)) ~ .view-table-filter-container:has(~ .view-table-data-container .dx-datagrid-header-panel){
+    top: 44px;
+}
 
 .view-table-table-name ~ .view-table-toolbar-container:not(.view-table-toolbar-hide)~.view-table-filter-container:has(~ .view-table-data-container .dx-datagrid-header-panel .dx-icon-xlsxfile) {
     width: calc(100% - 230px);
     flex: 1 1 calc(100% - 230px);
 }
 
-.view-table-resource-description + .view-table-filter-container:has(~ .view-table-data-container .dx-datagrid-header-panel) {
+:is(.view-table-table-name,.view-table-toolbar-container:not(.view-table-toolbar-hide)) ~ .view-table-resource-description + .view-table-filter-container:has(~ .view-table-data-container .dx-datagrid-header-panel) {
     top: calc(44px + var(--tableheight, 0px));
 }
 

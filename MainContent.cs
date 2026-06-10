@@ -23479,7 +23479,6 @@ FROM file_rec f WHERE f.source_data_id  = :source_data_id AND NOT EXISTS (SELECT
 
         public static void Initialize(string contentRootPath, string configuredLicenseDirectory, Logger logger)
         {
-            return;
             var licFileFullPath = ResolveLicensePath(contentRootPath, configuredLicenseDirectory);
             if (!File.Exists(licFileFullPath))
             {
@@ -23629,7 +23628,6 @@ FROM file_rec f WHERE f.source_data_id  = :source_data_id AND NOT EXISTS (SELECT
 
         private static void EnsureAppIdAuthorized()
         {
-            return;
             var getResxValue = GlobalContext.GetResxValue;
             if (string.IsNullOrWhiteSpace(_licensedAppId))
             {

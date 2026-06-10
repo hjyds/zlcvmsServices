@@ -259,6 +259,7 @@ td input.form-control.expression-text {
 
 button.expression-edit {
     color: var(--BodyText);
+    background-color: var(--PageBackground);
 }
 
 button.expression-edit:hover {

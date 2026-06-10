@@ -495,7 +495,10 @@ export class DashboardPage extends Startup {
 
             //判断是否需要隐藏左侧目录树
             if (id) {
-                let { Data: { Data: pageData, Oper: opers, View, Structs, Icon } } = ret;
+                let { Data: { Data: pageData, Oper: opers, View, Structs, Icon, Msg } } = ret;
+                if (Msg) {
+                    layer.msg(Msg);
+                }
                 if (Array.isArray(pageData) && pageData.length == 1) {
                     pageData = pageData[0];
                     if (!pageData) throw new Error("当前页面信息获取失败!");

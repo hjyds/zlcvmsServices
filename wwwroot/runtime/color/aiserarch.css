@@ -28,9 +28,11 @@ body {
     padding: 14px 16px 15px;
     font-size: 18px;
     font-weight: 600;
+    height: 56px;
     color: var(--TileText);
     border-bottom: 1px solid var(--DisabledLines);
     background-color: var(--ContentAccent1);
+    white-space: nowrap;
 }
 
 .theme-list {
@@ -73,13 +75,14 @@ body {
     flex-shrink: 0;
     flex: 0 0 100%;
     color: var(--TileText);
+    height: 56px;
 }
 
 .zl-body {
     flex: 1;
     display: flex;
     flex-direction: column;
-    height: calc(100% - 59px);
+    height: calc(100% - 56px);
 }
 
 .logo {

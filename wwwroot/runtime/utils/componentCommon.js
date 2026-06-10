@@ -338,6 +338,7 @@ class DataProperty {
                     ResourceTypeId: _this.#option.view.view_type_id,
                     ResRelPropId: owner_resource_type_rel_id,
                     SaveSign: _this.#option.save_sign,
+                    LabelExtraInfos: []
                 }
 
                 if (_this.#option.type == "viewProperty") {
@@ -386,7 +387,7 @@ class DataProperty {
                 //选项值域
                 if (dataTypeBase == publicConstVar.数据基类.选项) {
                     //获取选项值
-                    let optionData = [];
+                    let optionData = "";
                     let $trs = $optionTable.find("tr");
                     for (let tr of $trs) {
                         const optionCode = $(tr).find(".zl-qmlist-option-item-code").val();
@@ -397,9 +398,7 @@ class DataProperty {
                                 $(tr).find(".zl-qmlist-option-item-name").focus();
                                 return;
                             }
-                            optionData.push({
-                                name: optionName
-                            });
+                            optionData += optionName + ",";
                         } else if (useDataTypeID == publicConstVar.数据类型.编码选项) {
                             if (!optionCode) {
                                 layer.msg("请输入选项编码");
@@ -411,22 +410,31 @@ class DataProperty {
                                 $(tr).find(".zl-qmlist-option-item-name").focus();
                                 return;
                             }
-                            optionData.push({
-                                code: optionCode,
-                                name: optionName
-                            });
+                            optionData += `${optionCode}|${optionName},`
                         } else if (useDataTypeID == publicConstVar.数据类型.视图选项 || useDataTypeID == publicConstVar.数据类型.弹出选项) {
-                            dataIn.OptionViewId = $(tr).find(".zl-qmlist-option-item-view").dxSelectBox('instance').option("value");
-                            if (!dataIn.OptionViewId) {
+                            const OptionViewId = $(tr).find(".zl-qmlist-option-item-view").dxSelectBox('instance').
+                                option("value");
+                            if (!OptionViewId) {
                                 layer.msg("请选择选项视图");
                                 $(tr).find(".zl-qmlist-option-item-view").dxSelectBox('instance').focus();
                                 return;
+                            } else {
+                                dataIn.LabelExtraInfos.push({
+                                    SaveSign: _this.#option.save_sign,
+                                    ExtraId: "dd79fbe7-2c65-a6ca-3f89-67dc95296a03",
+                                    ExtraValue: $(tr).find(".zl-qmlist-option-item-view").dxSelectBox('instance').
+                                        option("value")
+                                })
                             }
                             const dataSource = $(tr).find(".zl-qmlist-option-item-view").dxSelectBox('instance').option("dataSource");
                             if (dataSource.length > 0) {
                                 const findOption = dataSource.find(m => m.resource_detail_id == dataIn.OptionViewId);
                                 if (findOption) {
-                                    dataIn.OptionViewUdsSource = findOption.udsCodeId;
+                                    dataIn.LabelExtraInfos.push({
+                                        SaveSign: _this.#option.save_sign,
+                                        ExtraId: "ea4c6974-7eaa-442a-af2c-6436f97150cd",
+                                        ExtraValue: findOption.udsCodeId
+                                    })
                                 }
                             }
                             if (useDataTypeID == publicConstVar.数据类型.视图选项) {
@@ -448,17 +456,31 @@ class DataProperty {
                                     $openUrlContainer.find(`#${publicConstVar.其他.弹出URL属性}`).focus();
                                     return;
                                 }
-                                dataIn.LabelExtraInfos = [
-                                    {
-                                        SaveSign: _this.#option.save_sign,
-                                        ExtraId: publicConstVar.其他.弹出URL属性,
-                                        ExtraValue: openUrl
-                                    }
-                                ]
+                                dataIn.LabelExtraInfos.push({
+                                    SaveSign: _this.#option.save_sign,
+                                    ExtraId: publicConstVar.其他.弹出URL属性,
+                                    ExtraValue: openUrl
+                                })
                             }
                         }
                     }
-                    dataIn.Options = optionData;
+                    if (optionData.length > 0) {
+                        optionData = optionData.substring(0, optionData.length - 1);
+                        if (useDataTypeID == publicConstVar.数据类型.简单选项) {
+                            dataIn.LabelExtraInfos.push({
+                                SaveSign: _this.#option.save_sign,
+                                ExtraId: "3aaaa25e-ed01-4625-a418-6dc519ae12f6",
+                                ExtraValue: optionData
+                            })
+                        } else if (useDataTypeID == publicConstVar.数据类型.编码选项) {
+                            dataIn.LabelExtraInfos.push({
+                                SaveSign: _this.#option.save_sign,
+                                ExtraId: "c77fcc7d-0578-478a-8049-b6cc34611b90",
+                                ExtraValue: optionData
+                            })
+                        }
+                    }
+
                 } else if (dataTypeBase == publicConstVar.数据基类.复合) {
                     //复合数据类型组成中的定义常量单位
                     const compositeLabelConsistValue = [];
@@ -795,7 +817,7 @@ class DataProperty {
                     if (markOptionList) {
                         const optionList = markOptionList.split(",");
                         optionList.forEach(option => {
-                            const codeValue = option.split("-");
+                            const codeValue = option.split("|");
                             optionValue.push({
                                 code: codeValue[0] ?? "",
                                 name: codeValue[1] ?? "",
@@ -855,7 +877,6 @@ class DataProperty {
                 if ($dataTypeDom.option("value") == publicConstVar.数据基类.选项) { //选项基类ID
                     _this.#GetViewOption(useDataTypeId);
                     let attributeProperties = _this.#attributeProperties;
-                    debugger
                     attributeProperties = _this.#attributeProperties.filter(m => m[publicConstVar.资源属性.数据类型属性名称ID列] !== publicConstVar.其他.视图选型选项来源列 && m[publicConstVar.资源属性.数据类型属性名称ID列] !== publicConstVar.其他.视图选项选项视图列 && m[publicConstVar.资源属性.数据类型属性名称ID列] !== publicConstVar.其他.弹出URL属性);
                     let showDeleteBtn = true; //是否显示删除按钮，服务试图有且只有一个选项，不显示删除按钮
                     if (useDataTypeId == publicConstVar.数据类型.视图选项 || isPublicProperty == true) {

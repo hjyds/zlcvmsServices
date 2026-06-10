@@ -470,11 +470,15 @@ export class DashboardAllcirclePage extends Startup {
 
             //判断是否需要隐藏左侧目录树
             if (id) {
-                let { Data: { Data: pageData, Oper: opers } } = ret;
+                let { Data: { Data: pageData, Oper: opers, Msg } } = ret;
+                if (Msg) {
+                    layer.msg(Msg);
+                }
                 if (pageData === undefined) {
+                    pageData = []
                     //无权限时
-                    zlHint.ShowHint("当前页面无访问权限");
-                    return;
+                    //zlHint.ShowHint("当前页面无访问权限");
+                    //return;
                 }
                 if (pageData.length == 1) {
                     pageData = pageData[0];
